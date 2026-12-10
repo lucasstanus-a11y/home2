@@ -6,7 +6,7 @@
 <title>HOME 2 — Le film</title>
 <meta name="robots" content="noindex, nofollow">
 <script src="reglages.js"></script>
-<meta name="claude:search" content="Régie de production du film de ski freeride HOME 2, d'Oscar Mandin et Lucas Stanus, dans les Portes du Soleil. On y suit le budget estimé et réel, les entrées d'argent et leur statut, les dépenses à rembourser par le film ou à partager entre nous à la manière d'un Tricount, les journées de tournage avec l'équipe et les forfaits donnés, le calendrier prévisionnel, les idées de séquences et les partenaires. Chaque personne a son accès. Interface sombre bleu nuit et or avec photos de montagne.">
+<meta name="claude:search" content="Régie de production du film de ski freeride HOME 2, d'Oscar Mandin et Lucas Stanus, dans les Portes du Soleil. On y suit le budget estimé et réel, les recettes et leur statut, les dépenses à rembourser par le film ou à partager entre nous à la manière d'un Tricount, les journées de tournage avec l'équipe et les forfaits donnés, le calendrier prévisionnel, les idées de séquences et les partenaires. Chaque personne a son accès. Interface sombre bleu nuit et or avec photos de montagne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -380,10 +380,10 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
     <!-- ─── ENTRÉES ─── -->
     <section class="vue masque" id="v-entrees">
       <div class="banniere"><img src="ph-entrees.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
-        <div class="dedans"><p class="sur">Entrées</p><h1>L'argent qui rentre.</h1>
+        <div class="dedans"><p class="sur">Recettes</p><h1>L'argent qui rentre.</h1>
         <p class="d">Chaque somme : de qui elle vient, sur quel compte elle arrive, et où elle en est.</p></div></div>
       <div class="cartes c4" id="entrees-chiffres"></div>
-      <div class="bloc masque" id="f-entree"><div class="chapeau"><h3>Ajouter une entrée</h3>
+      <div class="bloc masque" id="f-entree"><div class="chapeau"><h3>Ajouter une recette</h3>
         <button class="btn mini" data-ferme="f-entree">Annuler</button></div>
         <div class="corps"><form class="form" id="form-entree">
           <div class="f"><label>Montant (€)</label><input type="number" name="montant" step="0.01" min="0" required inputmode="decimal" placeholder="20000"></div>
@@ -392,10 +392,10 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
           <div class="f"><label>Où ça en est</label><select name="statut"><option value="encaisse">Encaissé</option><option value="facture">Facturé</option><option value="promis">Promis</option></select></div>
           <div class="f"><label>Date</label><input type="date" name="date" required></div>
           <div class="f"><label>Ce que c'est</label><input name="note" placeholder="Partenaire principal, 1er versement"></div>
-          <div class="f large"><button class="btn p" type="submit">Enregistrer l'entrée</button></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer la recette</button></div>
         </form></div></div>
-      <div class="bloc"><div class="chapeau"><h3>Toutes les entrées</h3>
-        <button class="btn p" data-ouvre="f-entree" data-droit="argent">+ Ajouter une entrée</button></div>
+      <div class="bloc"><div class="chapeau"><h3>Toutes les recettes</h3>
+        <button class="btn p" data-ouvre="f-entree" data-droit="argent">+ Ajouter une recette</button></div>
         <div class="corps serre" id="liste-entrees"></div></div>
     </section>
 
@@ -729,7 +729,7 @@ var ICO = {
 };
 var VUES = [
   {id:'bord',t:"Vue d'ensemble",m:'Bord'},{id:'budget',t:'Budget',m:'Budget'},
-  {id:'entrees',t:'Entrées',m:'Entrées'},{id:'depenses',t:'Dépenses',m:'Dépenses'},
+  {id:'entrees',t:'Recettes',m:'Recettes'},{id:'depenses',t:'Dépenses',m:'Dépenses'},
   {id:'tournages',t:'Tournages',m:'Tournage'},{id:'dispos',t:'Calendrier',m:'Dispos'},
   {id:'forfaits',t:'Forfaits de ski',m:'Forfaits'},
   {id:'idees',t:'Idées',m:'Idées'},
@@ -1373,7 +1373,7 @@ var enEdition = null;
 var vuePrev = 'rubrique';
 var ACTION_VUE = {
   budget:     {b:'f-prevision', d:'argent',   l:'+ Dépense prévue'},
-  entrees:    {b:'f-entree',    d:'argent',   l:'+ Ajouter une entrée'},
+  entrees:    {b:'f-entree',    d:'argent',   l:'+ Ajouter une recette'},
   depenses:   {b:'f-dep',       d:'argent',   l:'+ Ajouter une dépense'},
   tournages:  {b:'f-tourn',     d:'tournage', l:'+ Journée tournée'},
   forfaits:   {b:'f-forfait',   d:'tournage', l:'+ Utiliser un forfait'},
@@ -1497,7 +1497,7 @@ function rendreBord(){
       carte({lib:'Budget global', val:c.objectif?eurCourt(c.objectif):'—', ico:ICO.budget,
         sous:c.objectif?(Math.round(c.acquis/c.objectif*100))+' % sécurisé':'objectif à définir',
         pct:c.objectif?c.acquis/c.objectif*100:null}) +
-      carte({lib:'Entrées encaissées', val:eur(c.encaisse), ico:ICO.entrees, cl:'o',
+      carte({lib:'Recettes encaissées', val:eur(c.encaisse), ico:ICO.entrees, cl:'o',
         sous:c.attendu?eur(c.attendu)+' encore attendus':'rien en attente'}) +
       carte({lib:'Dépensé pour le film', val:eur(c.depFilm), ico:ICO.depenses,
         sous:etat.depenses.length+' dépense'+(etat.depenses.length>1?'s':'')+' notée'+(etat.depenses.length>1?'s':'')}) +
@@ -1516,7 +1516,7 @@ function rendreBord(){
           '<div class="jauge"><i style="width:'+Math.min(100,Math.abs(v)/max*100).toFixed(0)+'%;background:'+
           (v>=0?'var(--or)':'var(--vert)')+'"></i></div></div>'+
           '<div class="m" style="color:'+(v>=0?'#FFF':'#5FB58A')+'">'+esc(eur(v))+'</div></div>';
-      }).join('') : rienEncore("Pas encore d'argent", 'Note une entrée pour commencer.');
+      }).join('') : rienEncore("Pas encore d'argent", 'Note une recette pour commencer.');
     var b = soldes(), r = remboursements(b);
     $('#bord-puce').className = 'puce'+(r.length?' or':' v');
     $('#bord-puce').textContent = r.length ? r.length+' à régler' : 'à jour';
@@ -1542,7 +1542,7 @@ function rendreBord(){
   var fil = [];
   if(argent){
     etat.rentrees.slice(0,5).forEach(function(x){ fil.push({d:x.date, i:'💶',
-      t:'Entrée : '+(x.source||'')+' — '+eur(x.montant),
+      t:'Recette : '+(x.source||'')+' — '+eur(x.montant),
       s:(COMPTES_UI[x.compte]||'')+' · '+(x.statut==='encaisse'?'encaissé':(x.statut==='facture'?'facturé':'promis'))}); });
     etat.depenses.slice(0,5).forEach(function(x){ var d = normDep(x); fil.push({d:d.date, i:CAT_ICO[d.categorie]||'•',
       t:'Dépense : '+d.intitule+' — '+eur(d.montant),
@@ -1620,7 +1620,7 @@ function rendreBudget(){
         '<b>'+esc(s)+'</b><span>'+esc(eur(o.encaisse))+' encaissés sur '+esc(eur(o.total))+'</span>'+
         '<div class="jauge"><i style="width:'+pc.toFixed(0)+'%"></i></div></div>'+
         '<div class="m">'+esc(eurCourt(o.total))+'</div></div>'; }).join('')
-    : rienEncore('Aucune entrée', 'Ajoute une entrée dans l\'onglet Entrées.');
+    : rienEncore('Aucune recette', 'Ajoute une recette dans l\'onglet Recettes.');
   majSessions();
   var pv = prevision();
   var poste = function(p, montrerSession){
@@ -1674,7 +1674,7 @@ function rendreBudget(){
     : rienEncore('Aucune dépense', '');
 }
 
-/* ═══════ Entrées ═══════ */
+/* ═══════ Recettes ═══════ */
 function rendreEntrees(){
   var c = finances();
   $('#entrees-chiffres').innerHTML =
@@ -1693,7 +1693,7 @@ function rendreEntrees(){
         '<div class="sous-t"><div class="mt">'+esc(eur(r.montant))+'</div>'+
         '<span class="puce '+p+'" style="margin-top:4px">'+l+'</span></div>'+
         sup('rentrees',r.id)+'</div>'; }).join('')
-    : rienEncore('Aucune entrée', 'Les 20 000 € des Portes du Soleil, un sponsor, une aide…');
+    : rienEncore('Aucune recette', 'Les 20 000 € des Portes du Soleil, un sponsor, une aide…');
 }
 
 /* ═══════ Dépenses ═══════ */
@@ -2027,12 +2027,41 @@ function demarrerVitrine(){
     chargerApercu('La base n\'a pas répondu. ');
   });
 }
+/* Sans base partagée, rien ne peut s'enregistrer ici : on n'ouvre donc que
+   l'accès visiteur, pour que personne ne croie travailler dans le vide. */
+function limiterAuxVisiteurs(){
+  var restent = ['invite','xavier'];
+  $$('.profil').forEach(function(p){
+    var q = p.dataset.qui;
+    if(restent.indexOf(q) < 0) p.classList.add('masque');
+    p.setAttribute('aria-pressed', String(q === 'invite'));
+  });
+  choisi = 'invite';
+  try{ localStorage.setItem('home2-qui','invite'); }catch(e){}
+  if(!$('#note-vitrine')){
+    var un = $('.profil');
+    var liste = un && un.parentElement;
+    if(liste){
+      var note = document.createElement('p');
+      note.id = 'note-vitrine';
+      note.style.cssText = 'margin:16px 0 0;text-align:center;font-size:12px;' +
+        'line-height:1.6;color:var(--faible)';
+      note.innerHTML = 'Aperçu du film, en lecture seule.<br>' +
+        'Lucas, Oscar et Arthur : la régie se tient sur le lien privé.';
+      liste.parentElement.insertBefore(note, liste.nextSibling);
+    }
+  }
+}
 function chargerApercu(prefixe){
+  limiterAuxVisiteurs();
   fetch('donnees.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(b){
     COLS.forEach(function(c){ if(Array.isArray(b[c])) etat[c] = b[c]; });
     etat.depenses = etat.depenses.map(normDep);
     rendre();
     etatStock((prefixe||'') + '<b>Aperçu.</b> Les montants ne sont pas partagés ici.');
+    if(moi && moi !== 'invite' && moi !== 'xavier'){
+      var sortie = $('#sortir'); if(sortie) sortie.click();
+    }
   }).catch(function(e){
     console.warn(e);
     etatStock((prefixe||'') + '<b>Aperçu.</b> Les données ne se sont pas chargées.');
@@ -2072,6 +2101,14 @@ function effacerBase(id){
     if(rep.error) console.warn(rep.error);
   });
 }
+/* L'écran d'accueil s'affiche avant toute connexion : on referme les comptes
+   de travail tout de suite, sans attendre que les données soient chargées. */
+if(!reglagesBase()){
+  if(document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', limiterAuxVisiteurs);
+  else limiterAuxVisiteurs();
+}
+
 function entrerParLaBase(qui, mdp){
   $('#err').textContent = 'Connexion…';
   sb.auth.signInWithPassword({email: qui + '@home2.film', password: mdp}).then(function(rep){
