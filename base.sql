@@ -115,3 +115,32 @@ create trigger regie_maj before update on regie
 
 -- 5. Le temps réel : ce qu'Oscar saisit apparaît chez Lucas sans recharger.
 alter publication supabase_realtime add table regie;
+
+-- ═══════ 6. Les fichiers ═══════
+-- Un seau prive : les documents et les tickets de caisse n'ont rien a
+-- faire en acces libre sur Internet. Deux dossiers dedans :
+--   partage/ : ce que Lucas envoie a un partenaire (l'invite y accede)
+--   interne/ : tout le reste, reserve a ceux qui ont un compte
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('fichiers', 'fichiers', false, 26214400)
+on conflict (id) do update set public = false, file_size_limit = 26214400;
+
+drop policy if exists "fichiers partages" on storage.objects;
+drop policy if exists "fichiers lecture" on storage.objects;
+drop policy if exists "fichiers depot" on storage.objects;
+drop policy if exists "fichiers retrait" on storage.objects;
+
+create policy "fichiers partages" on storage.objects for select to anon
+  using (bucket_id = 'fichiers' and (storage.foldername(name))[1] = 'partage');
+
+create policy "fichiers lecture" on storage.objects for select to authenticated
+  using (bucket_id = 'fichiers');
+
+create policy "fichiers depot" on storage.objects for insert to authenticated
+  with check (bucket_id = 'fichiers'
+    and (auth.jwt() ->> 'email') in
+      ('lucas@home2.film','oscar@home2.film','arthur@home2.film'));
+
+create policy "fichiers retrait" on storage.objects for delete to authenticated
+  using (bucket_id = 'fichiers'
+    and (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film'));

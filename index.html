@@ -194,10 +194,18 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
 .anneau .mil{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .anneau .mil b{display:block;font-size:22px;font-weight:800;color:var(--blanc);letter-spacing:-.03em}
 .anneau .mil span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faible)}
-.leg{flex:1;min-width:190px;display:flex;flex-direction:column;gap:9px}
-.leg div{display:flex;align-items:center;gap:9px;font-size:13.5px}
-.leg i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
-.leg b{margin-left:auto;color:var(--blanc);font-weight:700}
+.puce.lien{border-color:var(--or-sombre);color:var(--or)}
+.barre-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:var(--pad)}
+.barre-actions .btn{flex:0 1 auto}
+.bloc.menant{cursor:pointer;transition:border-color .16s,transform .16s}
+.bloc.menant:hover{border-color:var(--or-sombre);transform:translateY(-1px)}
+.bloc.menant .chapeau .pt{color:var(--or)}
+.leg-anneau{flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.leg-anneau > div{display:flex;align-items:center;gap:9px;font-size:13.5px;min-width:0}
+.leg-anneau i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.leg-anneau span.t{flex:1;min-width:0}
+.leg-anneau b{margin-left:auto;color:var(--blanc);font-weight:700;white-space:nowrap;
+  flex:0 0 auto;font-variant-numeric:tabular-nums}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 /* Le doigt qui part de travers choisit des jours ; celui qui monte ou descend
    fait défiler la page, comme partout ailleurs. */
@@ -310,7 +318,9 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
   .ligne{padding:11px 14px;gap:10px}
   .corps{padding:14px}
   .bloc .chapeau{padding:13px 14px}
+  .anneau{gap:16px;justify-content:center}
   .anneau .disque{width:124px;height:124px;flex:0 0 124px}
+  .leg-anneau{flex:1 1 100%}
   .bloc.feuille{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;
     display:flex;flex-direction:column;background:var(--nuit2);overflow:hidden}
   .bloc.feuille .chapeau{position:sticky;top:0;z-index:2;background:var(--nuit2);
@@ -380,16 +390,17 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
       <div class="cartes c4" id="bord-chiffres"></div>
       <div class="cartes c4" id="bord-rembourser"></div>
       <div class="cartes c2">
-        <div class="bloc" id="bloc-caisse"><div class="chapeau"><h3>Où est l'argent du film</h3></div>
+        <div class="bloc menant" data-mene="tournages"><div class="chapeau"><h3>Les dates de tournage</h3>
+          <span class="pt">ce qui arrive →</span></div>
+          <div class="corps serre" id="bord-suite"></div></div>
+        <div class="bloc" id="bloc-caisse"><div class="chapeau"><h3>Où en est le budget du film</h3></div>
           <div class="corps serre" id="bord-caisse"></div></div>
-        <div class="bloc" id="bloc-remb"><div class="chapeau"><h3>Entre nous</h3><span class="puce" id="bord-puce"></span></div>
-          <div class="corps serre" id="bord-remb"></div></div>
       </div>
       <div class="cartes c2">
         <div class="bloc"><div class="chapeau"><h3>Les dernières activités</h3></div>
           <div class="corps serre" id="bord-fil"></div></div>
-        <div class="bloc"><div class="chapeau"><h3>Ce qui arrive</h3><span class="pt">prochaines dates</span></div>
-          <div class="corps serre" id="bord-suite"></div></div>
+        <div class="bloc" id="bloc-remb"><div class="chapeau"><h3>Entre nous</h3><span class="puce" id="bord-puce"></span></div>
+          <div class="corps serre" id="bord-remb"></div></div>
       </div>
       <div class="bloc"><div class="chapeau"><h3>De l'écriture à l'écran</h3></div>
         <div class="corps"><div class="cartes c4" id="bord-frise"></div></div></div>
@@ -405,7 +416,7 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
         <div class="bloc"><div class="chapeau"><h3>Le financement</h3>
           <button class="btn mini" data-ouvre="f-objectif" data-droit="argent">Changer l'objectif</button></div>
           <div class="corps"><div class="anneau" id="budget-anneau"></div></div></div>
-        <div class="bloc"><div class="chapeau"><h3>D'où vient l'argent</h3></div>
+        <div class="bloc"><div class="chapeau"><h3>D'où vient le budget</h3></div>
           <div class="corps serre" id="budget-sources"></div></div>
       </div>
       <div class="bloc masque" id="f-objectif"><div class="chapeau"><h3>Objectif de budget</h3>
@@ -490,6 +501,9 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
           <div class="f large" id="zone-partage"><label>À partager entre</label>
             <div class="cases" id="cases-partage"></div>
             <p class="sous" style="margin-top:4px">Facultatif. Laisse vide si c'est pour toi seul ; sinon le montant est divisé entre les personnes cochées.</p></div>
+          <div class="f large" id="zone-ticket"><label>Ticket de caisse <span class="sous">— facultatif</span></label>
+            <input type="file" name="ticket" id="dep-ticket" accept="image/*,.pdf" capture="environment">
+            <p class="sous" id="dep-ticket-etat" style="margin-top:4px">Photographie-le : il reste attaché à la dépense.</p></div>
           <div class="f large"><button class="btn p" type="submit">Enregistrer la dépense</button></div>
         </form></div></div>
       <div class="bloc masque" id="f-remb"><div class="chapeau"><h3>Rembourser une avance</h3>
@@ -524,6 +538,10 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
       <div class="banniere"><img src="ph-tournages.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
         <div class="dedans"><p class="sur">Tournages</p><h1>Le terrain.</h1>
         <p class="d">Ce qui est prévu, ce qui est tourné, qui était là et les forfaits donnés.</p></div></div>
+      <div class="barre-actions">
+        <button class="btn p" data-ouvre="f-prevu" data-droit="tournage">+ Programmer un tournage</button>
+        <button class="btn" data-ouvre="f-tourn" data-droit="tournage">+ Journée tournée</button>
+      </div>
       <div class="cartes c4" id="tourn-chiffres"></div>
       <div class="cartes c2">
         <div class="bloc"><div class="chapeau"><h3>Stations filmées</h3>
@@ -555,6 +573,8 @@ input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:non
           <div class="f"><label>Station</label><select name="station" class="sel-station"></select></div>
           <div class="f masque zone-libre"><label>Nom du spot</label><input name="lieu" placeholder="Où exactement"></div>
           <div class="f"><label>Quoi</label><input name="titre" required placeholder="Face nord avec Victor"></div>
+          <div class="f large"><label>Qui vient</label><div class="cases" id="cases-prevus"></div></div>
+          <div class="f"><label>À la caméra</label><select name="cadreur" class="sel-cadreur"></select></div>
           <div class="f large"><button class="btn p" type="submit">Ajouter au calendrier</button></div>
         </form></div></div>
       <div class="bloc masque" id="f-tourn"><div class="chapeau"><h3>Noter une journée de tournage</h3>
@@ -1114,6 +1134,12 @@ function demarrer(){
   }
   etatStock('');
 }
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.bloc.menant') : null;
+  if(!b) return;
+  if(e.target.closest('a,button,input,select,textarea')) return;
+  aller(b.dataset.mene);
+});
 function aller(v, viaHash){
   $$('.bloc.feuille').forEach(function(b){ finEdition(); fermerBloc(b.id); });
   if(!voit(v)) v = 'bord';
@@ -1783,7 +1809,7 @@ function rendreBudget(){
       sous:c.objectif?'budget visé pour le film':'clique sur « Changer l\'objectif »'}) +
     carte({lib:'Signé (encaissé + facturé)', val:eur(c.acquis), ico:ICO.entrees, cl:'o',
       sous:c.objectif?Math.round(c.acquis/c.objectif*100)+' % de l\'objectif':''}) +
-    carte({lib:'Dépenses prévues', val:eur(prevision().reste), ico:ICO.depenses,
+    carte({lib:'Dépenses à venir', val:eur(prevision().reste), ico:ICO.depenses,
       sous:'devis et estimations à venir'}) +
     carte({lib:'Solde final estimé', val:eur(c.encaisse+c.facture+c.promis-c.depFilm-prevision().reste),
       ico:ICO.budget, cl:(c.encaisse+c.facture+c.promis-c.depFilm-prevision().reste)<0?'r':'v',
@@ -1800,16 +1826,18 @@ function rendreBudget(){
     '<circle cx="74" cy="74" r="'+R+'" fill="none" stroke="#1A2733" stroke-width="15"/>'+
     arc(pEnc,0,'#C9A063') + arc(pFac,pEnc,'#8A6E42') + arc(pPro,pEnc+pFac,'#3B4D5E') +
     '</svg><div class="mil"><div><b>'+esc(eurCourt(c.encaisse))+'</b><span>encaissé</span></div></div></div>'+
-    '<div class="leg">'+
-      '<div><i style="background:#C9A063"></i>Encaissé<b>'+esc(eur(c.encaisse))+'</b></div>'+
-      '<div><i style="background:#8A6E42"></i>Facturé<b>'+esc(eur(c.facture))+'</b></div>'+
-      '<div><i style="background:#3B4D5E"></i>Promis<b>'+esc(eur(c.promis))+'</b></div>'+
-      '<div><i style="background:#1A2733"></i>À trouver<b>'+esc(eur(c.aTrouver))+'</b></div>'+
+    '<div class="leg-anneau">'+
+      '<div><i style="background:#C9A063"></i><span class="t">Encaissé</span><b>'+esc(eur(c.encaisse))+'</b></div>'+
+      '<div><i style="background:#8A6E42"></i><span class="t">Facturé</span><b>'+esc(eur(c.facture))+'</b></div>'+
+      '<div><i style="background:#3B4D5E"></i><span class="t">Promis</span><b>'+esc(eur(c.promis))+'</b></div>'+
+      '<div><i style="background:#1A2733"></i><span class="t">À trouver</span><b>'+esc(eur(c.aTrouver))+'</b></div>'+
       '<div style="border-top:1px solid var(--ligne);padding-top:9px;margin-top:3px">'+
-        '<i style="background:transparent"></i>Dépensé pour le film<b style="color:var(--rouge)">− '+esc(eur(c.depFilm))+'</b></div>'+
-      '<div><i style="background:transparent"></i>Disponible aujourd\'hui<b style="color:'+
-        (c.reste<0?'var(--rouge)':'var(--vert)')+'">'+esc(eur(c.reste))+'</b></div>'+
-      '<div><i style="background:transparent"></i>Une fois tout encaissé<b style="color:var(--vert)">'+esc(eur(c.previsionnel))+'</b></div>'+
+        '<i style="background:transparent"></i><span class="t">Dépensé pour le film</span>'+
+        '<b style="color:var(--rouge)">− '+esc(eur(c.depFilm))+'</b></div>'+
+      '<div><i style="background:transparent"></i><span class="t">Disponible aujourd\'hui</span>'+
+        '<b style="color:'+(c.reste<0?'var(--rouge)':'var(--vert)')+'">'+esc(eur(c.reste))+'</b></div>'+
+      '<div><i style="background:transparent"></i><span class="t">Une fois tout encaissé</span>'+
+        '<b style="color:var(--vert)">'+esc(eur(c.previsionnel))+'</b></div>'+
     '</div>';
   var src = Object.keys(c.parSource);
   $('#budget-sources').innerHTML = src.length ? src.sort(function(a,b){return c.parSource[b].total-c.parSource[a].total})
@@ -1961,7 +1989,9 @@ function rendreDepenses(){
         '<div class="sous-t"><div class="mt">'+esc(eur(d.montant))+'</div>'+
         '<button class="puce '+(d.budget?(d.regle?'v':'or'):'')+'" style="margin-top:4px'+
         (peut('argent')?';cursor:pointer':'')+'"'+(peut('argent')?' data-nature="'+esc(d.id)+'"':'')+'>'+
-        (d.budget?(d.regle?'Remboursé':'Film'):(d.partage.length?'Partagée':'Courante'))+'</button></div>'+
+        (d.budget?(d.regle?'Remboursé':'Film'):(d.partage.length?'Partagée':'Courante'))+'</button>'+
+        (d.ticket ? '<button class="puce lien" style="margin-top:4px;cursor:pointer" data-fichier="'+
+          esc(d.ticket)+'">Ticket</button>' : '')+'</div>'+
         sup('depenses',d.id)+'</div>'; }).join('')
     : rienEncore('Aucune dépense', 'Le prochain plein d\'essence ou le café en bas des pistes.');
 }
@@ -2004,7 +2034,9 @@ function rendreTournages(){
   $('#liste-prevu').innerHTML = prochains.length ? prochains.slice(0,8).map(function(p){
       return '<div class="ligne"><div class="pastille">📅</div><div class="coeur">'+
         '<div class="t">'+esc(p.titre||'—')+'</div><div class="d">'+esc(jourLong(p.date))+
-        (p.lieu?' · '+esc(p.lieu):'')+'</div></div>'+
+        (p.lieu?' · '+esc(p.lieu):'')+
+        (p.qui && p.qui.length ? ' · '+esc(listeFr(p.qui.map(nomDe))) : '')+
+        (p.cadreur ? ' · '+esc(nomDe(p.cadreur))+' à la caméra' : '')+'</div></div>'+
         '<div class="sous-t"><button class="btn mini" data-ics="'+esc(p.id)+'">Agenda</button></div>'+
         sup('prevus',p.id,'tournage')+'</div>'; }).join('')
     : rienEncore('Rien de prévu', 'Cale les prochaines dates de tournage.');
@@ -2158,13 +2190,15 @@ function rendreEquipe(){
     return '<div class="solde"><div class="ini">'+esc(e.ini)+'</div><div class="q">'+
       '<b>'+esc(e.nom)+'</b><span>'+esc(e.rol)+(GENS[k]?' · a un accès':'')+'</span></div>'+
       '<div class="m" style="font-size:14px;color:'+(j?'var(--or)':'var(--faible)')+'">'+j+
-      '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(j>1?'s':'')+'</span></div></div>';
+      '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(j>1?'s':'')+
+      ' de tournage</span></div></div>';
   }).join('') + (etat.invites.length ? etat.invites.map(function(i){
       var j = jParPers[i.id]||0;
       return '<div class="solde"><div class="ini">'+esc(iniDe(i.id))+'</div><div class="q">'+
         '<b>'+esc(i.nom)+'</b><span>Invité</span></div>'+
         '<div class="m" style="font-size:14px;color:'+(j?'var(--or)':'var(--faible)')+'">'+j+
-        '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(j>1?'s':'')+'</span></div></div>';
+        '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(j>1?'s':'')+
+        ' de tournage</span></div></div>';
     }).join('') : '');
   var par = {};
   etat.casting.forEach(function(c){ par[c.statut] = (par[c.statut]||0)+1; });
@@ -2313,10 +2347,71 @@ function effacerBase(id){
    de travail tout de suite, sans attendre que les données soient chargées. */
 if(reglagesBase()){
   preparerBase();
+  if(document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', reprendreSession);
+  else reprendreSession();
 } else {
   if(document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', limiterAuxVisiteurs);
   else limiterAuxVisiteurs();
+}
+
+// ── Les fichiers vivent dans le seau « fichiers » de la base, pas dans
+//    la page : un dossier « partage » que l'invite peut lire, un dossier
+//    « interne » reserve a ceux qui ont un compte.
+function nomPropre(n){
+  return String(n || 'fichier').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80) || 'fichier';
+}
+
+function brancherFichiers(){
+  if(!sb) return;
+  stockAssets = {
+    upload: function(fichier, options){
+      var partage = !!(options && options.partage);
+      var chemin = (partage ? 'partage/' : 'interne/')
+        + Date.now() + '-' + Math.random().toString(36).slice(2,7)
+        + '-' + nomPropre(fichier.name);
+      return sb.storage.from('fichiers').upload(chemin, fichier, {
+        contentType: fichier.type || 'application/octet-stream', upsert: false
+      }).then(function(r){
+        if(r.error) throw r.error;
+        return {id: chemin, url: 'sb:' + chemin};
+      });
+    }
+  };
+  // Une adresse valable une heure, demandee au moment du clic.
+  ouvrirFichierRange = function(url){
+    var chemin = String(url).slice(3);
+    return sb.storage.from('fichiers').createSignedUrl(chemin, 3600)
+      .then(function(r){ return (r && r.data && r.data.signedUrl) || null; });
+  };
+  var z = $('#zone-fichier'); if(z) z.classList.remove('masque');
+}
+
+function ouvrirApp(qui){
+  moi = qui;
+  try{ localStorage.setItem('home2-qui', moi); }catch(e){}
+  $('#err').textContent = '';
+  $('#connexion').style.display = 'none';
+  $('#app').classList.add('ouvert');
+  demarrer();
+  brancherFichiers();
+}
+
+// Deja connecte sur cet appareil ? On entre sans rien redemander.
+function reprendreSession(){
+  if(!pretBase) return;
+  pretBase.then(function(){
+    if(!sb) return;
+    sb.auth.getSession().then(function(r){
+      var ses = r && r.data && r.data.session;
+      if(!ses || !ses.user || !ses.user.email) return;
+      var qui = String(ses.user.email).split('@')[0];
+      if(!GENS[qui] || moi) return;
+      ouvrirApp(qui);
+    }).catch(function(){});
+  });
 }
 
 function entrerParLaBase(qui, mdp){
@@ -2327,12 +2422,7 @@ function entrerParLaBase(qui, mdp){
       $('#mdp').select();
       return;
     }
-    $('#err').textContent = '';
-    moi = qui;
-    try{ localStorage.setItem('home2-qui', moi); }catch(e){}
-    $('#connexion').style.display = 'none';
-    $('#app').classList.add('ouvert');
-    demarrer();
+    ouvrirApp(qui);
   }).catch(function(e){
     console.warn(e);
     $('#err').textContent = 'La base ne répond pas.';
@@ -2488,21 +2578,42 @@ function versAgenda(evts, nom, bouton){
 
 /* ═══════ Documents ═══════ */
 var stockAssets = null;
+var ouvrirFichierRange = null;   // pose par la vitrine
+function ouvrirFichier(url){
+  if(!ouvrirFichierRange){ alert("Ce fichier n'est pas disponible ici."); return; }
+  var onglet = window.open('', '_blank');
+  ouvrirFichierRange(url).then(function(vraie){
+    if(!vraie){ if(onglet) onglet.close(); alert("Ce fichier est introuvable."); return; }
+    if(onglet) onglet.location.href = vraie; else window.location.href = vraie;
+  }).catch(function(){
+    if(onglet) onglet.close();
+    alert("Ce fichier n'a pas pu être ouvert.");
+  });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-fichier]') : null;
+  if(!b) return;
+  e.preventDefault();
+  ouvrirFichier(b.dataset.fichier);
+});
 function rendreDocuments(){
   var invite = GENS[moi] && GENS[moi].acces === 'lecture';
   var l = etat.documents.filter(function(d){ return !invite || d.public; });
   $('#liste-docs').innerHTML = l.length ? l.map(function(d){
-      var ouvrable = d.url && (/^https:\/\//.test(d.url) || d.url.indexOf('/_blob/') === 0
-        || /^[A-Za-z0-9][A-Za-z0-9._-]*\.(pdf|jpe?g|png|gif|webp|mp3|wav|mp4|webm|csv|txt)$/.test(d.url));
+      var range = d.url && d.url.indexOf('sb:') === 0;
+      var ouvrable = range || (d.url && (/^https:\/\//.test(d.url) || d.url.indexOf('/_blob/') === 0
+        || /^[A-Za-z0-9][A-Za-z0-9._-]*\.(pdf|jpe?g|png|gif|webp|mp3|wav|mp4|webm|csv|txt)$/.test(d.url)));
       return '<div class="ligne doc"><div class="pastille">'+(DOC_ICO[d.rubrique]||'📄')+'</div><div class="coeur">'+
         '<div class="t">'+esc(d.nom||'—')+'</div><div class="d">'+esc(DOC_RUB[d.rubrique]||'')+
         (d.taille?' · '+esc(poids(d.taille)):'')+' · ajouté par '+esc(nomDe(d.par||''))+
         (d.public?'':' · interne')+'</div></div>'+
         '<div class="sous-t" style="display:flex;gap:6px;align-items:center">'+(ouvrable
-          ? '<a class="btn mini" href="'+esc(d.url)+'" target="_blank" rel="noopener">Ouvrir</a>'
-            + (d.url.indexOf('http') === 0 && d.url.indexOf('/_blob/') < 0 ? ''
-               : '<button class="btn mini" data-dl="'+esc(d.url)+'" data-nom="'+esc(d.nom||'document')+'">Télécharger</button>')
-          : '<span class="puce r">lien manquant</span>')+'</div>'+
+          ? (range
+             ? '<button class="btn mini" data-fichier="'+esc(d.url)+'">Ouvrir</button>'
+             : '<a class="btn mini" href="'+esc(d.url)+'" target="_blank" rel="noopener">Ouvrir</a>'
+               + (d.url.indexOf('http') === 0 && d.url.indexOf('/_blob/') < 0 ? ''
+                  : '<button class="btn mini" data-dl="'+esc(d.url)+'" data-nom="'+esc(d.nom||'document')+'">Télécharger</button>'))
+          : '<span class="puce r">fichier à redéposer</span>')+'</div>'+
         sup('documents',d.id,'tournage')+'</div>'; }).join('')
     : rienEncore('Aucun document', invite ? 'Rien ne vous a encore été partagé.'
         : 'Le dossier de partenariat, un devis, un contrat…');
@@ -2600,6 +2711,13 @@ function preparerFormulaire(id){
     casesPour('#cases-presents', gens, [moi==='xavier'?'lucas':moi], true);
     casesPour('#cases-forfaits', gens, [], false);
     casesTexte('#cases-moyens', MOYENS, ['Caméra']);
+  }
+  if(id==='f-prevu'){
+    casesPour('#cases-prevus', gens, [moi==='xavier'?'lucas':moi], true);
+    var cad = document.querySelector('#form-prevu .sel-cadreur');
+    if(cad) cad.innerHTML = '<option value="">— personne de prévu —</option>' +
+      gens.map(function(k){
+        return '<option value="'+esc(k)+'">'+esc(nomDe(k))+'</option>'; }).join('');
   }
   if(id==='f-forfait'){
     casesPour('#cases-forf-pour', gens, [], true);
@@ -2724,13 +2842,32 @@ $('#form-entree').addEventListener('submit', function(e){
 });
 $('#form-dep').addEventListener('submit', function(e){
   e.preventDefault(); if(!peut('argent')) return;
-  var f = new FormData(this);
+  var form = this, f = new FormData(this);
   var remb = $('#bsc-remb').getAttribute('aria-pressed')==='true';
   var part = remb ? [] : lireCases('#cases-partage');
-  sauver('depenses', {montant:Number(f.get('montant')), intitule:String(f.get('intitule')||'').trim(),
+  var ligne = {montant:Number(f.get('montant')), intitule:String(f.get('intitule')||'').trim(),
     categorie:f.get('categorie'), payeur:f.get('payeur'), date:f.get('date'),
-    rembourse:remb, partage:part});
-  apresEnvoi(this,'f-dep');
+    rembourse:remb, partage:part};
+  var ch = $('#dep-ticket'), fichier = ch && ch.files && ch.files[0];
+  var etat1 = $('#dep-ticket-etat');
+  if(!fichier || !stockAssets){
+    if(fichier && !stockAssets && etat1)
+      etat1.textContent = "Le ticket n'a pas pu être joint ici ; la dépense est enregistrée.";
+    sauver('depenses', ligne);
+    apresEnvoi(form,'f-dep');
+    return;
+  }
+  if(etat1) etat1.textContent = 'Envoi du ticket…';
+  stockAssets.upload(fichier).then(function(a){
+    ligne.ticket = a.url || ('/_blob/'+a.id);
+    ligne.ticketNom = fichier.name || 'ticket';
+    sauver('depenses', ligne);
+    if(etat1) etat1.textContent = 'Photographie-le : il reste attaché à la dépense.';
+    apresEnvoi(form,'f-dep');
+  }).catch(function(err){
+    console.warn(err);
+    if(etat1) etat1.textContent = "Le ticket n'est pas passé. Réessaie, ou enregistre sans.";
+  });
 });
 $('#form-tourn').addEventListener('submit', function(e){
   e.preventDefault(); if(!peut('tournage')) return;
@@ -2750,8 +2887,9 @@ $('#form-prevu').addEventListener('submit', function(e){
   e.preventDefault(); if(!peut('tournage')) return;
   var f = new FormData(this);
   var lieu = lieuDuFormulaire(this, f), titre = String(f.get('titre')||'').trim();
+  var qui = lireCases('#cases-prevus'), cadreur = String(f.get('cadreur')||'');
   plageDuFormulaire(f).forEach(function(j){
-    sauver('prevus', {date:j, lieu:lieu, titre:titre});
+    sauver('prevus', {date:j, lieu:lieu, titre:titre, qui:qui, cadreur:cadreur});
   });
   apresEnvoi(this,'f-prevu');
 });
