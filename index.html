@@ -235,7 +235,6 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .cal.dispo .jc .g.oui{background:var(--vert);border-color:var(--vert);color:#06271A}
 .cal.dispo .jc .g.non{background:var(--rouge);border-color:var(--rouge);color:#2B0B06}
 .cal.dispo .jc.tous{background:rgba(95,181,138,.17);border-color:rgba(95,181,138,.5)}
-.cal.dispo .jc.bloque{background:rgba(214,106,94,.12)}
 .cal.dispo .jc.tourne{outline:2px solid var(--or);outline-offset:-2px}
 .leg{display:flex;gap:14px;margin-top:12px;font-size:11.5px;color:var(--faible);flex-wrap:wrap;align-items:center}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -2309,10 +2308,9 @@ function rendreDispos(){
     var iso = isoDe(an, mo, j);
     var etats = QUI_DISPO.map(function(k){ return tous[k][iso] || ''; });
     var libre = etats.every(function(e){ return e === 'oui'; });
-    var bloque = etats.some(function(e){ return e === 'non'; });
     if(libre) libresMois++;
     if(jeSaisis && tous[moi][iso] === 'non') mesNon++;
-    var cl = 'jc' + (iso===auj?' auj':'') + (libre?' tous':(bloque?' bloque':''))
+    var cl = 'jc' + (iso===auj?' auj':'') + (libre?' tous':'')
       + ((tDates[iso]||pDates[iso])?' tourne':'');
     h += '<div class="'+cl+'" data-jour="'+iso+'"><span class="num">'+j+'</span>'
       + '<span class="gens">' + QUI_DISPO.map(function(k, n){
