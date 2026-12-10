@@ -1,0 +1,63 @@
+{
+ "rentrees": [
+  {
+   "id": "mxg8j0h125m8b",
+   "date": "2026-12-09",
+   "source": "Portes du Soleil",
+   "compte": "lucas",
+   "statut": "promis",
+   "note": "Partenaire Principal",
+   "par": "lucas"
+  }
+ ],
+ "depenses": [],
+ "tournages": [],
+ "prevus": [],
+ "prevision": [],
+ "idees": [],
+ "partenaires": [
+  {
+   "id": "mxg8n2kcmkx2z",
+   "nom": "Portes Du Soleil",
+   "contact": "Xavier",
+   "statut": "attente",
+   "referent": "lucas",
+   "par": "lucas"
+  }
+ ],
+ "casting": [],
+ "invites": [
+  {
+   "id": "inv-delerue-mxg9",
+   "nom": "de le rue",
+   "par": "lucas"
+  }
+ ],
+ "dotations": [
+  {
+   "id": "mxg9427x1lpj2",
+   "date": "2026-12-09",
+   "nombre": 10,
+   "source": "Portes du Soleil",
+   "note": "",
+   "par": "lucas"
+  }
+ ],
+ "forfaits": [
+  {
+   "id": "mxg94doejpgaq",
+   "date": "2026-12-09",
+   "nombre": 1,
+   "pour": [
+    "inv-delerue-mxg9"
+   ],
+   "ou": "",
+   "note": "",
+   "par": "lucas"
+  }
+ ],
+ "documents": [],
+ "remboursements": [],
+ "dispos": [],
+ "reglages": []
+}

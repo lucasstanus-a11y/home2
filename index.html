@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOME 2 — Le film</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Régie de production du film de ski freeride HOME 2, d'Oscar Mandin et Lucas Stanus, dans les Portes du Soleil. On y suit le budget estimé et réel, les entrées d'argent et leur statut, les dépenses à rembourser par le film ou à partager entre nous à la manière d'un Tricount, les journées de tournage avec l'équipe et les forfaits donnés, le calendrier prévisionnel, les idées de séquences et les partenaires. Chaque personne a son accès. Interface sombre bleu nuit et or avec photos de montagne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#080D13; --nuit2:#0E161E; --nuit3:#141F2A; --nuit4:#1A2733;
+  --ligne:#1E2B38; --ligne2:#293848;
+  --or:#C9A063; --or-clair:#E2C58F; --or-sombre:#7E6540;
+  --blanc:#FFFFFF; --txt:#A7B4C0; --faible:#6B7A87;
+  --vert:#5FB58A; --rouge:#D4705F; --bleu:#6B9BC4;
+  --r:14px; --pad:clamp(16px,3.4vw,32px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--nuit);color:var(--txt);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+h1,h2,h3,h4{color:var(--blanc);font-weight:800;letter-spacing:-.03em;line-height:1.06}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--or);text-decoration:none}
+.sur{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+.trait{width:30px;height:2px;background:var(--or);border:0;margin:0 0 12px}
+.masque{display:none!important}
+
+/* ═══ CONNEXION ═══ */
+#connexion{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--nuit);overflow:auto;padding:22px}
+#connexion .fond{position:absolute;inset:0;background:url('ph-connexion.jpg') center/cover no-repeat;opacity:.55}
+#connexion .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,19,.5) 0%,rgba(8,13,19,.82) 48%,var(--nuit) 100%)}
+.boite{position:relative;width:100%;max-width:430px;text-align:center}
+.boite img.lettrage{width:min(250px,58vw);filter:drop-shadow(0 6px 30px rgba(0,0,0,.65))}
+.boite .deux{font-size:38px;font-weight:800;color:var(--or);vertical-align:12px;margin-left:4px;letter-spacing:-.04em}
+.boite .ss{margin:5px 0 30px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#93A4B2}
+.profils{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px}
+.profil{border:1px solid var(--ligne);background:rgba(14,22,30,.8);backdrop-filter:blur(8px);border-radius:12px;padding:13px 9px;text-align:center;transition:.18s}
+.profil:hover{border-color:var(--or-sombre)}
+.profil[aria-pressed="true"]{border-color:var(--or);background:rgba(201,160,99,.13)}
+.profil .ini{width:36px;height:36px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;background:var(--nuit3);color:var(--or);font-weight:800;font-size:13px;border:1px solid var(--ligne2)}
+.profil[aria-pressed="true"] .ini{background:var(--or);color:var(--nuit);border-color:var(--or)}
+.profil .nom{color:var(--blanc);font-weight:700;font-size:13.5px}
+.profil .rol{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faible);margin-top:2px}
+.champ{width:100%;background:rgba(14,22,30,.85);border:1px solid var(--ligne);border-radius:11px;padding:13px 15px;color:var(--blanc);outline:0;transition:.18s;font-size:15px}
+.champ::placeholder{color:#5D6B78}
+.champ:focus{border-color:var(--or);background:var(--nuit2)}
+.btn-or{width:100%;background:var(--or);color:#101A12;font-weight:800;border-radius:11px;padding:14px;margin-top:9px;transition:.18s;font-size:15px}
+.btn-or:hover{background:var(--or-clair)}
+.erreur{color:var(--rouge);font-size:13px;margin-top:11px;min-height:18px}
+.pied-co{margin-top:24px;font-size:11.5px;color:#56646F;line-height:1.7}
+
+/* ═══ CHARPENTE ═══ */
+#app{display:none;min-height:100%}
+#app.ouvert{display:block}
+.rail{position:fixed;left:0;top:0;bottom:0;width:214px;background:var(--nuit2);border-right:1px solid var(--ligne);padding:24px 13px;display:flex;flex-direction:column;z-index:20}
+.rail .marque{display:flex;align-items:center;gap:8px;padding:0 9px 20px;border-bottom:1px solid var(--ligne);margin-bottom:14px}
+.rail .marque img{height:25px;opacity:.95}
+.rail .marque b{color:var(--or);font-size:16px;font-weight:800}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
+.nav button{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:9px;color:var(--txt);font-size:13.5px;font-weight:500;text-align:left;width:100%;transition:.15s}
+.nav button svg{width:17px;height:17px;flex:0 0 17px;stroke:currentColor;fill:none;stroke-width:1.7;opacity:.8}
+.nav button:hover{background:var(--nuit3);color:var(--blanc)}
+.nav button.actif{background:rgba(201,160,99,.14);color:var(--or);font-weight:700}
+.moi{border-top:1px solid var(--ligne);padding-top:13px;display:flex;align-items:center;gap:9px}
+.moi .ini{width:32px;height:32px;border-radius:50%;background:var(--or);color:var(--nuit);display:grid;place-items:center;font-weight:800;font-size:12px;flex:0 0 32px}
+.moi .q{flex:1;min-width:0}
+.moi .q b{display:block;color:var(--blanc);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moi .q span{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faible)}
+.moi button{color:var(--faible);font-size:11px;padding:4px}
+.moi button:hover{color:var(--or)}
+main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
+
+/* ═══ BANDEAU PHOTO ═══ */
+.banniere{position:relative;margin:0 calc(var(--pad)*-1) 20px;height:clamp(168px,21vw,232px);overflow:hidden;display:flex;align-items:flex-end}
+.banniere img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banniere .ombre{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,19,.94) 0%,rgba(8,13,19,.74) 42%,rgba(8,13,19,.28) 100%)}
+.banniere .bas{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(180deg,transparent,var(--nuit))}
+.banniere .dedans{position:relative;padding:0 var(--pad) 20px;width:100%}
+.banniere h1{font-size:clamp(27px,4.6vw,42px);margin:7px 0 5px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.banniere p.d{font-size:14px;max-width:60ch;color:#B7C3CE}
+.banniere .sur{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+
+/* ═══ CARTES ═══ */
+.cartes{display:grid;gap:11px;margin-bottom:12px}
+.c4{grid-template-columns:repeat(auto-fit,minmax(192px,1fr))}
+.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.c2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.carte{background:var(--nuit2);border:1px solid var(--ligne);border-radius:var(--r);padding:16px}
+.carte .haut{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.carte .haut svg{width:16px;height:16px;stroke:var(--or);fill:none;stroke-width:1.8;flex:0 0 16px}
+.carte.or{background:linear-gradient(145deg,#CDA468,#AE8A4E);border-color:var(--or)}
+.carte.or .lib,.carte.or .val,.carte.or .sous{color:#131E28}
+.carte.or .lib{opacity:.8} .carte.or .haut svg{stroke:#131E28}
+.lib{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faible)}
+.val{font-size:clamp(24px,3.3vw,31px);font-weight:800;color:var(--blanc);letter-spacing:-.035em;line-height:1.1}
+.val.v{color:var(--vert)} .val.r{color:var(--rouge)} .val.o{color:var(--or)}
+.val small{font-size:.52em;font-weight:600;color:var(--faible);letter-spacing:0;margin-left:5px}
+.sous{font-size:12.5px;color:var(--faible);margin-top:4px}
+.barre-p{height:5px;background:var(--nuit4);border-radius:5px;overflow:hidden;margin-top:10px}
+.barre-p i{display:block;height:100%;background:linear-gradient(90deg,var(--or-sombre),var(--or));border-radius:5px;transition:width .5s}
+.carte.or .barre-p{background:rgba(19,30,40,.3)}
+.carte.or .barre-p i{background:#131E28}
+
+.bloc{background:var(--nuit2);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.bloc .chapeau{display:flex;align-items:center;justify-content:space-between;gap:11px;padding:14px 17px;border-bottom:1px solid var(--ligne);flex-wrap:wrap}
+.bloc .chapeau h3{font-size:15px}
+.bloc .chapeau .pt{font-size:12.5px;color:var(--faible);font-weight:500}
+.corps{padding:17px}
+.corps.serre{padding:0}
+
+/* ═══ LIGNES ═══ */
+.ligne{display:flex;align-items:center;gap:12px;padding:12px 17px;border-bottom:1px solid var(--ligne);transition:.14s}
+.ligne:last-child{border-bottom:0}
+.ligne:hover{background:#111C25}
+.pastille{width:36px;height:36px;border-radius:9px;background:var(--nuit3);display:grid;place-items:center;font-size:15px;flex:0 0 36px;border:1px solid var(--ligne2);overflow:hidden}
+.pastille.p{font-size:11px;font-weight:800;color:var(--or)}
+.ligne .coeur{flex:1;min-width:0}
+.ligne .t{color:var(--blanc);font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ligne .d{font-size:12.5px;color:var(--faible);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ligne .sous-t{text-align:right;flex:0 0 auto}
+.ligne .mt{color:var(--blanc);font-weight:700;font-size:15px;white-space:nowrap;letter-spacing:-.02em}
+.sup{color:#3F4D59;font-size:17px;padding:4px 7px;line-height:1;border-radius:6px;flex:0 0 auto}
+.sup:hover{color:var(--rouge);background:rgba(212,112,95,.1)}
+.puce{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:30px;border:1px solid var(--ligne2);color:var(--faible);white-space:nowrap}
+.puce.or{color:var(--or);border-color:var(--or-sombre);background:rgba(201,160,99,.11)}
+.puce.v{color:var(--vert);border-color:#2E5A46;background:rgba(95,181,138,.1)}
+.puce.r{color:var(--rouge);border-color:#68382F;background:rgba(212,112,95,.1)}
+.puce.b{color:var(--bleu);border-color:#35536E;background:rgba(107,155,196,.1)}
+.vide{padding:38px 20px;text-align:center;color:var(--faible);font-size:13.5px}
+.vide b{display:block;color:#8795A2;font-weight:600;margin-bottom:4px;font-size:15px}
+
+/* ═══ FORMULAIRES ═══ */
+.btn{background:var(--nuit3);border:1px solid var(--ligne2);color:var(--blanc);font-weight:600;font-size:13px;padding:9px 14px;border-radius:9px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--or-sombre);color:var(--or)}
+.btn.p{background:var(--or);border-color:var(--or);color:#131E28;font-weight:800}
+.btn.p:hover{background:var(--or-clair);color:#131E28}
+.btn.mini{font-size:12px;padding:6px 11px}
+.form{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.large{grid-column:1/-1}
+.f label{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--faible)}
+.f input,.f select,.f textarea{background:var(--nuit);border:1px solid var(--ligne2);border-radius:9px;padding:11px 13px;color:var(--blanc);outline:0;width:100%;transition:.15s;font-size:15px;font-family:inherit}
+.f textarea{resize:vertical;min-height:72px;line-height:1.5}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--or)}
+.f select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A87' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:33px}
+.cases{display:flex;flex-wrap:wrap;gap:7px}
+.case{display:inline-flex;align-items:center;gap:7px;background:var(--nuit);border:1px solid var(--ligne2);border-radius:30px;padding:8px 13px;font-size:13.5px;transition:.15s;user-select:none}
+.case:hover{border-color:var(--or-sombre)}
+.case[aria-pressed="true"]{border-color:var(--or);background:rgba(201,160,99,.13);color:var(--or);font-weight:600}
+.case .pt{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ligne2);flex:0 0 14px;position:relative}
+.case[aria-pressed="true"] .pt{background:var(--or);border-color:var(--or)}
+.case[aria-pressed="true"] .pt::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #131E28;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bascule{display:flex;align-items:center;gap:12px;background:var(--nuit);border:1px solid var(--ligne2);border-radius:11px;padding:13px 15px;transition:.15s;width:100%;text-align:left}
+.bascule[aria-pressed="true"]{border-color:var(--or);background:rgba(201,160,99,.1)}
+.bascule .levier{width:40px;height:23px;border-radius:30px;background:var(--nuit4);position:relative;flex:0 0 40px;transition:.2s;border:1px solid var(--ligne2)}
+.bascule[aria-pressed="true"] .levier{background:var(--or);border-color:var(--or)}
+.bascule .levier::after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#7C8B99;transition:.2s}
+.bascule[aria-pressed="true"] .levier::after{left:20px;background:#131E28}
+.bascule .q{flex:1;min-width:0}
+.bascule .q b{display:block;color:var(--blanc);font-size:14px;font-weight:600}
+.bascule .q span{font-size:12px;color:var(--faible)}
+
+/* ═══ SOLDES, ANNEAU, CALENDRIER ═══ */
+.solde{display:flex;align-items:center;gap:12px;padding:13px 17px;border-bottom:1px solid var(--ligne)}
+.solde:last-child{border-bottom:0}
+.solde .ini{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:0 0 37px;background:var(--nuit3);color:var(--or);border:1px solid var(--ligne2)}
+.solde .q{flex:1;min-width:0}
+.solde .q b{display:block;color:var(--blanc);font-size:14.5px;font-weight:600}
+.solde .q span{font-size:12px;color:var(--faible)}
+.solde .m{font-weight:800;font-size:16px;white-space:nowrap;letter-spacing:-.02em}
+.jauge{height:4px;background:var(--nuit4);border-radius:4px;overflow:hidden;margin-top:6px}
+.jauge i{display:block;height:100%;border-radius:4px;background:var(--or)}
+.remb{display:flex;align-items:center;gap:8px;padding:11px 17px;border-bottom:1px solid var(--ligne);font-size:14px;flex-wrap:wrap}
+.remb:last-child{border-bottom:0}
+.remb b{color:var(--blanc);font-weight:600}
+.remb .fl{color:var(--or);font-size:12.5px}
+.remb .m{margin-left:auto;color:var(--or);font-weight:800;white-space:nowrap}
+.anneau{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.anneau .disque{position:relative;width:148px;height:148px;flex:0 0 148px}
+.anneau .disque svg{transform:rotate(-90deg)}
+.anneau .mil{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.anneau .mil b{display:block;font-size:22px;font-weight:800;color:var(--blanc);letter-spacing:-.03em}
+.anneau .mil span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faible)}
+.leg{flex:1;min-width:190px;display:flex;flex-direction:column;gap:9px}
+.leg div{display:flex;align-items:center;gap:9px;font-size:13.5px}
+.leg i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.leg b{margin-left:auto;color:var(--blanc);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .jn{text-align:center;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faible);padding:5px 0}
+.cal .jc{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:13px;color:var(--txt);position:relative;border:1px solid transparent}
+.cal .jc.hors{color:#38444F}
+.cal .jc.auj{border-color:var(--ligne2);font-weight:700;color:var(--blanc)}
+.cal .jc.plein{background:rgba(201,160,99,.17);color:var(--or-clair);font-weight:700;cursor:pointer}
+.cal .jc.prev{background:var(--nuit3);color:#9FB0BE;font-weight:600;cursor:pointer}
+.cal .jc .pt{position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--or)}
+.cal.dispo .jc{cursor:pointer;background:var(--nuit3);border:1px solid var(--ligne);gap:3px}
+.cal.dispo .jc.hors{background:transparent;border-color:transparent;cursor:default}
+.cal.dispo .jc:not(.hors):hover{border-color:var(--or-sombre)}
+.cal.dispo .jc .num{font-size:13px;font-weight:600;line-height:1}
+.cal.dispo .jc .gens{display:flex;gap:2px;height:7px;align-items:center}
+.cal.dispo .jc .g{width:7px;height:7px;border-radius:50%;background:var(--nuit4)}
+.cal.dispo .jc .g.oui{background:var(--vert)}
+.cal.dispo .jc .g.non{background:var(--rouge)}
+.cal.dispo .jc.tous{background:rgba(95,181,138,.17);border-color:rgba(95,181,138,.5)}
+.cal.dispo .jc.bloque{background:rgba(214,106,94,.12)}
+.cal.dispo .jc.tourne{outline:2px solid var(--or);outline-offset:-2px}
+.leg{display:flex;gap:14px;margin-top:12px;font-size:11.5px;color:var(--faible);flex-wrap:wrap;align-items:center}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bandeau{display:flex;align-items:center;gap:12px;padding:14px 17px;border-radius:var(--r);margin-bottom:12px;
+  background:rgba(214,106,94,.12);border:1px solid rgba(214,106,94,.4);flex-wrap:wrap}
+.bandeau .txt{flex:1;min-width:190px}
+.bandeau .txt b{display:block;color:var(--blanc);font-size:14.5px}
+.bandeau .txt span{font-size:12.5px;color:var(--faible)}
+.cal-tete{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.cal-tete b{color:var(--blanc);font-size:14.5px;font-weight:700;text-transform:capitalize}
+.cal-tete button{width:28px;height:28px;border-radius:7px;border:1px solid var(--ligne2);color:var(--txt);font-size:14px;line-height:1}
+.cal-tete button:hover{border-color:var(--or);color:var(--or)}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.gal .ph{aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--ligne);position:relative}
+.gal .ph img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.gal .ph:hover img{transform:scale(1.05)}
+.gal .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 8px;font-size:11.5px;color:#D5DEE5;font-weight:600;background:linear-gradient(transparent,rgba(8,13,19,.9))}
+.bandeau{display:flex;align-items:center;gap:9px;background:rgba(201,160,99,.09);border:1px solid var(--or-sombre);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--or-clair);margin:14px 0 0}
+.bandeau b{font-weight:700}
+.lecture{background:rgba(107,155,196,.09);border-color:#35536E;color:#9DBDD9}
+.barre{display:none}
+
+@media(max-width:860px){
+  .rail{left:0;right:0;top:0;bottom:auto;width:auto;height:56px;flex-direction:row;align-items:center;padding:0 15px;border-right:0;border-bottom:1px solid var(--ligne)}
+  .rail .marque{border:0;margin:0;padding:0;flex:1}
+  .nav{display:none}
+  .moi{border:0;padding:0;gap:8px}
+  .moi .q{display:none}
+  main{margin-left:0;padding-top:56px;padding-bottom:102px}
+  .banniere{height:150px}
+  .barre{display:flex;overflow-x:auto;scrollbar-width:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,22,30,.97);backdrop-filter:blur(14px);border-top:1px solid var(--ligne);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+  .barre::-webkit-scrollbar{display:none}
+  .barre button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 9px;color:var(--faible);font-size:9.5px;font-weight:600;flex:0 0 auto;min-width:60px}
+  .barre button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7}
+  .barre button.actif{color:var(--or)}
+  .ligne{padding:11px 14px;gap:10px}
+  .corps{padding:14px}
+  .bloc .chapeau{padding:13px 14px}
+  .anneau .disque{width:124px;height:124px;flex:0 0 124px}
+  .bloc.feuille{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;
+    display:flex;flex-direction:column;background:var(--nuit2);overflow:hidden}
+  .bloc.feuille .chapeau{position:sticky;top:0;z-index:2;background:var(--nuit2);
+    padding-top:calc(14px + env(safe-area-inset-top));flex:0 0 auto}
+  .bloc.feuille .chapeau h3{font-size:17px}
+  .bloc.feuille .corps{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  body.fige{overflow:hidden}
+  .carte{padding:13px}
+  .lib{font-size:9px;letter-spacing:.09em}
+  .bloc .chapeau{gap:8px}
+  .bloc .chapeau > span{flex-wrap:wrap}
+  .solde{flex-wrap:wrap}
+  .solde .q{flex:1 1 55%}
+  .action-haut{width:100%}
+}
+@media(max-width:440px){
+  .c4{grid-template-columns:1fr 1fr}
+  .cal .jc{font-size:12px}
+  .banniere p.d{font-size:13px}
+  .val{font-size:21px}
+  .form{grid-template-columns:1fr}
+  .profils{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ CONNEXION ══════ -->
+<section id="connexion">
+  <div class="fond"></div><div class="voile"></div>
+  <div class="boite">
+    <div><img class="lettrage" src="lettrage-home.png" alt="Home"><span class="deux">2</span></div>
+    <p class="ss">Un film d'Oscar Mandin &amp; Lucas Stanus</p>
+    <div class="profils" id="profils"></div>
+    <input class="champ" type="password" id="mdp" placeholder="Code d'accès" autocomplete="off" inputmode="numeric">
+    <button class="btn-or" id="entrer">Entrer</button>
+    <p class="erreur" id="err"></p>
+    <p class="pied-co">Un film d'Oscar Mandin &amp; Lucas Stanus<br>Les Gets · Portes du Soleil</p>
+  </div>
+</section>
+
+<div id="app">
+  <aside class="rail">
+    <div class="marque"><img src="lettrage-home.png" alt=""><b>2</b></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="moi">
+      <div class="ini" id="moi-ini"></div>
+      <div class="q"><b id="moi-nom"></b><span id="moi-rol"></span></div>
+      <button id="sortir">Sortir</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ─── VUE D'ENSEMBLE ─── -->
+    <section class="vue" id="v-bord">
+      <div class="banniere"><img src="ph-bord.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Production · Home 2</p><h1>Où on en est.</h1>
+        <p class="d">La suite du film de freeride d'Oscar Mandin, dans les Portes du Soleil. Tournage sur deux hivers, avant-première automne 2028.</p></div></div>
+      <div id="etat-stock"></div>
+      <div id="bord-alerte"></div>
+      <div class="cartes c4" id="bord-chiffres"></div>
+      <div class="cartes c4" id="bord-rembourser"></div>
+      <div class="cartes c2">
+        <div class="bloc" id="bloc-caisse"><div class="chapeau"><h3>Où est l'argent du film</h3></div>
+          <div class="corps serre" id="bord-caisse"></div></div>
+        <div class="bloc" id="bloc-remb"><div class="chapeau"><h3>Entre nous</h3><span class="puce" id="bord-puce"></span></div>
+          <div class="corps serre" id="bord-remb"></div></div>
+      </div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Les dernières activités</h3></div>
+          <div class="corps serre" id="bord-fil"></div></div>
+        <div class="bloc"><div class="chapeau"><h3>Ce qui arrive</h3><span class="pt">prochaines dates</span></div>
+          <div class="corps serre" id="bord-suite"></div></div>
+      </div>
+      <div class="bloc"><div class="chapeau"><h3>De l'écriture à l'écran</h3></div>
+        <div class="corps"><div class="cartes c4" id="bord-frise"></div></div></div>
+    </section>
+
+    <!-- ─── BUDGET ─── -->
+    <section class="vue masque" id="v-budget">
+      <div class="banniere"><img src="ph-budget.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Budget</p><h1>Estimé &amp; réel.</h1>
+        <p class="d">Ce qu'on vise, ce qui est signé, ce qui est encore à trouver.</p></div></div>
+      <div class="cartes c4" id="budget-chiffres"></div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Le financement</h3>
+          <button class="btn mini" data-ouvre="f-objectif" data-droit="argent">Changer l'objectif</button></div>
+          <div class="corps"><div class="anneau" id="budget-anneau"></div></div></div>
+        <div class="bloc"><div class="chapeau"><h3>D'où vient l'argent</h3></div>
+          <div class="corps serre" id="budget-sources"></div></div>
+      </div>
+      <div class="bloc masque" id="f-objectif"><div class="chapeau"><h3>Objectif de budget</h3>
+        <button class="btn mini" data-ferme="f-objectif">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-objectif">
+          <div class="f"><label>Budget visé pour le film (€)</label><input type="number" name="objectif" step="500" min="0" inputmode="decimal" placeholder="45000"></div>
+          <div class="f"><label>&nbsp;</label><button class="btn p" type="submit">Enregistrer</button></div>
+        </form></div></div>
+      <div class="bloc masque" id="f-prevision"><div class="chapeau"><h3>Ajouter une dépense prévue</h3>
+        <button class="btn mini" data-ferme="f-prevision">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-prevision">
+          <div class="f"><label>Quoi</label><input name="intitule" required placeholder="Monteur, 3 semaines"></div>
+          <div class="f"><label>Montant estimé (€)</label><input type="number" name="montant" step="50" min="0" required inputmode="decimal" placeholder="4500"></div>
+          <div class="f"><label>Rubrique</label><select name="rubrique">
+            <option value="production">Production — montage, étalonnage, motion design, musique</option>
+            <option value="tournage">Tournage — guide, hélico, groupe électrogène, location</option>
+            <option value="terrain">Terrain — déplacements, hébergement, repas</option>
+            <option value="diffusion">Diffusion — festivals, avant-première, communication</option>
+            <option value="autre">Autre</option></select></div>
+          <div class="f"><label>Où ça en est</label><select name="statut">
+            <option value="prevu">Estimé</option><option value="devis">Devis reçu</option>
+            <option value="engage">Engagé</option><option value="regle">Réglé</option></select></div>
+          <div class="f"><label>Quand</label><input name="quand" placeholder="Été 2027, après le 2e hiver…"></div>
+          <div class="f"><label>Rattachée à une journée</label>
+            <select name="session" id="sel-session"><option value="">— aucune</option></select></div>
+          <div class="f"><label>Prestataire / note</label><input name="note" placeholder="À caler avec le monteur"></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Ce qu'il reste à payer</h3>
+        <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button class="btn mini" data-vp="rubrique" aria-pressed="true">Par rubrique</button>
+          <button class="btn mini" data-vp="session" aria-pressed="false">Par tournage</button>
+          <button class="btn p" data-ouvre="f-prevision" data-droit="argent">+ Dépense prévue</button></span></div>
+        <div class="corps serre" id="budget-prevision"></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Dépenses par poste</h3><span class="pt">réel déjà engagé</span></div>
+        <div class="corps serre" id="budget-postes"></div></div>
+    </section>
+
+    <!-- ─── ENTRÉES ─── -->
+    <section class="vue masque" id="v-entrees">
+      <div class="banniere"><img src="ph-entrees.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Entrées</p><h1>L'argent qui rentre.</h1>
+        <p class="d">Chaque somme : de qui elle vient, sur quel compte elle arrive, et où elle en est.</p></div></div>
+      <div class="cartes c4" id="entrees-chiffres"></div>
+      <div class="bloc masque" id="f-entree"><div class="chapeau"><h3>Ajouter une entrée</h3>
+        <button class="btn mini" data-ferme="f-entree">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-entree">
+          <div class="f"><label>Montant (€)</label><input type="number" name="montant" step="0.01" min="0" required inputmode="decimal" placeholder="20000"></div>
+          <div class="f"><label>De qui</label><input name="source" required placeholder="Portes du Soleil" list="l-sources"><datalist id="l-sources"></datalist></div>
+          <div class="f"><label>Sur le compte de</label><select name="compte"><option value="lucas">Lucas</option><option value="oscar">Oscar</option><option value="commun">Compte de production</option></select></div>
+          <div class="f"><label>Où ça en est</label><select name="statut"><option value="encaisse">Encaissé</option><option value="facture">Facturé</option><option value="promis">Promis</option></select></div>
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Ce que c'est</label><input name="note" placeholder="Partenaire principal, 1er versement"></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer l'entrée</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Toutes les entrées</h3>
+        <button class="btn p" data-ouvre="f-entree" data-droit="argent">+ Ajouter une entrée</button></div>
+        <div class="corps serre" id="liste-entrees"></div></div>
+    </section>
+
+    <!-- ─── DÉPENSES ─── -->
+    <section class="vue masque" id="v-depenses">
+      <div class="banniere"><img src="ph-depenses.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Dépenses</p><h1>Qui a payé quoi.</h1>
+        <p class="d">Soit le film rembourse, soit on partage entre nous. La page calcule les comptes.</p></div></div>
+      <div class="cartes c4" id="dep-chiffres"></div>
+      <div class="cartes c4" id="dep-rembourser"></div>
+      <div class="bloc masque" id="f-dep"><div class="chapeau"><h3>Noter une dépense</h3>
+        <button class="btn mini" data-ferme="f-dep">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-dep">
+          <div class="f"><label>Qui a payé</label><select name="payeur" id="sel-payeur"></select></div>
+          <div class="f"><label>Montant (€)</label><input type="number" name="montant" step="0.01" min="0" required inputmode="decimal" placeholder="25"></div>
+          <div class="f"><label>C'était quoi</label><input name="intitule" required placeholder="Restaurant du Pléney"></div>
+          <div class="f"><label>Catégorie</label><select name="categorie">
+            <option>Restaurant</option><option>Essence</option><option>Forfait de ski</option><option>Matériel image</option>
+            <option>Hébergement</option><option>Péage / parking</option><option>Guide / sécurité</option><option>Déplacement</option><option>Autre</option></select></div>
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f large"><button type="button" class="bascule" id="bsc-remb" aria-pressed="false">
+            <span class="levier"></span><span class="q"><b>Compte dans le budget du film</b>
+            <span>À cocher pour les gros postes : journée de tournage, monteur, coloriste, prestataire.
+            Décoché, c'est une dépense courante — restaurant, essence — hors financement, qu'on se rembourse plus tard si on veut.</span></span></button></div>
+          <div class="f large" id="zone-partage"><label>À partager entre</label>
+            <div class="cases" id="cases-partage"></div>
+            <p class="sous" style="margin-top:4px">Facultatif. Laisse vide si c'est pour toi seul ; sinon le montant est divisé entre les personnes cochées.</p></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer la dépense</button></div>
+        </form></div></div>
+      <div class="bloc masque" id="f-remb"><div class="chapeau"><h3>Rembourser une avance</h3>
+        <button class="btn mini" data-ferme="f-remb">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-remb">
+          <div class="f"><label>On rembourse</label><select name="qui" id="sel-remb-qui"></select></div>
+          <div class="f"><label>Montant (€)</label><input type="number" name="montant" step="0.01" min="0" required inputmode="decimal"></div>
+          <input type="hidden" name="nature" id="remb-nature" value="film">
+          <div class="f"><label>Depuis quel compte</label><select name="compte">
+            <option value="commun">Compte de production</option><option value="lucas">Lucas</option><option value="oscar">Oscar</option></select></div>
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f large"><button class="btn p" type="submit">C'est remboursé</button>
+            <p class="sous" style="margin-top:6px">Les avances les plus anciennes sont soldées en premier, jusqu'au montant indiqué.</p></div>
+        </form></div></div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Ce que le film doit rembourser</h3>
+          <span class="puce or" id="dep-total-av"></span></div><div class="corps serre" id="dep-avances"></div></div>
+        <div class="bloc"><div class="chapeau"><h3>Dépenses courantes avancées</h3>
+          <span class="pt">hors financement</span></div><div class="corps serre" id="dep-courant"></div></div>
+        <div class="bloc"><div class="chapeau"><h3>Qui rembourse qui</h3><span class="pt">dépenses partagées</span></div><div class="corps serre" id="dep-remb"></div></div>
+      </div>
+      <div class="bloc"><div class="chapeau"><h3>Toutes les dépenses</h3>
+        <button class="btn p" data-ouvre="f-dep" data-droit="argent">+ Ajouter une dépense</button></div>
+        <div class="corps serre" id="liste-dep"></div></div>
+      <div class="bloc" id="bloc-remb-faits"><div class="chapeau"><h3>Remboursements faits</h3>
+        <span class="pt">historique</span></div>
+        <div class="corps serre" id="liste-remb-faits"></div></div>
+    </section>
+
+    <!-- ─── TOURNAGES ─── -->
+    <section class="vue masque" id="v-tournages">
+      <div class="banniere"><img src="ph-tournages.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Tournages</p><h1>Le terrain.</h1>
+        <p class="d">Ce qui est prévu, ce qui est tourné, qui était là et les forfaits donnés.</p></div></div>
+      <div class="cartes c4" id="tourn-chiffres"></div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Stations filmées</h3>
+          <span class="puce or" id="stations-score"></span></div>
+          <div class="corps serre" id="stations-faites"></div></div>
+        <div class="bloc"><div class="chapeau"><h3>Reste à filmer</h3>
+          <span class="pt">Portes du Soleil</span></div>
+          <div class="corps serre" id="stations-reste"></div></div>
+      </div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Calendrier</h3>
+          <button class="btn p" data-ouvre="f-prevu" data-droit="tournage">+ Programmer un tournage</button></div>
+          <div class="corps"><div class="cal-tete"><button id="cal-prec">‹</button><b id="cal-mois"></b><button id="cal-suiv">›</button></div>
+            <div class="cal" id="cal-grille"></div>
+            <div style="display:flex;gap:14px;margin-top:11px;font-size:11.5px;color:var(--faible);flex-wrap:wrap">
+              <span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:rgba(201,160,99,.5);margin-right:5px"></i>tourné</span>
+              <span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--nuit4);margin-right:5px"></i>prévu</span></div>
+          </div></div>
+        <div class="bloc"><div class="chapeau"><h3>C'est prévu</h3>
+          <button class="btn mini" id="ics-tout">Tout mettre dans l'agenda</button></div>
+          <div class="corps serre" id="liste-prevu"></div></div>
+      </div>
+      <div class="bloc masque" id="f-prevu"><div class="chapeau"><h3>Programmer un tournage</h3>
+        <button class="btn mini" data-ferme="f-prevu">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-prevu">
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Station</label><select name="station" class="sel-station"></select></div>
+          <div class="f masque zone-libre"><label>Nom du spot</label><input name="lieu" placeholder="Où exactement"></div>
+          <div class="f"><label>Quoi</label><input name="titre" required placeholder="Face nord avec Victor"></div>
+          <div class="f large"><button class="btn p" type="submit">Ajouter au calendrier</button></div>
+        </form></div></div>
+      <div class="bloc masque" id="f-tourn"><div class="chapeau"><h3>Noter une journée de tournage</h3>
+        <button class="btn mini" data-ferme="f-tourn">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-tourn">
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Station</label><select name="station" class="sel-station" required></select></div>
+          <div class="f masque zone-libre"><label>Nom du spot</label><input name="lieu" placeholder="Où exactement"></div>
+          <div class="f"><label>Durée</label><select name="duree"><option value="">—</option><option>Demi-journée</option><option selected>Journée</option><option>2 jours</option></select></div>
+          <div class="f"><label>Conditions</label><select name="conditions"><option value="">—</option><option>Poudreuse</option><option>Grand beau</option><option>Couvert</option><option>Vent</option><option>Annulé météo</option></select></div>
+          <div class="f large"><label>Qui était là</label><div class="cases" id="cases-presents"></div></div>
+          <div class="f large"><label>Moyens</label><div class="cases" id="cases-moyens"></div></div>
+          <div class="f large"><label>Forfait de ski donné à</label><div class="cases" id="cases-forfaits"></div>
+            <p class="sous" style="margin-top:4px">Coche les personnes à qui on a fourni un forfait ce jour-là.</p></div>
+          <div class="f large"><label>Ce qu'on a tourné</label><textarea name="note" placeholder="Faces de Chavanette, drone au lever du jour, deux descentes d'Oscar"></textarea></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer la journée</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Le carnet de tournage</h3>
+        <button class="btn p" data-ouvre="f-tourn" data-droit="tournage">+ Journée tournée</button></div>
+        <div class="corps serre" id="liste-tourn"></div></div>
+    </section>
+
+    <!-- ─── CALENDRIER ─── -->
+    <section class="vue masque" id="v-dispos">
+      <div class="banniere"><img src="ph-bord.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Calendrier</p><h1>Qui peut quand.</h1>
+        <p class="d">Chacun coche ses jours. On voit tout de suite les dates où on est libres tous les deux.</p></div></div>
+      <div class="cartes c4" id="dispo-chiffres"></div>
+      <div class="bloc"><div class="chapeau"><h3 id="dispo-titre">Le mois</h3>
+        <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn mini" id="dispo-prec">‹</button>
+          <b id="dispo-mois" style="min-width:132px;text-align:center"></b>
+          <button class="btn mini" id="dispo-suiv">›</button>
+          <button class="btn mini" id="dispo-auj">Aujourd'hui</button></span></div>
+        <div class="corps">
+          <p class="sous" id="dispo-aide" style="margin-bottom:11px"></p>
+          <div class="cal dispo" id="dispo-grille"></div>
+          <div class="leg">
+            <span><i style="background:var(--vert)"></i>dispo</span>
+            <span><i style="background:var(--rouge)"></i>pas dispo</span>
+            <span><i style="background:var(--nuit4)"></i>pas dit</span>
+            <span><i style="background:rgba(95,181,138,.5)"></i>tous libres</span>
+            <span><i style="background:var(--or)"></i>déjà tourné ou calé</span>
+          </div>
+        </div></div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Libres tous les deux</h3>
+          <span class="puce v" id="dispo-score"></span></div>
+          <div class="corps serre" id="dispo-communs"></div></div>
+        <div class="bloc"><div class="chapeau"><h3>Où ça en est</h3>
+          <span class="pt">trois mois à venir</span></div>
+          <div class="corps serre" id="dispo-resume"></div></div>
+      </div>
+    </section>
+
+    <!-- ─── FORFAITS ─── -->
+    <section class="vue masque" id="v-forfaits">
+      <div class="banniere"><img src="ph-forfaits.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Portes du Soleil</p><h1>Forfaits de ski.</h1>
+        <p class="d">Ce qui nous est donné, ce qu'on utilise et pour qui. Chaque personne présente sur une journée de tournage consomme un forfait.</p></div></div>
+      <div id="forf-alerte"></div>
+      <div class="cartes c4" id="forf-chiffres"></div>
+      <div class="bloc masque" id="f-forfait"><div class="chapeau"><h3>Utiliser des forfaits</h3>
+        <button class="btn mini" data-ferme="f-forfait">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-forfait">
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Combien de forfaits</label><input type="number" name="nombre" min="1" step="1" value="1" required inputmode="numeric"></div>
+          <div class="f"><label>Où</label><input name="ou" placeholder="Avoriaz" list="l-lieux"></div>
+          <div class="f large"><label>Pour qui</label><div class="cases" id="cases-forf-pour"></div>
+            <p class="sous" style="margin-top:4px">Le nombre se met à jour tout seul quand tu coches des personnes.</p></div>
+          <div class="f large"><label>Pourquoi</label><input name="note" placeholder="Repérage, invité du jour, équipe technique"></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer</button></div>
+        </form></div></div>
+      <div class="bloc masque" id="f-dotation"><div class="chapeau"><h3>Forfaits reçus</h3>
+        <button class="btn mini" data-ferme="f-dotation">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-dotation">
+          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Combien</label><input type="number" name="nombre" min="1" step="1" value="10" required inputmode="numeric"></div>
+          <div class="f"><label>De qui</label><input name="source" value="Portes du Soleil" required></div>
+          <div class="f"><label>Note</label><input name="note" placeholder="1re dotation de la saison"></div>
+          <div class="f large"><button class="btn p" type="submit">Ajouter au crédit</button></div>
+        </form></div></div>
+      <div class="cartes c2">
+        <div class="bloc"><div class="chapeau"><h3>Qui a utilisé quoi</h3></div>
+          <div class="corps serre" id="forf-personnes"></div></div>
+        <div class="bloc"><div class="chapeau"><h3>Forfaits reçus</h3>
+          <button class="btn mini" data-ouvre="f-dotation" data-droit="tournage">+ Dotation</button></div>
+          <div class="corps serre" id="forf-dotations"></div></div>
+      </div>
+      <div class="bloc"><div class="chapeau"><h3>Toutes les utilisations</h3>
+        <button class="btn p" data-ouvre="f-forfait" data-droit="tournage">+ Utiliser un forfait</button></div>
+        <div class="corps serre" id="forf-lignes"></div></div>
+    </section>
+
+    <!-- ─── IDÉES ─── -->
+    <section class="vue masque" id="v-idees">
+      <div class="banniere"><img src="ph-idees.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Création</p><h1>Les idées du film.</h1>
+        <p class="d">Les séquences qu'on veut tourner, les inspirations, les envies. Tout ce qui nourrit le film.</p></div></div>
+      <div class="cartes c4" id="idees-chiffres"></div>
+      <div class="bloc masque" id="f-idee"><div class="chapeau"><h3>Ajouter une idée</h3>
+        <button class="btn mini" data-ferme="f-idee">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-idee">
+          <div class="f"><label>Titre</label><input name="titre" required placeholder="Réveil au refuge, lever de soleil sur les Dents du Midi"></div>
+          <div class="f"><label>Type</label><select name="type">
+            <option value="sequence">Séquence</option><option value="inspiration">Inspiration</option>
+            <option value="plan">Idée de plan</option><option value="musique">Musique / son</option><option value="autre">Autre</option></select></div>
+          <div class="f"><label>Où ça en est</label><select name="statut">
+            <option value="a-voir">À creuser</option><option value="retenue">Retenue</option>
+            <option value="tournee">Tournée</option><option value="abandon">Abandonnée</option></select></div>
+          <div class="f"><label>Lien (vidéo, photo…)</label><input name="lien" placeholder="https://"></div>
+          <div class="f large"><label>L'idée</label><textarea name="note" placeholder="On part de nuit, on arrive au refuge au lever du jour…"></textarea></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer l'idée</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Le carnet d'idées</h3>
+        <button class="btn p" data-ouvre="f-idee" data-droit="idee">+ Ajouter une idée</button></div>
+        <div class="corps serre" id="liste-idees"></div></div>
+      <div class="bloc"><div class="chapeau"><h3>L'univers du film</h3><span class="pt">images du premier HOME</span></div>
+        <div class="corps"><div class="gal" id="gal-idees"></div></div></div>
+    </section>
+
+    <!-- ─── PARTENAIRES ─── -->
+    <section class="vue masque" id="v-partenaires">
+      <div class="banniere"><img src="ph-partenaires.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Partenariat</p><h1>Liste des partenaires.</h1>
+        <p class="d">Ceux qui sont avec nous, ceux qu'on démarche, et ce qu'on leur a promis.</p></div></div>
+      <div class="cartes c4" id="part-chiffres"></div>
+      <div class="bloc masque" id="f-part"><div class="chapeau"><h3>Ajouter un partenaire</h3>
+        <button class="btn mini" data-ferme="f-part">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-part">
+          <div class="f"><label>Nom</label><input name="nom" required placeholder="Portes du Soleil"></div>
+          <div class="f"><label>Contact</label><input name="contact" placeholder="Xavier"></div>
+          <div class="f"><label>Où ça en est</label><select name="statut">
+            <option value="partenaire">Partenaire</option><option value="attente">En attente de réponse</option>
+            <option value="demarche">À démarcher</option><option value="discussion">En discussion</option>
+            <option value="rdv">Rendez-vous pris</option><option value="refus">A refusé</option></select></div>
+          <div class="f"><label>Montant (€)</label><input type="number" name="montant" step="100" min="0" inputmode="decimal" placeholder="20000"></div>
+          <div class="f"><label>Qui s'en occupe</label><select name="referent" id="sel-referent"></select></div>
+          <div class="f"><label>Ce qu'on leur donne</label><input name="note" placeholder="Générique, réseaux, avant-première"></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Les partenaires</h3>
+        <button class="btn p" data-ouvre="f-part" data-droit="argent">+ Ajouter</button></div>
+        <div class="corps serre" id="liste-part"></div></div>
+    </section>
+
+    <!-- ─── ÉQUIPE ─── -->
+    <section class="vue masque" id="v-equipe">
+      <div class="banniere"><img src="ph-connexion.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Équipe</p><h1>Qui fait le film.</h1>
+        <p class="d">L'équipe et les riders invités.</p></div></div>
+      <div class="bloc"><div class="chapeau"><h3>L'équipe</h3></div>
+        <div class="corps serre" id="liste-equipe"></div></div>
+      <div class="cartes c4" id="cast-chiffres"></div>
+      <div class="bloc masque" id="f-cast"><div class="chapeau"><h3>Ajouter un rider</h3>
+        <button class="btn mini" data-ferme="f-cast">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-cast">
+          <div class="f"><label>Nom</label><input name="nom" required placeholder="Victor de Le Rue"></div>
+          <div class="f"><label>Où ça en est</label><select name="statut">
+            <option value="envie">Envie</option><option value="contacte">Contacté</option><option value="ok">Confirmé</option>
+            <option value="tourne">A tourné</option><option value="non">Pas dispo</option></select></div>
+          <div class="f"><label>Période possible</label><input name="periode" placeholder="Février 2027"></div>
+          <div class="f"><label>Note</label><input name="note" placeholder="Passe par Morzine en janvier"></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Les riders invités</h3>
+        <button class="btn p" data-ouvre="f-cast" data-droit="idee">+ Ajouter</button></div>
+        <div class="corps serre" id="liste-cast"></div></div>
+    </section>
+    <!-- ─── DOCUMENTS ─── -->
+    <section class="vue masque" id="v-documents">
+      <div class="banniere"><img src="ph-partenaires.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
+        <div class="dedans"><p class="sur">Documents</p><h1>Les fichiers du film.</h1>
+        <p class="d">Le dossier de partenariat, les devis, les contrats, les liens utiles. Tout au même endroit.</p></div></div>
+      <div class="bloc masque" id="f-doc"><div class="chapeau"><h3>Ajouter un document</h3>
+        <button class="btn mini" data-ferme="f-doc">Annuler</button></div>
+        <div class="corps"><form class="form" id="form-doc">
+          <div class="f"><label>Nom</label><input name="nom" required placeholder="Dossier de partenariat"></div>
+          <div class="f"><label>Rubrique</label><select name="rubrique">
+            <option value="dossier">Dossier</option><option value="devis">Devis</option>
+            <option value="contrat">Contrat</option><option value="facture">Facture</option>
+            <option value="image">Image / visuel</option><option value="musique">Musique</option>
+            <option value="autre">Autre</option></select></div>
+          <div class="f large" id="zone-fichier"><label>Fichier</label>
+            <input type="file" name="fichier" id="doc-fichier">
+            <p class="sous" id="doc-etat">PDF, image, audio… 32 Mo maximum.</p></div>
+          <div class="f large"><label>Ou un lien</label><input name="lien" placeholder="https://..."></div>
+          <div class="f large"><button type="button" class="bascule" id="bsc-invites" aria-pressed="false">
+            <span class="levier"></span><span class="q"><b>Visible par les invités</b>
+            <span>Décoché, le document ne s'affiche que pour Lucas, Oscar et Arthur.</span></span></button></div>
+          <div class="f large"><button class="btn p" type="submit">Enregistrer le document</button></div>
+        </form></div></div>
+      <div class="bloc"><div class="chapeau"><h3>Les documents</h3>
+        <button class="btn p" data-ouvre="f-doc" data-droit="tournage">+ Ajouter</button></div>
+        <div class="corps serre" id="liste-docs"></div></div>
+    </section>
+
+  </main>
+  <nav class="barre" id="barre"></nav>
+</div>
+
+<script>
+'use strict';
+/* ═══════ Équipe et comptes ═══════ */
+var EQUIPE = {
+  lucas:  {nom:'Lucas Stanus', court:'Lucas', ini:'LS', rol:'Réalisateur'},
+  oscar:  {nom:'Oscar Mandin', court:'Oscar', ini:'OM', rol:'Athlète freeride'},
+  yann:   {nom:'Yann',  court:'Yann',  ini:'Y',  rol:'Cadreur'},
+  arthur: {nom:'Arthur', court:'Arthur', ini:'A', rol:'Production'},
+  xavier: {nom:'Xavier', court:'Xavier', ini:'X', rol:'Portes du Soleil'},
+  invite: {nom:'Invité', court:'Invité', ini:'2', rol:'Entrer'}
+};
+var COMPTES_UI = {lucas:'Lucas', oscar:'Oscar', commun:'Compte de production'};
+var VITRINE = true;
+var GENS = { invite: {code:'2026', acces:'invite'} };
+Object.keys(GENS).forEach(function(k){
+  GENS[k].nom = EQUIPE[k].nom; GENS[k].court = EQUIPE[k].court;
+  GENS[k].ini = EQUIPE[k].ini; GENS[k].rol = EQUIPE[k].rol;
+});
+var PAGES_LIMITEES = ['bord','tournages','dispos','forfaits','idees','partenaires','equipe','documents'];
+var COLS = ['rentrees','depenses','tournages','prevus','idees','partenaires','casting','invites','reglages','dotations','forfaits','prevision','documents','remboursements','dispos'];
+
+var ICO = {
+  bord:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  budget:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 019 9h-9z"/>',
+  entrees:'<path d="M12 4v13"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/>',
+  depenses:'<path d="M12 20V7"/><path d="M6 13l6-6 6 6"/><path d="M4 4h16"/>',
+  tournages:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 11h18M8 3l-2 4M14 3l-2 4M20 3l-2 4"/>',
+  idees:'<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.5.4.8 1 .8 1.6h5.4c0-.6.3-1.2.8-1.6A6 6 0 0012 3z"/>',
+  partenaires:'<path d="M12 21s-7-4.3-9.3-8.3A5.3 5.3 0 0112 6.5a5.3 5.3 0 019.3 6.2C19 16.7 12 21 12 21z"/>',
+  forfaits:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M3 8h18M7 12h4"/>',
+  documents:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/>',
+  dispos:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>',
+  equipe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3.2 3.2 0 010 6M18 20c0-2.4-.8-4.1-2-5.2"/>'
+};
+var VUES = [
+  {id:'bord',t:"Vue d'ensemble",m:'Bord'},{id:'budget',t:'Budget',m:'Budget'},
+  {id:'entrees',t:'Entrées',m:'Entrées'},{id:'depenses',t:'Dépenses',m:'Dépenses'},
+  {id:'tournages',t:'Tournages',m:'Tournage'},{id:'dispos',t:'Calendrier',m:'Dispos'},
+  {id:'forfaits',t:'Forfaits de ski',m:'Forfaits'},
+  {id:'idees',t:'Idées',m:'Idées'},
+  {id:'partenaires',t:'Partenaires',m:'Partenaires'},{id:'equipe',t:'Équipe',m:'Équipe'},
+  {id:'documents',t:'Documents',m:'Docs'}
+];
+var ST_PART = {partenaire:['Partenaire','v'],attente:['En attente','or'],demarche:['À démarcher',''],
+  discussion:['En discussion','b'],rdv:['Rendez-vous','b'],refus:['A refusé','r']};
+var ST_CAST = {envie:['Envie',''],contacte:['Contacté','b'],ok:['Confirmé','v'],tourne:['A tourné','or'],non:['Pas dispo','r']};
+var RUBRIQUES = {production:'Production', tournage:'Tournage', terrain:'Terrain',
+  diffusion:'Diffusion', autre:'Autre'};
+var RUB_ICO = {production:'🎬', tournage:'🎿', terrain:'🚐', diffusion:'🏆', autre:'•'};
+var ST_PREV = {prevu:['Estimé',''], devis:['Devis reçu','b'], engage:['Engagé','or'], regle:['Réglé','v']};
+var DOC_ICO = {dossier:'📘', devis:'🧾', contrat:'✍️', facture:'💶', image:'🖼', musique:'🎵', autre:'📄'};
+var DOC_RUB = {dossier:'Dossier', devis:'Devis', contrat:'Contrat', facture:'Facture',
+  image:'Image / visuel', musique:'Musique', autre:'Autre'};
+var ST_IDEE = {'a-voir':['À creuser',''],retenue:['Retenue','or'],tournee:['Tournée','v'],abandon:['Abandonnée','r']};
+var TY_IDEE = {sequence:'🎬',inspiration:'✨',plan:'🎥',musique:'🎵',autre:'•'};
+var CAT_ICO = {'Restaurant':'🍽','Essence':'⛽️','Forfait de ski':'🎿','Matériel image':'🎥','Hébergement':'🏔',
+  'Péage / parking':'🅿️','Guide / sécurité':'🧗','Déplacement':'🚐','Autre':'•'};
+var STATIONS = [
+  {n:'Avoriaz',                 d:'Portes du Soleil'},
+  {n:'Morzine',                 d:'Portes du Soleil'},
+  {n:'Les Gets',                d:'Portes du Soleil'},
+  {n:'Châtel',                  d:'Portes du Soleil'},
+  {n:'Montriond',               d:'Portes du Soleil'},
+  {n:'Abondance',               d:'Portes du Soleil'},
+  {n:"La Chapelle-d'Abondance", d:'Portes du Soleil'},
+  {n:"Saint-Jean-d'Aulps",      d:'Portes du Soleil'},
+  {n:'Champéry',                d:'Portes du Soleil'},
+  {n:'Morgins',                 d:'Portes du Soleil'},
+  {n:'Les Crosets',             d:'Portes du Soleil'},
+  {n:'Champoussin',             d:'Portes du Soleil'},
+  {n:"Val-d'Illiez",            d:'Portes du Soleil'},
+  {n:'Torgon',                  d:'Portes du Soleil'},
+  {n:"Roc d'Enfer",             d:'Autour'},
+  {n:'Studio',                  d:'Autour'}
+];
+var MOYENS = ['Drone','FPV','Photo','Caméra épaule','Studio','Ski de rando'];
+var FRISE = [
+  {q:'Déc. 2026 → Avr. 2027', n:'Tournage, 1re partie', d:'2026-12-01', f:'2027-04-30'},
+  {q:'Été 2027', n:"Images d'introduction & studio", d:'2027-06-01', f:'2027-09-30'},
+  {q:'Hiver 2027-28', n:'Tournage, 2e partie', d:'2027-12-01', f:'2028-04-30'},
+  {q:'Automne 2028', n:'Avant-première & diffusion', d:'2028-09-01', f:'2028-12-31'}
+];
+var GALERIE = ['ph-bord.jpg','ph-tournages.jpg','ph-idees.jpg','ph-budget.jpg','ph-entrees.jpg','ph-partenaires.jpg'];
+
+/* ═══════ Outils ═══════ */
+var $ = function(s,r){return (r||document).querySelector(s)};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc = function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var eur = function(n){
+  if(moi && GENS[moi] && GENS[moi].acces === 'invite') return '••• €';
+  n=Number(n)||0;
+  return n.toLocaleString('fr-FR',{minimumFractionDigits:(Math.abs(n%1)>0.001?2:0),maximumFractionDigits:2})+' €'};
+var eurCourt = function(n){n=Number(n)||0;
+  return Math.abs(n)>=10000 ? Math.round(n/1000)+' k€' : eur(n)};
+var jour = function(d){if(!d)return'';var x=new Date(d+'T12:00:00');
+  return isNaN(x)?d:x.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
+var jourLong = function(d){if(!d)return'';var x=new Date(d+'T12:00:00');
+  return isNaN(x)?d:x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
+var aujourdhui = function(){var d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+var neuf = function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+var nomDe = function(k){
+  if(k==='film') return 'Le film';
+  if(EQUIPE[k]) return EQUIPE[k].court;
+  if(COMPTES_UI[k]) return COMPTES_UI[k];
+  var i = etat.invites.filter(function(x){return x.id===k})[0];
+  return i ? i.nom : k;
+};
+var iniDe = function(k){
+  if(EQUIPE[k]) return EQUIPE[k].ini;
+  var n = String(nomDe(k)).trim().split(/\s+/);
+  return ((n[0]||'?')[0]+(n[1]?n[1][0]:'')).toUpperCase();
+};
+var roleDe = function(k){ return EQUIPE[k] ? EQUIPE[k].rol : 'Invité'; };
+
+/* ═══════ État ═══════ */
+var etat = {rentrees:[],depenses:[],tournages:[],prevus:[],idees:[],partenaires:[],casting:[],invites:[],
+  reglages:[],dotations:[],forfaits:[],prevision:[],documents:[],remboursements:[],dispos:[]};
+var moi = null, vue = 'bord', base = null, pret = false, calMois = null;
+
+function objectif(){
+  var r = etat.reglages.filter(function(x){return x.id==='general'})[0];
+  return r && Number(r.objectif) ? Number(r.objectif) : 0;
+}
+function normDep(d){
+  var c = Object.assign({}, d);
+  if(typeof c.budget !== 'boolean'){
+    if(typeof c.rembourse === 'boolean') c.budget = c.rembourse;
+    else {
+      var p = (d.pour && d.pour.length) ? d.pour : ['film'];
+      c.budget = p.indexOf('film') >= 0;
+      if(!c.partage) c.partage = p.filter(function(x){return x!=='film'});
+    }
+  }
+  if(!c.partage) c.partage = [];
+  if(typeof c.rembourse !== 'boolean') c.rembourse = c.budget;
+  return c;
+}
+function peut(quoi){
+  if(!moi) return false;
+  var a = GENS[moi].acces;
+  if(a === 'tout') return true;
+  if(a === 'creation') return quoi !== 'argent';
+  return false;
+}
+function voit(v){
+  if(!moi) return false;
+  if(VITRINE) return PAGES_LIMITEES.indexOf(v) >= 0;
+  var a = GENS[moi].acces;
+  return a === 'tout' || a === 'invite' || PAGES_LIMITEES.indexOf(v) >= 0;
+}
+
+/* ═══════ Stockage ═══════ */
+var CLE = 'home2-regie-v2';
+function lireLocal(){
+  try{ var b = JSON.parse(localStorage.getItem(CLE)||'{}');
+    COLS.forEach(function(c){ if(Array.isArray(b[c])) etat[c] = b[c]; }); }catch(e){}
+}
+function ecrireLocal(){ try{ localStorage.setItem(CLE, JSON.stringify(etat)); }catch(e){} }
+function trier(c,l){
+  if(['rentrees','depenses','tournages','dotations','forfaits','remboursements'].indexOf(c)>=0)
+    return l.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||(b.cree||0)-(a.cree||0)});
+  if(c==='prevus') return l.sort(function(a,b){return (a.date||'').localeCompare(b.date||'')});
+  if(c==='idees') return l.sort(function(a,b){return (b.cree||0)-(a.cree||0)});
+  return l.sort(function(a,b){return String(a.nom||'').localeCompare(String(b.nom||''),'fr')});
+}
+function sauver(col,obj){
+  if(VITRINE) return;
+  if(enEdition && enEdition.col === col && !obj.id){
+    var vieux = (etat[col]||[]).filter(function(x){ return x.id === enEdition.id; })[0] || {};
+    obj = Object.assign({}, vieux, obj);
+    obj.id = enEdition.id;
+  }
+  if(!obj.id) obj.id = neuf();
+  if(!obj.cree) obj.cree = Date.now();
+  if(!obj.par) obj.par = moi||'';
+  var i = -1;
+  etat[col].forEach(function(x,n){ if(x.id===obj.id) i = n; });
+  if(i<0) etat[col].push(obj); else etat[col][i] = obj;
+  trier(col, etat[col]); rendre();
+  if(base) base.collection(col).doc(obj.id).set(obj).catch(function(e){console.warn(e)});
+  else ecrireLocal();
+}
+function effacer(col,id){
+  if(VITRINE) return;
+  etat[col] = etat[col].filter(function(x){return x.id!==id});
+  rendre();
+  if(base) base.collection(col).doc(id).delete().catch(function(e){console.warn(e)});
+  else ecrireLocal();
+}
+function brancher(){
+  var t = setTimeout(function(){ if(!pret) basculerLocal('La base met du temps à répondre.'); }, 10000);
+  claude.use('db').then(function(d){
+    if(!d){ clearTimeout(t); return basculerLocal(null); }
+    base = d; clearTimeout(t); pret = true; etatStock('');
+    COLS.forEach(function(col){
+      try{
+        base.collection(col).onSnapshot(function(snap){
+          etat[col] = trier(col, snap.docs.map(function(s){
+            var o = Object.assign({}, s.data()); if(!o.id) o.id = s.id;
+            return col==='depenses' ? normDep(o) : o; }));
+          rendre();
+        }, function(e){ console.warn(col, e); });
+      }catch(e){ console.warn(e); }
+    });
+  }).catch(function(){ clearTimeout(t); basculerLocal(null); });
+}
+function basculerLocal(raison){
+  if(pret) return;
+  pret = true; lireLocal();
+  etat.depenses = etat.depenses.map(normDep);
+  rendre();
+  etatStock((raison?esc(raison)+' ':'')+'<b>Mode local.</b> Les données restent sur cet appareil : '+
+    'pour les partager, il faut ouvrir la page en étant connecté.');
+}
+function etatStock(html){
+  var z = $('#etat-stock'); if(!z) return;
+  var lec = GENS[moi] && GENS[moi].acces === 'lecture';
+  var out = '';
+  if(html) out += '<div class="bandeau">⚑ <span>'+html+'</span></div>';
+  if(lec) out += '<div class="bandeau lecture">👁 <span><b>Accès consultation.</b> '+
+    'Tu peux tout regarder, rien n\'est modifiable depuis ce compte.</span></div>';
+  z.innerHTML = out;
+}
+
+/* ═══════ Connexion ═══════ */
+var choisi = null;
+(function(){
+  $('#profils').innerHTML = Object.keys(GENS).map(function(k){
+    var g = GENS[k];
+    return '<button class="profil" data-qui="'+k+'" aria-pressed="false"><div class="ini">'+esc(g.ini)+'</div>'+
+      '<div class="nom">'+esc(g.court)+'</div><div class="rol">'+esc(g.rol)+'</div></button>';
+  }).join('');
+  $('#profils').addEventListener('click', function(e){
+    var b = e.target.closest('.profil'); if(!b) return;
+    choisi = b.dataset.qui;
+    $$('.profil', this).forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    $('#err').textContent = ''; $('#mdp').focus();
+  });
+  var d = null; try{ d = localStorage.getItem('home2-qui'); }catch(e){}
+  if(d && GENS[d]){ choisi = d; var b = $('.profil[data-qui="'+d+'"]'); if(b) b.setAttribute('aria-pressed','true'); }
+})();
+function tenterEntree(){
+  if(!choisi){ $('#err').textContent = 'Choisis qui tu es.'; return; }
+  var saisi = $('#mdp').value.replace(/\s/g,'').toLowerCase();
+  if(saisi !== GENS[choisi].code){ $('#err').textContent = "Ce n'est pas le bon mot de passe."; $('#mdp').select(); return; }
+  moi = choisi;
+  try{ localStorage.setItem('home2-qui', moi); }catch(e){}
+  $('#connexion').style.display = 'none';
+  $('#app').classList.add('ouvert');
+  demarrer();
+}
+$('#entrer').addEventListener('click', tenterEntree);
+$('#mdp').addEventListener('keydown', function(e){ if(e.key==='Enter') tenterEntree(); });
+$('#sortir').addEventListener('click', function(){
+  moi = null; $('#app').classList.remove('ouvert');
+  $('#connexion').style.display = 'flex'; $('#mdp').value = '';
+});
+
+/* ═══════ Démarrage et navigation ═══════ */
+function demarrer(){
+  var g = GENS[moi];
+  $('#moi-ini').textContent = g.ini; $('#moi-nom').textContent = g.court; $('#moi-rol').textContent = g.rol;
+  var mes = VUES.filter(function(v){ return voit(v.id); });
+  $('#nav').innerHTML = mes.map(function(v){
+    return '<button data-vue="'+v.id+'"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+
+      ICO[v.id]+'</svg>'+esc(v.t)+'</button>'; }).join('');
+  $('#barre').innerHTML = mes.map(function(v){
+    return '<button data-vue="'+v.id+'"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+
+      ICO[v.id]+'</svg>'+esc(v.m)+'</button>'; }).join('');
+  $$('[data-droit]').forEach(function(b){ b.classList.toggle('masque', !peut(b.dataset.droit)); });
+  ['#form-entree','#form-dep','#form-tourn','#form-prevu','#form-forfait','#form-dotation',
+   '#form-remb'].forEach(function(s){
+    var c = $(s+' [name="date"]'); if(c) c.value = aujourdhui(); });
+  aller('bord');
+  if(VITRINE){
+    pret = true;
+    fetch('donnees.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(b){
+      COLS.forEach(function(c){ if(Array.isArray(b[c])) etat[c] = b[c]; });
+      etat.depenses = etat.depenses.map(normDep);
+      rendre();
+      etatStock('<b>Aperçu.</b> Les chiffres et les montants ne sont pas partagés ici.');
+    }).catch(function(e){
+      console.warn(e);
+      etatStock('<b>Aperçu.</b> Les données n\'ont pas pu être chargées.');
+    });
+    var zfv = $('#zone-fichier'); if(zfv) zfv.classList.add('masque');
+  } else if(typeof claude !== 'undefined' && claude && typeof claude.use === 'function'){
+    brancher();
+    claude.use('assets').then(function(a){
+      stockAssets = a;
+      var z = $('#zone-fichier');
+      if(!a && z){ z.classList.add('masque'); }
+    }).catch(function(){});
+    claude.use('downloads').then(function(d){ sauveur = d; rendre(); }).catch(function(){});
+  } else {
+    basculerLocal(null);
+    var zf = $('#zone-fichier'); if(zf) zf.classList.add('masque');
+  }
+  etatStock('');
+}
+function aller(v, viaHash){
+  $$('.bloc.feuille').forEach(function(b){ finEdition(); fermerBloc(b.id); });
+  if(!voit(v)) v = 'bord';
+  vue = v;
+  VUES.forEach(function(x){ var e = $('#v-'+x.id); if(e) e.classList.toggle('masque', x.id!==v); });
+  $$('[data-vue]').forEach(function(b){ b.classList.toggle('actif', b.dataset.vue===v); });
+  if(!viaHash && location.hash !== '#'+v) location.hash = v;
+  window.scrollTo({top:0});
+  rendre();
+}
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape') return;
+  var ouvert = $('.bloc.feuille') || $$('[id^="f-"]').filter(function(b){
+    return !b.classList.contains('masque'); })[0];
+  if(ouvert){ finEdition(); fermerBloc(ouvert.id); }
+});
+window.addEventListener('hashchange', function(){
+  if(!moi) return;
+  aller((location.hash||'#bord').slice(1), true);
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-vue]'); if(b){ aller(b.dataset.vue); return; }
+  var o = e.target.closest('[data-ouvre]');
+  if(o){
+    if(o.dataset.droit && !peut(o.dataset.droit)) return;
+    preparerFormulaire(o.dataset.ouvre);
+    ouvrirBloc(o.dataset.ouvre, true);
+    return;
+  }
+  var f = e.target.closest('[data-ferme]');
+  if(f){ finEdition(); fermerBloc(f.dataset.ferme); return; }
+  var s = e.target.closest('[data-sup]');
+  if(s){
+    if(s.dataset.sur !== '1'){
+      s.dataset.sur = '1'; s.textContent = 'Sûr ?';
+      s.style.cssText = 'font-size:11px;color:#D4705F;font-weight:700';
+      setTimeout(function(){ if(s.dataset.sur==='1'){ s.dataset.sur=''; s.textContent='×'; s.style.cssText=''; } }, 3500);
+      return;
+    }
+    effacer(s.dataset.sup, s.dataset.id); return;
+  }
+  var k = e.target.closest('[data-case]');
+  if(k){ k.setAttribute('aria-pressed', k.getAttribute('aria-pressed')==='true'?'false':'true'); return; }
+  var cr = e.target.closest('[data-copier-relance]');
+  if(cr){
+    var t = texteRelance(Number(cr.dataset.copierRelance)||0);
+    var fini = function(ok){ cr.textContent = ok ? '✓ copié' : 'échec';
+      setTimeout(function(){ cr.textContent = 'Copier le texte'; }, 2200); };
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(function(){fini(true)}).catch(function(){fini(false)});
+    else fini(false);
+    return;
+  }
+  var dj = e.target.closest('[data-jour]');
+  if(dj){ basculerDispo(dj.dataset.jour); return; }
+  var dc = e.target.closest('[data-caler]');
+  if(dc){
+    preparerFormulaire('f-prevu');
+    ouvrirBloc('f-prevu', false);
+    var ch = $('#form-prevu [name="date"]'); if(ch) ch.value = dc.dataset.caler;
+    return;
+  }
+  if(e.target.id === 'dispo-prec'){ moisDispo = new Date(moisDispo.getFullYear(), moisDispo.getMonth()-1, 1); rendreDispos(); return; }
+  if(e.target.id === 'dispo-suiv'){ moisDispo = new Date(moisDispo.getFullYear(), moisDispo.getMonth()+1, 1); rendreDispos(); return; }
+  if(e.target.id === 'dispo-auj'){ var n = new Date(); moisDispo = new Date(n.getFullYear(), n.getMonth(), 1); rendreDispos(); return; }
+  var ic = e.target.closest('[data-ics]');
+  if(ic){
+    var p = etat.prevus.filter(function(x){ return x.id === ic.dataset.ics; })[0];
+    if(p) versAgenda([p], 'tournage-home2.ics', ic);
+    return;
+  }
+  if(e.target.closest('#ics-tout')){
+    versAgenda(etat.prevus.filter(function(x){ return x.date >= aujourdhui(); }),
+      'tournages-home2.ics', e.target.closest('#ics-tout'));
+    return;
+  }
+  var vp = e.target.closest('[data-vp]');
+  if(vp){ vuePrev = vp.dataset.vp; rendre(); return; }
+  var md = e.target.closest('[data-mod]');
+  if(md){ ouvrirEdition(md.dataset.mod, md.dataset.id); return; }
+  var rb = e.target.closest('[data-remb]');
+  if(rb){ ouvrirRemboursement(rb.dataset.remb, rb.dataset.nature||'film'); return; }
+  var nt = e.target.closest('[data-nature]');
+  if(nt && nt.dataset.nature && nt.dataset.nature !== 'courant'){ basculerNature(nt.dataset.nature); return; }
+  var dl = e.target.closest('[data-dl]');
+  if(dl){ telecharger(dl, dl.dataset.dl, dl.dataset.nom); return; }
+});
+var sauveur = null;
+function telecharger(bouton, url, nom){
+  var libelle = bouton.textContent;
+  bouton.textContent = '…';
+  var fini = function(t){ bouton.textContent = t || libelle;
+    if(t) setTimeout(function(){ bouton.textContent = libelle; }, 2500); };
+  if(!sauveur){ fini('indisponible'); return; }
+  fetch(url).then(function(r){
+    if(!r.ok) throw new Error(r.status);
+    return r.blob();
+  }).then(function(b){
+    var ext = (url.split('?')[0].match(/\.([A-Za-z0-9]{2,5})$/) || ['',''])[1];
+    var f = /\.[A-Za-z0-9]{2,5}$/.test(nom) ? nom : (nom + (ext ? '.'+ext : ''));
+    return sauveur.save({filename:f, data:b});
+  }).then(function(){ fini('✓'); })
+    .catch(function(e){ console.warn(e); fini('échec'); });
+}
+function basculerNature(id){
+  if(!peut('argent')) return;
+  var d = etat.depenses.filter(function(x){ return x.id === id; })[0];
+  if(!d) return;
+  var c = normDep(d); c.budget = !c.budget;
+  if(c.budget) c.partage = [];
+  sauver('depenses', c);
+}
+function ouvrirRemboursement(qui, nature){
+  if(!peut('argent')) return;
+  nature = nature || 'film';
+  var c = finances();
+  var src = nature === 'courant' ? c.courant : c.avances;
+  $('#remb-nature').value = nature;
+  $('#f-remb').querySelector('h3').textContent = nature === 'courant'
+    ? 'Rembourser une dépense courante' : 'Rembourser une avance du film';
+  var gens = Object.keys(src);
+  if(gens.indexOf(qui) < 0) gens.push(qui);
+  $('#sel-remb-qui').innerHTML = gens.map(function(k){
+    return '<option value="'+esc(k)+'"'+(k===qui?' selected':'')+'>'+esc(nomDe(k))+'</option>'; }).join('');
+  var m = $('#form-remb [name="montant"]'); if(m) m.value = (Math.round((src[qui]||0)*100)/100) || '';
+  var d = $('#form-remb [name="date"]'); if(d) d.value = aujourdhui();
+  ouvrirBloc('f-remb', false);
+}
+
+/* ═══════ Calculs ═══════ */
+function finances(){
+  var enc = 0, fact = 0, prom = 0, parCompte = {lucas:0,oscar:0,commun:0}, parSource = {};
+  etat.rentrees.forEach(function(r){
+    var m = Number(r.montant)||0, c = r.compte||'commun';
+    if(r.statut==='encaisse'){ enc += m; parCompte[c] = (parCompte[c]||0)+m; }
+    else if(r.statut==='facture') fact += m; else prom += m;
+    var s = r.source||'—';
+    if(!parSource[s]) parSource[s] = {total:0, encaisse:0};
+    parSource[s].total += m;
+    if(r.statut==='encaisse') parSource[s].encaisse += m;
+  });
+  var depFilm = 0, depCourant = 0, avances = {}, courant = {}, parPoste = {};
+  etat.depenses.forEach(function(d0){
+    var d = normDep(d0), m = Number(d.montant)||0, p = d.payeur||'commun';
+    parPoste[d.categorie||'Autre'] = (parPoste[d.categorie||'Autre']||0)+m;
+    if(d.budget){
+      depFilm += m;
+      parCompte[p] = (parCompte[p]||0) - m;
+      if(p!=='commun' && !d.regle) avances[p] = (avances[p]||0) + m;
+    } else if(!d.partage.length){
+      depCourant += m;
+      if(p!=='commun' && !d.regle) courant[p] = (courant[p]||0) + m;
+    } else {
+      depCourant += m;
+    }
+  });
+  var rendu = {}, renduCourant = {};
+  etat.remboursements.forEach(function(r){
+    var m = Number(r.montant)||0, a = r.qui, de = r.compte||'commun';
+    if(r.nature === 'courant'){ renduCourant[a] = (renduCourant[a]||0) + m; return; }
+    parCompte[a] = (parCompte[a]||0) + m;
+    parCompte[de] = (parCompte[de]||0) - m;
+    rendu[a] = (rendu[a]||0) + m;
+  });
+  var ob = objectif();
+  return {encaisse:enc, facture:fact, promis:prom, acquis:enc+fact, attendu:fact+prom,
+    depFilm:depFilm, reste:enc-depFilm, previsionnel:enc+fact+prom-depFilm,
+    objectif:ob, aTrouver:Math.max(0, ob-(enc+fact+prom)),
+    parCompte:parCompte, parSource:parSource, avances:avances, parPoste:parPoste, rendu:rendu,
+    depCourant:depCourant, courant:courant, renduCourant:renduCourant};
+}
+function soldes(){
+  var b = {};
+  var touche = function(k){ if(!(k in b)) b[k] = 0; };
+  touche('lucas'); touche('oscar');
+  etat.depenses.forEach(function(d0){
+    var d = normDep(d0);
+    if(d.budget) return;
+    var m = Number(d.montant)||0, p = (d.partage && d.partage.length) ? d.partage : [];
+    if(!p.length) return;
+    var unit = m/p.length;
+    if(d.payeur && d.payeur!=='commun'){ touche(d.payeur); b[d.payeur] += m; }
+    p.forEach(function(q){ touche(q); b[q] -= unit; });
+  });
+  return b;
+}
+function remboursements(b){
+  var cr = [], de = [];
+  Object.keys(b).forEach(function(k){
+    var v = Math.round(b[k]*100)/100;
+    if(v > 0.01) cr.push({k:k,v:v}); else if(v < -0.01) de.push({k:k,v:-v});
+  });
+  cr.sort(function(x,y){return y.v-x.v}); de.sort(function(x,y){return y.v-x.v});
+  var out = [], i = 0, j = 0;
+  while(i<de.length && j<cr.length && out.length<24){
+    var m = Math.min(de[i].v, cr[j].v);
+    if(m > 0.01) out.push({de:de[i].k, a:cr[j].k, m:m});
+    de[i].v -= m; cr[j].v -= m;
+    if(de[i].v <= 0.01) i++;
+    if(cr[j].v <= 0.01) j++;
+  }
+  return out;
+}
+function libSession(ref){
+  if(!ref) return '';
+  var t = String(ref).split(':'), col = t[0], id = t.slice(1).join(':');
+  var o = (etat[col]||[]).filter(function(x){ return x.id === id; })[0];
+  if(!o) return 'journée supprimée';
+  return (o.titre || o.lieu || 'Journée') + ' · ' + jour(o.date);
+}
+function prevision(){
+  var reste = 0, parRub = {}, parSession = {}, lignes = etat.prevision.slice();
+  lignes.forEach(function(p){
+    var m = Number(p.montant)||0;
+    if(p.statut === 'regle') return;
+    reste += m;
+    var r = p.rubrique || 'autre';
+    if(!parRub[r]) parRub[r] = {total:0, items:[]};
+    parRub[r].total += m; parRub[r].items.push(p);
+    var k = p.session || '';
+    if(!parSession[k]) parSession[k] = {total:0, items:[]};
+    parSession[k].total += m; parSession[k].items.push(p);
+  });
+  return {reste:reste, parRub:parRub, parSession:parSession, lignes:lignes};
+}
+function majSessions(){
+  var sel = $('#sel-session'); if(!sel) return;
+  var garde = sel.value;
+  var groupe = function(col, titre){
+    var items = (etat[col]||[]).slice().sort(function(a,b){
+      return String(b.date||'').localeCompare(String(a.date||'')); });
+    if(!items.length) return '';
+    return '<optgroup label="'+esc(titre)+'">' + items.map(function(o){
+      return '<option value="'+esc(col+':'+o.id)+'">'+
+        esc((o.titre || o.lieu || 'Journée')+' · '+jour(o.date))+'</option>'; }).join('') + '</optgroup>';
+  };
+  sel.innerHTML = '<option value="">— aucune</option>'
+    + groupe('prevus', 'Tournages prévus') + groupe('tournages', 'Journées tournées');
+  sel.value = garde;
+}
+function cleLieu(x){
+  return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+}
+function bilanStations(){
+  var par = {}, ordre = [];
+  STATIONS.forEach(function(st){
+    var o = {st:st, nom:st.n, tournees:0, prevues:0, dernier:'', connue:true};
+    par[cleLieu(st.n)] = o; ordre.push(o);
+  });
+  var autres = {};
+  var place = function(lieu, champ){
+    var k = cleLieu(lieu); if(!k) return null;
+    if(par[k]) return par[k];
+    if(!autres[k]) autres[k] = {nom:lieu, tournees:0, prevues:0, dernier:'', connue:false};
+    return autres[k];
+  };
+  etat.tournages.forEach(function(t){
+    var o = place(t.lieu); if(!o) return;
+    o.tournees++;
+    if(String(t.date||'') > o.dernier) o.dernier = t.date||'';
+  });
+  etat.prevus.forEach(function(p){
+    var o = place(p.lieu); if(!o) return;
+    o.prevues++;
+  });
+  var faites = ordre.filter(function(o){ return o.tournees; });
+  var reste  = ordre.filter(function(o){ return !o.tournees; });
+  var horsListe = Object.keys(autres).map(function(k){ return autres[k]; });
+  horsListe.forEach(function(o){ if(o.tournees) faites.push(o); });
+  faites.sort(function(a,b){ return b.tournees - a.tournees; });
+  var pds = STATIONS.filter(function(x){ return x.d === 'Portes du Soleil'; }).length;
+  var pdsFaites = ordre.filter(function(o){ return o.tournees && o.st.d === 'Portes du Soleil'; }).length;
+  return {faites:faites, reste:reste, horsListe:horsListe, pds:pds, pdsFaites:pdsFaites};
+}
+function majStations(){
+  var grp = {}, ordre = [];
+  STATIONS.forEach(function(st){
+    if(!grp[st.d]){ grp[st.d] = []; ordre.push(st.d); }
+    grp[st.d].push(st.n);
+  });
+  var opts = '<option value="">— choisir —</option>' + ordre.map(function(d){
+    return '<optgroup label="'+esc(d)+'">' + grp[d].map(function(n){
+      return '<option value="'+esc(n)+'">'+esc(n)+'</option>'; }).join('') + '</optgroup>';
+  }).join('') + '<option value="_autre">Autre…</option>';
+  $$('.sel-station').forEach(function(sel){
+    var garde = sel.value; sel.innerHTML = opts; sel.value = garde;
+  });
+}
+function lieuDuFormulaire(form, f){
+  var sel = form.querySelector('.sel-station');
+  var st = sel ? sel.value : '';
+  if(st && st !== '_autre') return st;
+  return String(f.get('lieu')||'').trim();
+}
+var QUI_DISPO = ['lucas','oscar'];
+var moisDispo = null;
+function joursDe(qui){
+  var d = etat.dispos.filter(function(x){ return x.id === qui; })[0];
+  return (d && d.jours) || {};
+}
+function basculerDispo(date){
+  if(!moi || QUI_DISPO.indexOf(moi) < 0) return;
+  var j = Object.assign({}, joursDe(moi));
+  if(!j[date]) j[date] = 'oui';
+  else if(j[date] === 'oui') j[date] = 'non';
+  else delete j[date];
+  sauver('dispos', {id:moi, jours:j});
+}
+function isoDe(an, mo, j){
+  return an+'-'+(mo+1<10?'0':'')+(mo+1)+'-'+(j<10?'0':'')+j;
+}
+function joursLibres(depuis, combien){
+  var res = [], tous = {};
+  QUI_DISPO.forEach(function(k){ tous[k] = joursDe(k); });
+  var d = new Date(depuis+'T12:00:00');
+  for(var i=0; i<(combien||120); i++){
+    var iso = isoDe(d.getFullYear(), d.getMonth(), d.getDate());
+    var ok = QUI_DISPO.every(function(k){ return tous[k][iso] === 'oui'; });
+    if(ok) res.push(iso);
+    d.setDate(d.getDate()+1);
+  }
+  return res;
+}
+function bilanForfaits(){
+  var recus = 0;
+  etat.dotations.forEach(function(d){ recus += Number(d.nombre)||0; });
+  var lignes = [];
+  etat.tournages.forEach(function(t){
+    var p = t.forfaits || [];
+    if(p.length) lignes.push({date:t.date, pour:p, nb:p.length, ou:t.lieu||'',
+      src:'tournage', id:t.id, par:t.par, note:''});
+  });
+  etat.forfaits.forEach(function(f){
+    var p = f.pour || [];
+    lignes.push({date:f.date, pour:p, nb:Math.max(Number(f.nombre)||0, 0) || p.length,
+      ou:f.ou||'', src:'libre', id:f.id, par:f.par, note:f.note||''});
+  });
+  lignes.sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); });
+  var utilises = 0, parPers = {};
+  lignes.forEach(function(l){
+    utilises += l.nb;
+    l.pour.forEach(function(k){ parPers[k] = (parPers[k]||0)+1; });
+    var reste = l.nb - l.pour.length;
+    if(reste > 0) parPers['_autres'] = (parPers['_autres']||0) + reste;
+  });
+  var mois = aujourdhui().slice(0,7);
+  var ceMois = lignes.filter(function(l){ return String(l.date||'').slice(0,7)===mois; })
+    .reduce(function(s,l){ return s+l.nb; }, 0);
+  return {recus:recus, utilises:utilises, restants:recus-utilises, ceMois:ceMois,
+    lignes:lignes, parPers:parPers};
+}
+function tousLesGens(){
+  return Object.keys(EQUIPE).concat(etat.invites.map(function(i){return i.id}));
+}
+
+/* ═══════ Briques ═══════ */
+function carte(o){
+  return '<div class="carte'+(o.or?' or':'')+'">'+
+    '<div class="haut">'+(o.ico?'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+o.ico+'</svg>':'')+
+    '<span class="lib">'+esc(o.lib)+'</span></div>'+
+    '<div class="val '+(o.cl||'')+'">'+esc(o.val)+(o.petit?' <small>'+esc(o.petit)+'</small>':'')+'</div>'+
+    (o.sous?'<div class="sous">'+esc(o.sous)+'</div>':'')+
+    (o.pct!=null?'<div class="barre-p"><i style="width:'+Math.max(0,Math.min(100,o.pct)).toFixed(0)+'%"></i></div>':'')+
+    '</div>';
+}
+function rienEncore(t,s){ return '<div class="vide"><b>'+esc(t)+'</b>'+esc(s||'')+'</div>'; }
+var EDITABLE = {
+  rentrees:{b:'f-entree',f:'form-entree'},
+  depenses:{b:'f-dep',f:'form-dep',bascules:{'bsc-remb':'budget'},cases:{'cases-partage':'partage'}},
+  prevision:{b:'f-prevision',f:'form-prevision'},
+  tournages:{b:'f-tourn',f:'form-tourn', station:true,
+    cases:{'cases-presents':'presents','cases-moyens':'moyens','cases-forfaits':'forfaits'}},
+  prevus:{b:'f-prevu',f:'form-prevu', station:true},
+  forfaits:{b:'f-forfait',f:'form-forfait',cases:{'cases-forf-pour':'pour'}},
+  dotations:{b:'f-dotation',f:'form-dotation'},
+  idees:{b:'f-idee',f:'form-idee'},
+  partenaires:{b:'f-part',f:'form-part'},
+  casting:{b:'f-cast',f:'form-cast'},
+  documents:{b:'f-doc',f:'form-doc',bascules:{'bsc-invites':'public'}}
+};
+var enEdition = null;
+var vuePrev = 'rubrique';
+var ACTION_VUE = {
+  budget:     {b:'f-prevision', d:'argent',   l:'+ Dépense prévue'},
+  entrees:    {b:'f-entree',    d:'argent',   l:'+ Ajouter une entrée'},
+  depenses:   {b:'f-dep',       d:'argent',   l:'+ Ajouter une dépense'},
+  tournages:  {b:'f-tourn',     d:'tournage', l:'+ Journée tournée'},
+  forfaits:   {b:'f-forfait',   d:'tournage', l:'+ Utiliser un forfait'},
+  idees:      {b:'f-idee',      d:'idee',     l:'+ Ajouter une idée'},
+  partenaires:{b:'f-part',      d:'argent',   l:'+ Ajouter un partenaire'},
+  equipe:     {b:'f-cast',      d:'idee',     l:'+ Ajouter un rider'},
+  documents:  {b:'f-doc',       d:'tournage', l:'+ Ajouter un document'}
+};
+function majActionHaut(){
+  VUES.forEach(function(v){
+    var z = $('#v-'+v.id+' .banniere .dedans');
+    if(!z) return;
+    var b = z.querySelector('.action-haut'), a = ACTION_VUE[v.id];
+    if(!a || !peut(a.d)){ if(b) b.parentNode.removeChild(b); return; }
+    if(!b){
+      b = document.createElement('button');
+      b.className = 'btn p action-haut';
+      b.style.marginTop = '20px';
+      z.appendChild(b);
+    }
+    b.textContent = a.l;
+    b.setAttribute('data-ouvre', a.b);
+    b.setAttribute('data-droit', a.d);
+  });
+}
+function peutModifier(){ return !!moi && GENS[moi].acces === 'tout'; }
+function sup(col,id,droit){
+  var h = '';
+  if(peutModifier() && EDITABLE[col])
+    h += '<button class="sup" title="Modifier" data-mod="'+col+'" data-id="'+esc(id)+'">✎</button>';
+  if(peut(droit||'argent'))
+    h += '<button class="sup" title="Supprimer" data-sup="'+col+'" data-id="'+esc(id)+'">×</button>';
+  return h;
+}
+function ecrireCases(sel, vals){
+  var el = $(sel); if(!el) return;
+  vals = vals || [];
+  $$('[data-case]', el).forEach(function(b){
+    b.setAttribute('aria-pressed', String(vals.indexOf(b.dataset.case) >= 0));
+  });
+}
+function ouvrirEdition(col, id){
+  if(!peutModifier()) return;
+  var reg = EDITABLE[col]; if(!reg) return;
+  var o = (etat[col]||[]).filter(function(x){ return x.id === id; })[0];
+  if(!o) return;
+  if(col === 'depenses') o = normDep(o);
+  var form = $('#'+reg.f), bloc = $('#'+reg.b);
+  if(!form || !bloc) return;
+  $$('[name]', form).forEach(function(ch){
+    var v = o[ch.name];
+    if(ch.type === 'file') return;
+    ch.value = (v === undefined || v === null) ? '' : v;
+  });
+  Object.keys(reg.bascules||{}).forEach(function(b){
+    var el = $('#'+b); if(el) el.setAttribute('aria-pressed', String(!!o[reg.bascules[b]]));
+  });
+  Object.keys(reg.cases||{}).forEach(function(k){ ecrireCases('#'+k, o[reg.cases[k]]); });
+  if(col === 'depenses') $('#zone-partage').classList.toggle('masque', !!o.budget);
+  if(reg.station) reglerStation(form, o.lieu);
+  enEdition = {col:col, id:id};
+  var t = bloc.querySelector('h3');
+  if(t){ if(!t.dataset.titre) t.dataset.titre = t.textContent; t.textContent = 'Modifier'; }
+  var env = form.querySelector('[type="submit"]');
+  if(env){ if(!env.dataset.libelle) env.dataset.libelle = env.textContent; env.textContent = 'Enregistrer les changements'; }
+  ouvrirBloc(reg.b, false);
+}
+function reglerStation(form, lieu){
+  var sel = form.querySelector('.sel-station'); if(!sel) return;
+  var connue = STATIONS.some(function(st){ return st.n === lieu; });
+  sel.value = connue ? lieu : (lieu ? '_autre' : '');
+  var z = form.querySelector('.zone-libre');
+  if(z) z.classList.toggle('masque', sel.value !== '_autre');
+  var ch = form.querySelector('[name="lieu"]');
+  if(ch) ch.value = connue ? '' : (lieu || '');
+}
+function finEdition(){
+  if(!enEdition) return;
+  var reg = EDITABLE[enEdition.col];
+  enEdition = null;
+  if(!reg) return;
+  var bloc = $('#'+reg.b), form = $('#'+reg.f);
+  var t = bloc && bloc.querySelector('h3');
+  if(t && t.dataset.titre) t.textContent = t.dataset.titre;
+  var env = form && form.querySelector('[type="submit"]');
+  if(env && env.dataset.libelle) env.textContent = env.dataset.libelle;
+}
+function rendre(){
+  if(!moi) return;
+  try{
+    var f = {bord:rendreBord, budget:rendreBudget, entrees:rendreEntrees, depenses:rendreDepenses,
+      tournages:rendreTournages, forfaits:rendreForfaits, idees:rendreIdees,
+      partenaires:rendrePartenaires, equipe:rendreEquipe, documents:rendreDocuments,
+      dispos:rendreDispos}[vue];
+    majActionHaut();
+    majStations();
+    alerteForfaits('#bord-alerte');
+    alerteForfaits('#forf-alerte');
+    if(f) f();
+  }catch(e){ console.error(e); }
+}
+
+/* ═══════ Vue d'ensemble ═══════ */
+function cartesARembourser(c){
+  var av = Object.keys(c.avances).filter(function(k){ return c.avances[k] > 0.004; });
+  if(!av.length) return '';
+  return av.sort(function(a,z){ return c.avances[z]-c.avances[a]; }).map(function(k){
+    return carte({lib:'À rembourser à '+nomDe(k), val:eur(c.avances[k]), ico:ICO.depenses, cl:'o',
+      sous:c.rendu[k] ? eur(c.rendu[k])+' déjà rendus' : 'avancé pour le film'});
+  }).join('');
+}
+function rendreBord(){
+  var argent = peut('argent');
+  var n = etat.tournages.length;
+  var forfaits = etat.tournages.reduce(function(s,t){return s+((t.forfaits||[]).length)},0);
+  $('#bloc-caisse').classList.toggle('masque', !argent);
+  $('#bloc-remb').classList.toggle('masque', !argent);
+  if(argent){
+    var c = finances();
+    $('#bord-chiffres').innerHTML =
+      carte({lib:'Budget global', val:c.objectif?eurCourt(c.objectif):'—', ico:ICO.budget,
+        sous:c.objectif?(Math.round(c.acquis/c.objectif*100))+' % sécurisé':'objectif à définir',
+        pct:c.objectif?c.acquis/c.objectif*100:null}) +
+      carte({lib:'Entrées encaissées', val:eur(c.encaisse), ico:ICO.entrees, cl:'o',
+        sous:c.attendu?eur(c.attendu)+' encore attendus':'rien en attente'}) +
+      carte({lib:'Dépensé pour le film', val:eur(c.depFilm), ico:ICO.depenses,
+        sous:etat.depenses.length+' dépense'+(etat.depenses.length>1?'s':'')+' notée'+(etat.depenses.length>1?'s':'')}) +
+      carte({lib:'Argent disponible', val:eur(c.reste), cl:c.reste<0?'r':'v', ico:ICO.budget,
+        sous: Math.abs(c.previsionnel-c.reste) > 0.004
+          ? eur(c.previsionnel)+' une fois le promis encaissé'
+          : 'sur les comptes, dépenses déduites'}) +
+      carte({lib:'Forfaits de ski', val:String(bilanForfaits().restants), ico:ICO.forfaits,
+        sous:'restants sur '+bilanForfaits().recus+' reçus'});
+    var max = Math.max(1, c.encaisse);
+    $('#bord-rembourser').innerHTML = cartesARembourser(c);
+    $('#bord-caisse').innerHTML = (c.encaisse||c.depFilm) ? Object.keys(COMPTES_UI).map(function(k){
+        var v = c.parCompte[k]||0;
+        return '<div class="solde"><div class="ini">'+esc(k==='commun'?'∞':EQUIPE[k].ini)+'</div><div class="q">'+
+          '<b>'+esc(COMPTES_UI[k])+'</b><span>'+(v>=0?"détient de l'argent du film":"a avancé plus qu'il n'a reçu")+'</span>'+
+          '<div class="jauge"><i style="width:'+Math.min(100,Math.abs(v)/max*100).toFixed(0)+'%;background:'+
+          (v>=0?'var(--or)':'var(--vert)')+'"></i></div></div>'+
+          '<div class="m" style="color:'+(v>=0?'#FFF':'#5FB58A')+'">'+esc(eur(v))+'</div></div>';
+      }).join('') : rienEncore("Pas encore d'argent", 'Note une entrée pour commencer.');
+    var b = soldes(), r = remboursements(b);
+    $('#bord-puce').className = 'puce'+(r.length?' or':' v');
+    $('#bord-puce').textContent = r.length ? r.length+' à régler' : 'à jour';
+    $('#bord-remb').innerHTML = r.length ? r.map(function(x){
+        return '<div class="remb"><b>'+esc(nomDe(x.de))+'</b> <span class="fl">rembourse →</span> <b>'+
+          esc(nomDe(x.a))+'</b><span class="m">'+esc(eur(x.m))+'</span></div>'; }).join('')
+      : rienEncore('Personne ne doit rien', 'Les dépenses partagées sont équilibrées.');
+    $('#bord-rembourser').innerHTML = '';
+  } else {
+    var prochains = etat.prevus.filter(function(p){return p.date>=aujourdhui()}).length;
+    var idOuv = etat.idees.filter(function(i){return i.statut==='retenue'||i.statut==='a-voir'}).length;
+    var conf = etat.casting.filter(function(c){return c.statut==='ok'||c.statut==='tourne'}).length;
+    var bf = bilanForfaits();
+    $('#bord-chiffres').innerHTML =
+      carte({lib:'Journées tournées', val:String(n), ico:ICO.tournages, or:true,
+        sous:forfaits+' forfait'+(forfaits>1?'s':'')+' donné'+(forfaits>1?'s':'')}) +
+      carte({lib:'Dates prévues', val:String(prochains), ico:ICO.bord, cl:'o', sous:'à venir'}) +
+      carte({lib:'Idées en cours', val:String(idOuv), ico:ICO.idees, sous:etat.idees.length+' au total'}) +
+      carte({lib:'Riders engagés', val:String(conf), ico:ICO.equipe, sous:'confirmés ou déjà tournés'}) +
+      carte({lib:'Forfaits de ski', val:String(bf.restants), ico:ICO.forfaits, or:true,
+        sous:bf.utilises+' utilisés sur '+bf.recus+' reçus'});
+  }
+  var fil = [];
+  if(argent){
+    etat.rentrees.slice(0,5).forEach(function(x){ fil.push({d:x.date, i:'💶',
+      t:'Entrée : '+(x.source||'')+' — '+eur(x.montant),
+      s:(COMPTES_UI[x.compte]||'')+' · '+(x.statut==='encaisse'?'encaissé':(x.statut==='facture'?'facturé':'promis'))}); });
+    etat.depenses.slice(0,5).forEach(function(x){ var d = normDep(x); fil.push({d:d.date, i:CAT_ICO[d.categorie]||'•',
+      t:'Dépense : '+d.intitule+' — '+eur(d.montant),
+      s:'payée par '+nomDe(d.payeur)+(d.rembourse?' · à rembourser par le film':' · partagée')}); });
+  }
+  etat.tournages.slice(0,5).forEach(function(x){ fil.push({d:x.date, i:'🎿',
+    t:'Tournage : '+(x.lieu||'—'), s:(x.presents||[]).map(nomDe).join(', ')||'—'}); });
+  etat.idees.slice(0,4).forEach(function(x){ fil.push({d:(x.cree?new Date(x.cree).toISOString().slice(0,10):''),
+    i:TY_IDEE[x.type]||'💡', t:'Idée : '+(x.titre||''), s:'par '+nomDe(x.par||'')}); });
+  fil.sort(function(a,z){return String(z.d||'').localeCompare(String(a.d||''))});
+  $('#bord-fil').innerHTML = fil.length ? fil.slice(0,7).map(function(x){
+      return '<div class="ligne"><div class="pastille">'+x.i+'</div><div class="coeur">'+
+        '<div class="t">'+esc(x.t)+'</div><div class="d">'+esc(x.s)+'</div></div>'+
+        '<div class="sous-t"><span class="puce">'+esc(jour(x.d))+'</span></div></div>'; }).join('')
+    : rienEncore('Rien de noté pour l\'instant', '');
+  var suite = etat.prevus.filter(function(p){return p.date>=aujourdhui()}).slice(0,6);
+  $('#bord-suite').innerHTML = suite.length ? suite.map(function(p){
+      return '<div class="ligne"><div class="pastille">📅</div><div class="coeur">'+
+        '<div class="t">'+esc(p.titre||'—')+'</div><div class="d">'+esc(p.lieu||'')+'</div></div>'+
+        '<div class="sous-t"><span class="puce or">'+esc(jour(p.date))+'</span></div></div>'; }).join('')
+    : rienEncore('Rien de calé', 'Les dates prévues apparaissent ici.');
+  var auj = aujourdhui();
+  $('#bord-frise').innerHTML = FRISE.map(function(e){
+    var enCours = auj>=e.d && auj<=e.f, passe = auj>e.f;
+    return '<div class="carte" style="opacity:'+(enCours?1:(passe?.55:.75))+
+      ';border-color:'+(enCours?'var(--or)':'var(--ligne)')+'">'+
+      '<div class="lib" style="color:'+(enCours?'var(--or)':'var(--faible)')+'">'+esc(e.q)+'</div>'+
+      '<div style="color:#FFF;font-weight:700;font-size:14.5px;line-height:1.25;margin-top:6px;letter-spacing:-.015em">'+
+      esc(e.n)+'</div>'+(enCours?'<div class="sous" style="color:var(--or)">en cours</div>':
+      (passe?'<div class="sous">terminé</div>':'<div class="sous">à venir</div>'))+'</div>';
+  }).join('');
+}
+
+/* ═══════ Budget ═══════ */
+function rendreBudget(){
+  var c = finances();
+  $('#budget-chiffres').innerHTML =
+    carte({lib:'Objectif', val:c.objectif?eur(c.objectif):'à définir', ico:ICO.budget, or:true,
+      sous:c.objectif?'budget visé pour le film':'clique sur « Changer l\'objectif »'}) +
+    carte({lib:'Signé (encaissé + facturé)', val:eur(c.acquis), ico:ICO.entrees, cl:'o',
+      sous:c.objectif?Math.round(c.acquis/c.objectif*100)+' % de l\'objectif':''}) +
+    carte({lib:'Dépenses prévues', val:eur(prevision().reste), ico:ICO.depenses,
+      sous:'devis et estimations à venir'}) +
+    carte({lib:'Solde final estimé', val:eur(c.encaisse+c.facture+c.promis-c.depFilm-prevision().reste),
+      ico:ICO.budget, cl:(c.encaisse+c.facture+c.promis-c.depFilm-prevision().reste)<0?'r':'v',
+      sous:'tout entré, tout payé'});
+  var tot = Math.max(c.objectif, c.acquis+c.promis, 1);
+  var R = 62, C = 2*Math.PI*R;
+  var pEnc = c.encaisse/tot, pFac = c.facture/tot, pPro = c.promis/tot;
+  var arc = function(p,off,col){
+    return '<circle cx="74" cy="74" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="15" '+
+      'stroke-dasharray="'+(p*C).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-off*C).toFixed(1)+'"/>';
+  };
+  $('#budget-anneau').innerHTML =
+    '<div class="disque"><svg width="148" height="148" viewBox="0 0 148 148">'+
+    '<circle cx="74" cy="74" r="'+R+'" fill="none" stroke="#1A2733" stroke-width="15"/>'+
+    arc(pEnc,0,'#C9A063') + arc(pFac,pEnc,'#8A6E42') + arc(pPro,pEnc+pFac,'#3B4D5E') +
+    '</svg><div class="mil"><div><b>'+esc(eurCourt(c.encaisse))+'</b><span>encaissé</span></div></div></div>'+
+    '<div class="leg">'+
+      '<div><i style="background:#C9A063"></i>Encaissé<b>'+esc(eur(c.encaisse))+'</b></div>'+
+      '<div><i style="background:#8A6E42"></i>Facturé<b>'+esc(eur(c.facture))+'</b></div>'+
+      '<div><i style="background:#3B4D5E"></i>Promis<b>'+esc(eur(c.promis))+'</b></div>'+
+      '<div><i style="background:#1A2733"></i>À trouver<b>'+esc(eur(c.aTrouver))+'</b></div>'+
+      '<div style="border-top:1px solid var(--ligne);padding-top:9px;margin-top:3px">'+
+        '<i style="background:transparent"></i>Dépensé pour le film<b style="color:var(--rouge)">− '+esc(eur(c.depFilm))+'</b></div>'+
+      '<div><i style="background:transparent"></i>Disponible aujourd\'hui<b style="color:'+
+        (c.reste<0?'var(--rouge)':'var(--vert)')+'">'+esc(eur(c.reste))+'</b></div>'+
+      '<div><i style="background:transparent"></i>Une fois tout encaissé<b style="color:var(--vert)">'+esc(eur(c.previsionnel))+'</b></div>'+
+    '</div>';
+  var src = Object.keys(c.parSource);
+  $('#budget-sources').innerHTML = src.length ? src.sort(function(a,b){return c.parSource[b].total-c.parSource[a].total})
+    .map(function(s){
+      var o = c.parSource[s], pc = o.total ? o.encaisse/o.total*100 : 0;
+      return '<div class="solde"><div class="ini">'+esc(String(s)[0]||'?').toUpperCase()+'</div><div class="q">'+
+        '<b>'+esc(s)+'</b><span>'+esc(eur(o.encaisse))+' encaissés sur '+esc(eur(o.total))+'</span>'+
+        '<div class="jauge"><i style="width:'+pc.toFixed(0)+'%"></i></div></div>'+
+        '<div class="m">'+esc(eurCourt(o.total))+'</div></div>'; }).join('')
+    : rienEncore('Aucune entrée', 'Ajoute une entrée dans l\'onglet Entrées.');
+  majSessions();
+  var pv = prevision();
+  var poste = function(p, montrerSession){
+    var st = ST_PREV[p.statut]||['',''];
+    var bas = (p.quand?esc(p.quand):'date à caler')
+      + (montrerSession && p.session ? ' · '+esc(libSession(p.session)) : '')
+      + (p.note?' · '+esc(p.note):'');
+    return '<div class="ligne"><div class="pastille" style="opacity:.4"></div><div class="coeur">'+
+      '<div class="t">'+esc(p.intitule||'—')+'</div><div class="d">'+bas+'</div></div>'+
+      '<div class="sous-t"><div class="mt">'+esc(eur(p.montant))+'</div>'+
+      '<span class="puce '+st[1]+'" style="margin-top:4px">'+esc(st[0])+'</span></div>'+
+      sup('prevision',p.id)+'</div>';
+  };
+  var entete = function(ico, titre, sous, total){
+    return '<div class="ligne" style="background:#111C25"><div class="pastille">'+ico+'</div>'+
+      '<div class="coeur"><div class="t">'+esc(titre)+'</div><div class="d">'+esc(sous)+'</div></div>'+
+      '<div class="sous-t"><div class="mt" style="color:var(--or)">'+esc(eur(total))+'</div></div></div>';
+  };
+  var corps;
+  if(vuePrev === 'session'){
+    var cles = Object.keys(pv.parSession).sort(function(a,b){
+      if(!a) return 1; if(!b) return -1; return a.localeCompare(b); });
+    corps = cles.map(function(k){
+      var o = pv.parSession[k];
+      return entete(k?'🎿':'•', k ? libSession(k) : 'Pas rattaché à une journée',
+        o.items.length+' poste'+(o.items.length>1?'s':''), o.total)
+        + o.items.map(function(p){ return poste(p, false); }).join('');
+    }).join('');
+  } else {
+    var rubs = Object.keys(pv.parRub).sort(function(a,b){return pv.parRub[b].total-pv.parRub[a].total});
+    corps = rubs.map(function(r){
+      var o = pv.parRub[r];
+      return entete(RUB_ICO[r]||'•', RUBRIQUES[r]||r,
+        o.items.length+' poste'+(o.items.length>1?'s':''), o.total)
+        + o.items.map(function(p){ return poste(p, true); }).join('');
+    }).join('');
+  }
+  $$('[data-vp]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.vp === vuePrev)); });
+  $('#budget-prevision').innerHTML = pv.lignes.length ? corps + '<div class="solde" style="background:#111C25">'+
+      '<div class="ini" style="background:var(--or);color:#131E28">Σ</div>'+
+      '<div class="q"><b>Total encore à payer</b><span>hors postes déjà réglés</span></div>'+
+      '<div class="m" style="color:var(--or)">'+esc(eur(pv.reste))+'</div></div>'
+    : rienEncore('Rien de prévu', 'Le monteur, le motion design, un groupe électrogène pour une session de nuit…');
+  var post = Object.keys(c.parPoste).sort(function(a,b){return c.parPoste[b]-c.parPoste[a]});
+  var totP = post.reduce(function(s,k){return s+c.parPoste[k]},0);
+  $('#budget-postes').innerHTML = post.length ? post.map(function(k){
+      return '<div class="solde"><div class="ini" style="font-size:16px">'+(CAT_ICO[k]||'•')+'</div><div class="q">'+
+        '<b>'+esc(k)+'</b><span>'+(totP?Math.round(c.parPoste[k]/totP*100):0)+' % des dépenses</span>'+
+        '<div class="jauge"><i style="width:'+(totP?c.parPoste[k]/totP*100:0).toFixed(0)+'%"></i></div></div>'+
+        '<div class="m">'+esc(eur(c.parPoste[k]))+'</div></div>'; }).join('')
+    : rienEncore('Aucune dépense', '');
+}
+
+/* ═══════ Entrées ═══════ */
+function rendreEntrees(){
+  var c = finances();
+  $('#entrees-chiffres').innerHTML =
+    carte({lib:'Encaissé', val:eur(c.encaisse), ico:ICO.entrees, cl:'o'}) +
+    carte({lib:'Facturé, pas reçu', val:eur(c.facture), ico:ICO.budget}) +
+    carte({lib:'Promis', val:eur(c.promis), ico:ICO.partenaires}) +
+    carte({lib:'Total engagé', val:eur(c.encaisse+c.facture+c.promis), ico:ICO.budget, or:true});
+  $('#l-sources').innerHTML = Object.keys(c.parSource).map(function(s){
+    return '<option value="'+esc(s)+'">'; }).join('');
+  $('#liste-entrees').innerHTML = etat.rentrees.length ? etat.rentrees.map(function(r){
+      var p = r.statut==='encaisse'?'v':(r.statut==='facture'?'or':'');
+      var l = r.statut==='encaisse'?'Encaissé':(r.statut==='facture'?'Facturé':'Promis');
+      return '<div class="ligne"><div class="pastille">💶</div><div class="coeur">'+
+        '<div class="t">'+esc(r.source||'—')+'</div><div class="d">'+esc(jour(r.date))+
+        ' · '+esc(COMPTES_UI[r.compte]||'—')+(r.note?' · '+esc(r.note):'')+'</div></div>'+
+        '<div class="sous-t"><div class="mt">'+esc(eur(r.montant))+'</div>'+
+        '<span class="puce '+p+'" style="margin-top:4px">'+l+'</span></div>'+
+        sup('rentrees',r.id)+'</div>'; }).join('')
+    : rienEncore('Aucune entrée', 'Les 20 000 € des Portes du Soleil, un sponsor, une aide…');
+}
+
+/* ═══════ Dépenses ═══════ */
+function rendreDepenses(){
+  var c = finances(), b = soldes(), r = remboursements(b);
+  var tot = etat.depenses.reduce(function(s,d){return s+(Number(d.montant)||0)},0);
+  var perso = tot - c.depFilm;
+  var post = Object.keys(c.parPoste).sort(function(a,z){return c.parPoste[z]-c.parPoste[a]})[0];
+  $('#dep-chiffres').innerHTML =
+    carte({lib:'Total dépensé', val:eur(tot), ico:ICO.depenses,
+      sous:etat.depenses.length+' ligne'+(etat.depenses.length>1?'s':'')}) +
+    carte({lib:'Budget du film', val:eur(c.depFilm), ico:ICO.budget, cl:'o', sous:'compte dans le financement'}) +
+    carte({lib:'Dépenses courantes', val:eur(c.depCourant), ico:ICO.equipe, sous:'hors financement'}) +
+    carte({lib:'Premier poste', val:post||'—', ico:ICO.budget, or:true, sous:post?eur(c.parPoste[post]):''});
+  $('#dep-rembourser').innerHTML = cartesARembourser(c);
+  var av = Object.keys(c.avances);
+  var totAv = av.reduce(function(t,k){ return t+c.avances[k]; }, 0);
+  $('#dep-total-av').textContent = totAv ? 'total '+eur(totAv) : 'rien à rendre';
+  $('#dep-avances').innerHTML = av.length ? av.sort(function(a,z){return c.avances[z]-c.avances[a]}).map(function(k){
+      var mx = Math.max.apply(null, av.map(function(x){return c.avances[x]}));
+      var nb = etat.depenses.filter(function(d){var n=normDep(d);
+        return n.rembourse && !n.regle && n.payeur===k}).length;
+      return '<div class="solde"><div class="ini">'+esc(iniDe(k))+'</div><div class="q">'+
+        '<b>Le film doit à '+esc(nomDe(k))+'</b><span>'+nb+' dépense'+(nb>1?'s':'')+' avancée'+(nb>1?'s':'')+
+        (c.rendu[k]?' · '+eur(c.rendu[k])+' déjà rendus':'')+'</span>'+
+        '<div class="jauge"><i style="width:'+(c.avances[k]/mx*100).toFixed(0)+'%"></i></div></div>'+
+        '<div class="m" style="color:var(--or)">'+esc(eur(c.avances[k]))+'</div>'+
+        (peut('argent')?'<button class="btn mini" data-remb="'+esc(k)+'" style="margin-left:10px">Rembourser</button>':'')+
+        '</div>'; }).join('')
+      + '<div class="solde" style="background:#111C25"><div class="ini" style="background:var(--or);color:#131E28">Σ</div>'+
+        '<div class="q"><b>Total à rembourser</b><span>sur le budget du film</span></div>'+
+        '<div class="m" style="color:var(--or)">'+esc(eur(totAv))+'</div></div>'
+    : rienEncore('Rien à rembourser', etat.depenses.length
+        ? 'Toutes les avances ont été rendues.'
+        : 'Les dépenses à rembourser par le film apparaissent ici.');
+  var co = Object.keys(c.courant).filter(function(k){ return c.courant[k] > 0.004; });
+  $('#dep-courant').innerHTML = co.length ? co.sort(function(a,z){return c.courant[z]-c.courant[a]}).map(function(k){
+      return '<div class="solde"><div class="ini">'+esc(iniDe(k))+'</div><div class="q">'+
+        '<b>'+esc(nomDe(k))+' a avancé</b><span>restaurants, essence… on se le rend si on veut'+
+        (c.renduCourant[k]?' · '+eur(c.renduCourant[k])+' déjà rendus':'')+'</span></div>'+
+        '<div class="m">'+esc(eur(c.courant[k]))+'</div>'+
+        (peut('argent')?'<button class="btn mini" data-remb="'+esc(k)+'" data-nature="courant" style="margin-left:10px">Rembourser</button>':'')+
+        '</div>'; }).join('')
+    : rienEncore('Rien en attente', 'Les petites dépenses hors budget du film apparaissent ici.');
+  $('#liste-remb-faits').innerHTML = etat.remboursements.length
+    ? etat.remboursements.map(function(r){
+      return '<div class="ligne"><div class="pastille">✓</div><div class="coeur">'+
+        '<div class="t">'+esc(nomDe(r.qui))+' remboursé'+'</div><div class="d">'+esc(jour(r.date))+
+        ' · depuis '+esc(COMPTES_UI[r.compte]||'—')+' · noté par '+esc(nomDe(r.par||''))+'</div></div>'+
+        '<div class="sous-t"><div class="mt" style="color:var(--vert)">'+esc(eur(r.montant))+'</div></div>'+
+        sup('remboursements',r.id)+'</div>'; }).join('')
+    : rienEncore('Aucun remboursement', 'Ils s\'afficheront ici une fois les avances rendues.');
+  $('#dep-remb').innerHTML = r.length ? r.map(function(x){
+      return '<div class="remb"><b>'+esc(nomDe(x.de))+'</b> <span class="fl">rembourse →</span> <b>'+
+        esc(nomDe(x.a))+'</b><span class="m">'+esc(eur(x.m))+'</span></div>'; }).join('')
+    : rienEncore('Tout est équilibré', 'Personne ne doit rien à personne.');
+  $('#liste-dep').innerHTML = etat.depenses.length ? etat.depenses.map(function(d0){
+      var d = normDep(d0);
+      var qui = d.budget ? (d.regle ? 'budget du film · remboursé le '+jour(d.regle)
+          : 'budget du film · à rembourser à '+nomDe(d.payeur))
+        : (d.partage && d.partage.length ? 'courante · partagée : '+d.partage.map(nomDe).join(', ')
+          : (d.regle ? 'courante · remboursée le '+jour(d.regle) : 'courante · hors financement'));
+      return '<div class="ligne"><div class="pastille">'+(CAT_ICO[d.categorie]||'•')+'</div><div class="coeur">'+
+        '<div class="t">'+esc(d.intitule||'—')+'</div><div class="d">'+esc(jour(d.date))+
+        ' · payé par '+esc(nomDe(d.payeur))+' · '+esc(qui)+'</div></div>'+
+        '<div class="sous-t"><div class="mt">'+esc(eur(d.montant))+'</div>'+
+        '<button class="puce '+(d.budget?(d.regle?'v':'or'):'')+'" style="margin-top:4px'+
+        (peut('argent')?';cursor:pointer':'')+'"'+(peut('argent')?' data-nature="'+esc(d.id)+'"':'')+'>'+
+        (d.budget?(d.regle?'Remboursé':'Film'):(d.partage.length?'Partagée':'Courante'))+'</button></div>'+
+        sup('depenses',d.id)+'</div>'; }).join('')
+    : rienEncore('Aucune dépense', 'Le prochain plein d\'essence ou le café en bas des pistes.');
+}
+
+/* ═══════ Tournages ═══════ */
+function rendreTournages(){
+  var n = etat.tournages.length;
+  var forfaits = etat.tournages.reduce(function(s,t){return s+((t.forfaits||[]).length)},0);
+  var parLieu = {};
+  etat.tournages.forEach(function(t){ parLieu[t.lieu||'—'] = (parLieu[t.lieu||'—']||0)+1; });
+  var top = Object.keys(parLieu).sort(function(a,b){return parLieu[b]-parLieu[a]})[0];
+  var prochains = etat.prevus.filter(function(p){return p.date>=aujourdhui()});
+  $('#tourn-chiffres').innerHTML =
+    carte({lib:'Journées tournées', val:String(n), ico:ICO.tournages, or:true, sous:'depuis le début'}) +
+    carte({lib:'Dates prévues', val:String(prochains.length), ico:ICO.bord, cl:'o',
+      sous:prochains.length?'prochaine le '+jour(prochains[0].date):'rien de calé'}) +
+    carte({lib:'Forfaits donnés', val:String(forfaits), ico:ICO.partenaires, sous:'toutes personnes confondues'}) +
+    carte({lib:'Stations filmées', val:bilanStations().pdsFaites+' / '+bilanStations().pds,
+      ico:ICO.tournages, cl:'o', sous:'des Portes du Soleil'}) +
+    carte({lib:'Spot le plus filmé', val:top||'—', ico:ICO.tournages,
+      sous:top?parLieu[top]+' journée'+(parLieu[top]>1?'s':''):''});
+
+  if(!calMois){ var d = new Date(); calMois = new Date(d.getFullYear(), d.getMonth(), 1); }
+  var an = calMois.getFullYear(), mo = calMois.getMonth();
+  $('#cal-mois').textContent = calMois.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  var prem = new Date(an, mo, 1), dec = (prem.getDay()+6)%7, nbj = new Date(an, mo+1, 0).getDate();
+  var tDates = {}, pDates = {};
+  etat.tournages.forEach(function(t){ if(t.date) tDates[t.date] = (tDates[t.date]||0)+1; });
+  etat.prevus.forEach(function(p){ if(p.date) pDates[p.date] = (pDates[p.date]||0)+1; });
+  var h = ['L','M','M','J','V','S','D'].map(function(j){return '<div class="jn">'+j+'</div>'}).join('');
+  for(var i=0;i<dec;i++) h += '<div class="jc hors"></div>';
+  var auj = aujourdhui();
+  for(var j=1;j<=nbj;j++){
+    var iso = an+'-'+String(mo+1).padStart(2,'0')+'-'+String(j).padStart(2,'0');
+    var cl = 'jc' + (tDates[iso]?' plein':(pDates[iso]?' prev':'')) + (iso===auj?' auj':'');
+    h += '<div class="'+cl+'" title="'+esc(iso)+'">'+j+(tDates[iso]||pDates[iso]?'<span class="pt"></span>':'')+'</div>';
+  }
+  $('#cal-grille').innerHTML = h;
+
+  $('#liste-prevu').innerHTML = prochains.length ? prochains.slice(0,8).map(function(p){
+      return '<div class="ligne"><div class="pastille">📅</div><div class="coeur">'+
+        '<div class="t">'+esc(p.titre||'—')+'</div><div class="d">'+esc(jourLong(p.date))+
+        (p.lieu?' · '+esc(p.lieu):'')+'</div></div>'+
+        '<div class="sous-t"><button class="btn mini" data-ics="'+esc(p.id)+'">Agenda</button></div>'+
+        sup('prevus',p.id,'tournage')+'</div>'; }).join('')
+    : rienEncore('Rien de prévu', 'Cale les prochaines dates de tournage.');
+  $('#ics-tout').style.display = prochains.length ? '' : 'none';
+
+  var bs = bilanStations();
+  $('#stations-score').textContent = bs.pdsFaites+' sur '+bs.pds;
+  $('#stations-faites').innerHTML = bs.faites.length ? bs.faites.map(function(o){
+      return '<div class="ligne"><div class="pastille">🎿</div><div class="coeur">'+
+        '<div class="t">'+esc(o.nom)+'</div><div class="d">'+o.tournees+' journée'+(o.tournees>1?'s':'')+
+        (o.dernier?' · dernière le '+esc(jour(o.dernier)):'')+
+        (o.connue?'':' · hors Portes du Soleil')+'</div></div>'+
+        '<div class="sous-t"><span class="puce or">'+o.tournees+'</span></div></div>'; }).join('')
+    : rienEncore('Aucune station filmée', 'Note une journée de tournage pour cocher une station.');
+  $('#stations-reste').innerHTML = bs.reste.length ? bs.reste.map(function(o){
+      return '<div class="ligne"><div class="pastille" style="opacity:.45">⛰</div><div class="coeur">'+
+        '<div class="t" style="color:var(--faible)">'+esc(o.nom)+'</div><div class="d">'+
+        (o.prevues ? o.prevues+' date'+(o.prevues>1?'s':'')+' calée'+(o.prevues>1?'s':'') : esc(o.st.d))+
+        '</div></div>'+(o.prevues?'<div class="sous-t"><span class="puce">calé</span></div>':'')+'</div>';
+    }).join('')
+    : rienEncore('Tout est filmé', 'Toutes les stations de la liste sont passées devant la caméra.');
+
+  $('#liste-tourn').innerHTML = etat.tournages.length ? etat.tournages.map(function(t){
+      var pres = (t.presents||[]).map(function(k){return nomDe(k)}).join(', ');
+      var ff = (t.forfaits||[]).length;
+      var moy = (t.moyens||[]).join(' · ');
+      return '<div class="ligne" style="align-items:flex-start"><div class="pastille">🎿</div><div class="coeur">'+
+        '<div class="t">'+esc(t.lieu||'—')+
+        (t.conditions?' <span style="color:#6B7A87;font-weight:400">· '+esc(t.conditions)+'</span>':'')+'</div>'+
+        '<div class="d">'+esc(jour(t.date))+(t.duree?' · '+esc(t.duree):'')+(pres?' · '+esc(pres):'')+'</div>'+
+        (moy?'<div class="d" style="color:#7E8E9C">'+esc(moy)+'</div>':'')+
+        (t.note?'<div class="d" style="white-space:normal;color:#8D9BA8;margin-top:4px">'+esc(t.note)+'</div>':'')+
+        '</div><div class="sous-t">'+(ff?'<span class="puce or">'+ff+' forfait'+(ff>1?'s':'')+'</span>':'')+'</div>'+
+        sup('tournages',t.id,'tournage')+'</div>'; }).join('')
+    : rienEncore('Pas encore de journée notée', 'Chaque jour sur les skis se note ici.');
+
+}
+document.addEventListener('click', function(e){
+  if(e.target.id==='cal-prec'){ calMois = new Date(calMois.getFullYear(), calMois.getMonth()-1, 1); rendreTournages(); }
+  if(e.target.id==='cal-suiv'){ calMois = new Date(calMois.getFullYear(), calMois.getMonth()+1, 1); rendreTournages(); }
+});
+
+/* ═══════ Forfaits de ski ═══════ */
+function rendreForfaits(){
+  var b = bilanForfaits();
+  var pc = b.recus ? Math.min(100, b.utilises/b.recus*100) : 0;
+  $('#forf-chiffres').innerHTML =
+    carte({lib:'Forfaits reçus', val:String(b.recus), ico:ICO.forfaits,
+      sous:etat.dotations.length?etat.dotations.length+' dotation'+(etat.dotations.length>1?'s':''):'aucune dotation notée'}) +
+    carte({lib:'Utilisés', val:String(b.utilises), ico:ICO.tournages, cl:'o',
+      sous:b.recus?Math.round(pc)+' % du crédit':'', pct:b.recus?pc:null}) +
+    carte({lib:'Restants', val:String(b.restants), ico:ICO.budget, or:true,
+      sous:b.restants<0?'crédit dépassé':'encore disponibles'}) +
+    carte({lib:'Ce mois-ci', val:String(b.ceMois), ico:ICO.bord, sous:'journées consommées'});
+
+  var kk = Object.keys(b.parPers);
+  var mx = Math.max.apply(null, kk.map(function(k){return b.parPers[k]}).concat([1]));
+  $('#forf-personnes').innerHTML = kk.length ? kk.sort(function(a,z){return b.parPers[z]-b.parPers[a]})
+    .map(function(k){
+      var nom = k==='_autres' ? 'Non détaillé' : nomDe(k);
+      var rol = k==='_autres' ? 'forfaits sans nom' : roleDe(k);
+      return '<div class="solde"><div class="ini">'+esc(k==='_autres'?'?':iniDe(k))+'</div><div class="q">'+
+        '<b>'+esc(nom)+'</b><span>'+esc(rol)+'</span>'+
+        '<div class="jauge"><i style="width:'+(b.parPers[k]/mx*100).toFixed(0)+'%"></i></div></div>'+
+        '<div class="m" style="color:var(--or)">'+b.parPers[k]+
+        '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(b.parPers[k]>1?'s':'')+'</span></div></div>';
+    }).join('') : rienEncore('Aucun forfait utilisé', '');
+
+  $('#forf-dotations').innerHTML = etat.dotations.length ? etat.dotations.map(function(d){
+      return '<div class="ligne"><div class="pastille">🎟</div><div class="coeur">'+
+        '<div class="t">+ '+(Number(d.nombre)||0)+' forfaits</div><div class="d">'+
+        esc(jour(d.date))+' · '+esc(d.source||'—')+(d.note?' · '+esc(d.note):'')+'</div></div>'+
+        sup('dotations',d.id,'tournage')+'</div>'; }).join('')
+    : rienEncore('Aucune dotation', 'Note les forfaits que les Portes du Soleil vous donnent.');
+
+  $('#forf-lignes').innerHTML = b.lignes.length ? b.lignes.map(function(l){
+      var qui = l.pour.length ? l.pour.map(nomDe).join(', ') : 'non détaillé';
+      var ori = l.src==='tournage' ? 'journée de tournage' : (l.note || 'hors tournage');
+      return '<div class="ligne"><div class="pastille">🎿</div><div class="coeur">'+
+        '<div class="t">'+esc(qui)+'</div><div class="d">'+esc(jourLong(l.date))+
+        (l.ou?' · '+esc(l.ou):'')+' · '+esc(ori)+'</div></div>'+
+        '<div class="sous-t"><span class="puce or">'+l.nb+' forfait'+(l.nb>1?'s':'')+'</span></div>'+
+        (l.src==='libre' ? sup('forfaits',l.id,'tournage') : '<span class="sup" style="opacity:.25" title="Se modifie dans la journée de tournage">↗</span>')+
+        '</div>'; }).join('')
+    : rienEncore('Aucune utilisation', 'Les forfaits cochés sur une journée de tournage arrivent ici tout seuls.');
+}
+
+/* ═══════ Idées ═══════ */
+function rendreIdees(){
+  var par = {};
+  etat.idees.forEach(function(i){ par[i.statut] = (par[i.statut]||0)+1; });
+  var seq = etat.idees.filter(function(i){return i.type==='sequence'}).length;
+  $('#idees-chiffres').innerHTML =
+    carte({lib:'Idées notées', val:String(etat.idees.length), ico:ICO.idees, or:true}) +
+    carte({lib:'Séquences', val:String(seq), ico:ICO.tournages, sous:'idées de scènes'}) +
+    carte({lib:'Retenues', val:String(par.retenue||0), ico:ICO.partenaires, cl:'o', sous:'à tourner'}) +
+    carte({lib:'Déjà tournées', val:String(par.tournee||0), ico:ICO.budget, cl:'v'});
+  $('#liste-idees').innerHTML = etat.idees.length ? etat.idees.map(function(i){
+      var s = ST_IDEE[i.statut]||['',''];
+      var lien = (i.lien && /^https:\/\//.test(i.lien))
+        ? ' · <a href="'+esc(i.lien)+'" target="_blank" rel="noopener">lien</a>' : '';
+      return '<div class="ligne" style="align-items:flex-start"><div class="pastille">'+(TY_IDEE[i.type]||'💡')+'</div>'+
+        '<div class="coeur"><div class="t" style="white-space:normal">'+esc(i.titre||'—')+'</div>'+
+        (i.note?'<div class="d" style="white-space:normal;margin-top:3px">'+esc(i.note)+'</div>':'')+
+        '<div class="d" style="margin-top:4px">par '+esc(nomDe(i.par||''))+lien+'</div></div>'+
+        '<div class="sous-t"><span class="puce '+s[1]+'">'+esc(s[0])+'</span></div>'+
+        sup('idees',i.id,'idee')+'</div>'; }).join('')
+    : rienEncore('Le carnet est vide', 'Une séquence, une inspiration, une envie de plan.');
+  $('#gal-idees').innerHTML = GALERIE.map(function(p){
+    return '<figure class="ph"><img src="'+p+'" alt="" loading="lazy"></figure>'; }).join('');
+}
+
+/* ═══════ Partenaires ═══════ */
+function rendrePartenaires(){
+  var acquis = 0, attente = 0;
+  etat.partenaires.forEach(function(p){
+    var m = Number(p.montant)||0;
+    if(p.statut==='partenaire') acquis += m;
+    else if(p.statut!=='refus') attente += m;
+  });
+  var nAtt = etat.partenaires.filter(function(p){
+    return ['attente','discussion','rdv','demarche'].indexOf(p.statut)>=0}).length;
+  $('#part-chiffres').innerHTML =
+    carte({lib:'Partenaires', val:String(etat.partenaires.filter(function(p){return p.statut==='partenaire'}).length),
+      ico:ICO.partenaires, or:true, sous:'déjà avec nous'}) +
+    carte({lib:'En attente', val:String(nAtt), ico:ICO.budget, cl:'o', sous:'réponses à venir'}) +
+    carte({lib:'Montant acquis', val:eur(acquis), ico:ICO.entrees, cl:'v'}) +
+    carte({lib:'Si tout se signe', val:eur(acquis+attente), ico:ICO.budget});
+  var ordre = ['partenaire','attente','rdv','discussion','demarche','refus'];
+  var l = etat.partenaires.slice().sort(function(a,z){
+    return ordre.indexOf(a.statut)-ordre.indexOf(z.statut) || (Number(z.montant)||0)-(Number(a.montant)||0); });
+  $('#liste-part').innerHTML = l.length ? l.map(function(p){
+      var s = ST_PART[p.statut]||['—',''];
+      return '<div class="ligne"><div class="pastille p">'+esc(String(p.nom||'?').slice(0,2).toUpperCase())+'</div>'+
+        '<div class="coeur"><div class="t">'+esc(p.nom||'—')+'</div><div class="d">'+
+        (p.contact?esc(p.contact)+' · ':'')+'suivi par '+esc(nomDe(p.referent||'lucas'))+
+        (p.note?' · '+esc(p.note):'')+'</div></div>'+
+        '<div class="sous-t">'+(Number(p.montant)?'<div class="mt">'+esc(eur(p.montant))+'</div>':'')+
+        '<span class="puce '+s[1]+'" style="margin-top:4px">'+esc(s[0])+'</span></div>'+
+        sup('partenaires',p.id)+'</div>'; }).join('')
+    : rienEncore('Aucun partenaire', 'Les Portes du Soleil, les stations, les marques de ski…');
+}
+
+/* ═══════ Équipe ═══════ */
+function rendreEquipe(){
+  var jParPers = {};
+  etat.tournages.forEach(function(t){ (t.presents||[]).forEach(function(k){
+    jParPers[k] = (jParPers[k]||0)+1; }); });
+  $('#liste-equipe').innerHTML = Object.keys(EQUIPE).map(function(k){
+    var e = EQUIPE[k], j = jParPers[k]||0;
+    return '<div class="solde"><div class="ini">'+esc(e.ini)+'</div><div class="q">'+
+      '<b>'+esc(e.nom)+'</b><span>'+esc(e.rol)+(GENS[k]?' · a un accès':'')+'</span></div>'+
+      '<div class="m" style="font-size:14px;color:'+(j?'var(--or)':'var(--faible)')+'">'+j+
+      '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(j>1?'s':'')+'</span></div></div>';
+  }).join('') + (etat.invites.length ? etat.invites.map(function(i){
+      var j = jParPers[i.id]||0;
+      return '<div class="solde"><div class="ini">'+esc(iniDe(i.id))+'</div><div class="q">'+
+        '<b>'+esc(i.nom)+'</b><span>Invité</span></div>'+
+        '<div class="m" style="font-size:14px;color:'+(j?'var(--or)':'var(--faible)')+'">'+j+
+        '<span style="font-size:11.5px;color:var(--faible);font-weight:500"> jour'+(j>1?'s':'')+'</span></div></div>';
+    }).join('') : '');
+  var par = {};
+  etat.casting.forEach(function(c){ par[c.statut] = (par[c.statut]||0)+1; });
+  $('#cast-chiffres').innerHTML =
+    carte({lib:'Riders suivis', val:String(etat.casting.length), ico:ICO.equipe}) +
+    carte({lib:'Confirmés', val:String(par.ok||0), ico:ICO.partenaires, cl:'v'}) +
+    carte({lib:'Ont tourné', val:String(par.tourne||0), ico:ICO.tournages, or:true}) +
+    carte({lib:'À contacter', val:String((par.envie||0)+(par.contacte||0)), ico:ICO.idees, cl:'o'});
+  var ordre = ['tourne','ok','contacte','envie','non'];
+  var l = etat.casting.slice().sort(function(a,z){
+    return ordre.indexOf(a.statut)-ordre.indexOf(z.statut) || String(a.nom||'').localeCompare(String(z.nom||''),'fr'); });
+  $('#liste-cast').innerHTML = l.length ? l.map(function(c){
+      var s = ST_CAST[c.statut]||['—',''];
+      return '<div class="ligne"><div class="pastille p">'+esc(iniDe(c.nom||'?'))+'</div><div class="coeur">'+
+        '<div class="t">'+esc(c.nom||'—')+'</div><div class="d">'+
+        (c.periode?esc(c.periode):'période à caler')+(c.note?' · '+esc(c.note):'')+'</div></div>'+
+        '<div class="sous-t"><span class="puce '+s[1]+'">'+esc(s[0])+'</span></div>'+
+        sup('casting',c.id,'idee')+'</div>'; }).join('')
+    : rienEncore('Aucun rider', 'Les invités rêvés du dossier de partenariat.');
+}
+
+/* ═══════ Alerte forfaits ═══════ */
+var SEUIL_FORFAITS = 4;
+var MAIL_PDS = 'web@portesdusoleil.com';
+function texteRelance(n){
+  return 'Salut Xavier,\n\nIl nous reste '+n+' forfait'+(n>1?'s':'')+
+    '.\nPeux-tu nous renvoyer s\'il te plaît, si possible, 10 vouchers ?\n\nMerci\nOscar & Lucas';
+}
+function lienRelance(n){
+  return 'mailto:'+MAIL_PDS+'?subject='+encodeURIComponent('HOME 2 — Forfaits de ski')+
+    '&body='+encodeURIComponent(texteRelance(n));
+}
+function alerteForfaits(ou){
+  var z = $(ou); if(!z) return;
+  var n = bilanForfaits().restants;
+  if(n > SEUIL_FORFAITS || !peut('tournage')){ z.innerHTML = ''; return; }
+  z.innerHTML = '<div class="bandeau"><div class="pastille">🎿</div><div class="txt">'+
+    '<b>Il ne reste que '+n+' forfait'+(n>1?'s':'')+'</b>'+
+    '<span>Le mail de relance pour Xavier est prêt : il s\'ouvre dans ta messagerie, tu n\'as plus qu\'à l\'envoyer.</span></div>'+
+    '<a class="btn p" href="'+esc(lienRelance(n))+'">Écrire à Xavier</a>'+
+    '<button class="btn mini" data-copier-relance="'+n+'">Copier le texte</button></div>';
+}
+
+/* ═══════ Disponibilités ═══════ */
+function rendreDispos(){
+  if(!moisDispo){ var n = new Date(); moisDispo = new Date(n.getFullYear(), n.getMonth(), 1); }
+  var an = moisDispo.getFullYear(), mo = moisDispo.getMonth();
+  $('#dispo-mois').textContent = moisDispo.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  var jeSaisis = QUI_DISPO.indexOf(moi) >= 0;
+  $('#dispo-titre').textContent = jeSaisis ? 'Mes disponibilités' : 'Les disponibilités';
+  $('#dispo-aide').textContent = jeSaisis
+    ? 'Touche un jour pour passer de dispo à pas dispo, puis à rien. Chaque pastille est une personne : '
+      + QUI_DISPO.map(nomDe).join(' puis ') + '.'
+    : 'Les pastilles montrent ' + QUI_DISPO.map(nomDe).join(' et ') + ' : vert pour dispo, rouge pour pas dispo.';
+
+  var tDates = {}, pDates = {};
+  etat.tournages.forEach(function(t){ if(t.date) tDates[t.date] = 1; });
+  etat.prevus.forEach(function(p){ if(p.date) pDates[p.date] = 1; });
+  var tous = {};
+  QUI_DISPO.forEach(function(k){ tous[k] = joursDe(k); });
+
+  var prem = new Date(an, mo, 1), dec = (prem.getDay()+6)%7, nbj = new Date(an, mo+1, 0).getDate();
+  var h = ['L','M','M','J','V','S','D'].map(function(j){ return '<div class="jn">'+j+'</div>'; }).join('');
+  for(var i=0;i<dec;i++) h += '<div class="jc hors"></div>';
+  var auj = aujourdhui(), libresMois = 0, mesNon = 0;
+  for(var j=1;j<=nbj;j++){
+    var iso = isoDe(an, mo, j);
+    var etats = QUI_DISPO.map(function(k){ return tous[k][iso] || ''; });
+    var libre = etats.every(function(e){ return e === 'oui'; });
+    var bloque = etats.some(function(e){ return e === 'non'; });
+    if(libre) libresMois++;
+    if(jeSaisis && tous[moi][iso] === 'non') mesNon++;
+    var cl = 'jc' + (iso===auj?' auj':'') + (libre?' tous':(bloque?' bloque':''))
+      + ((tDates[iso]||pDates[iso])?' tourne':'');
+    h += '<div class="'+cl+'" data-jour="'+iso+'"><span class="num">'+j+'</span>'
+      + '<span class="gens">' + etats.map(function(e){
+          return '<i class="g'+(e?' '+e:'')+'"></i>'; }).join('') + '</span></div>';
+  }
+  $('#dispo-grille').innerHTML = h;
+
+  var libres = joursLibres(auj, 120);
+  $('#dispo-score').textContent = libres.length ? libres.length+' jours' : 'aucun';
+  $('#dispo-chiffres').innerHTML =
+    carte({lib:'Libres tous les deux', val:String(libres.length), ico:ICO.dispos, cl:'v',
+      sous:libres.length?'dans les 4 mois qui viennent':'personne ne s\'est encore prononcé'}) +
+    carte({lib:'Ce mois-ci', val:String(libresMois), ico:ICO.dispos, or:true, sous:'jours libres à deux'}) +
+    carte({lib:jeSaisis?'Mes jours bloqués':'Jours bloqués', val:String(mesNon), ico:ICO.bord,
+      sous:'sur le mois affiché'}) +
+    carte({lib:'Prochaine fenêtre', val:libres.length?jour(libres[0]):'—', ico:ICO.tournages,
+      sous:libres.length?'premier jour libre à deux':'cochez vos dispos'});
+
+  $('#dispo-communs').innerHTML = libres.length ? libres.slice(0,10).map(function(d){
+      var deja = tDates[d] || pDates[d];
+      return '<div class="ligne"><div class="pastille">'+(deja?'🎿':'✓')+'</div><div class="coeur">'+
+        '<div class="t">'+esc(jourLong(d))+'</div><div class="d">'+
+        (deja ? 'déjà calé au planning' : 'tout le monde est libre')+'</div></div>'+
+        (peut('tournage') && !deja ? '<div class="sous-t"><button class="btn mini" data-caler="'+esc(d)+'">Programmer</button></div>' : '')+
+        '</div>'; }).join('')
+    : rienEncore('Aucun jour commun', 'Cochez vos disponibilités pour faire ressortir les dates.');
+
+  $('#dispo-resume').innerHTML = QUI_DISPO.map(function(k){
+    var js = joursDe(k), oui = 0, non = 0;
+    Object.keys(js).forEach(function(d){
+      if(d < auj) return;
+      if(js[d] === 'oui') oui++; else if(js[d] === 'non') non++;
+    });
+    return '<div class="solde"><div class="ini">'+esc(iniDe(k))+'</div><div class="q">'+
+      '<b>'+esc(nomDe(k))+'</b><span>'+(oui||non ? oui+' jour'+(oui>1?'s':'')+' dispo · '+non+' bloqué'+(non>1?'s':'') : 'n\'a rien coché')+'</span></div>'+
+      '<div class="m" style="color:'+(oui?'var(--vert)':'var(--faible)')+'">'+oui+'</div></div>';
+  }).join('');
+}
+
+/* ═══════ Agenda ═══════ */
+function d2(n){ return (n<10?'0':'')+n; }
+function icsEchap(t){
+  return String(t==null?'':t).replace(/\\/g,'\\\\').replace(/;/g,'\\;')
+    .replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+}
+function icsJour(d){ return String(d||'').replace(/-/g,''); }
+function icsLendemain(d){
+  var x = new Date(d+'T12:00:00');
+  if(isNaN(x)) return icsJour(d);
+  x.setDate(x.getDate()+1);
+  return ''+x.getFullYear()+d2(x.getMonth()+1)+d2(x.getDate());
+}
+function icsMaintenant(){
+  var x = new Date();
+  return ''+x.getUTCFullYear()+d2(x.getUTCMonth()+1)+d2(x.getUTCDate())+'T'+
+    d2(x.getUTCHours())+d2(x.getUTCMinutes())+d2(x.getUTCSeconds())+'Z';
+}
+function fabriquerIcs(evts){
+  var l = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HOME 2//Regie//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  evts.forEach(function(e){
+    if(!e.date) return;
+    l.push('BEGIN:VEVENT');
+    l.push('UID:'+icsEchap(e.id)+'@home2-regie');
+    l.push('DTSTAMP:'+icsMaintenant());
+    l.push('DTSTART;VALUE=DATE:'+icsJour(e.date));
+    l.push('DTEND;VALUE=DATE:'+icsLendemain(e.date));
+    l.push('SUMMARY:'+icsEchap('Tournage HOME 2'+(e.titre?' — '+e.titre:'')));
+    if(e.lieu) l.push('LOCATION:'+icsEchap(e.lieu));
+    l.push('DESCRIPTION:'+icsEchap((e.titre||'Journée de tournage')+
+      (e.lieu?' · '+e.lieu:'')+'\nAjouté depuis la régie du film HOME 2.'));
+    l.push('END:VEVENT');
+  });
+  l.push('END:VCALENDAR');
+  return l.join('\r\n');
+}
+function versAgenda(evts, nom, bouton){
+  var dits = evts.filter(function(e){ return e.date; });
+  if(!dits.length) return;
+  var libelle = bouton ? bouton.textContent : '';
+  var fini = function(t){
+    if(!bouton) return;
+    bouton.textContent = t || libelle;
+    if(t) setTimeout(function(){ bouton.textContent = libelle; }, 2500);
+  };
+  if(!sauveur){ fini('indisponible'); return; }
+  try{
+    var b = new Blob([fabriquerIcs(dits)], {type:'text/calendar;charset=utf-8'});
+    sauveur.save({filename:nom, data:b}).then(function(){ fini('✓'); })
+      .catch(function(e){ console.warn(e); fini('échec'); });
+  }catch(e){ console.warn(e); fini('échec'); }
+}
+
+/* ═══════ Documents ═══════ */
+var stockAssets = null;
+function rendreDocuments(){
+  var invite = GENS[moi] && GENS[moi].acces === 'lecture';
+  var l = etat.documents.filter(function(d){ return !invite || d.public; });
+  $('#liste-docs').innerHTML = l.length ? l.map(function(d){
+      var ouvrable = d.url && (/^https:\/\//.test(d.url) || d.url.indexOf('/_blob/') === 0
+        || /^[A-Za-z0-9][A-Za-z0-9._-]*\.(pdf|jpe?g|png|gif|webp|mp3|wav|mp4|webm|csv|txt)$/.test(d.url));
+      return '<div class="ligne"><div class="pastille">'+(DOC_ICO[d.rubrique]||'📄')+'</div><div class="coeur">'+
+        '<div class="t">'+esc(d.nom||'—')+'</div><div class="d">'+esc(DOC_RUB[d.rubrique]||'')+
+        (d.taille?' · '+esc(poids(d.taille)):'')+' · ajouté par '+esc(nomDe(d.par||''))+
+        (d.public?'':' · interne')+'</div></div>'+
+        '<div class="sous-t" style="display:flex;gap:6px;align-items:center">'+(ouvrable
+          ? '<a class="btn mini" href="'+esc(d.url)+'" target="_blank" rel="noopener">Ouvrir</a>'
+            + (d.url.indexOf('http') === 0 && d.url.indexOf('/_blob/') < 0 ? ''
+               : '<button class="btn mini" data-dl="'+esc(d.url)+'" data-nom="'+esc(d.nom||'document')+'">Télécharger</button>')
+          : '<span class="puce r">lien manquant</span>')+'</div>'+
+        sup('documents',d.id,'tournage')+'</div>'; }).join('')
+    : rienEncore('Aucun document', invite ? 'Rien ne vous a encore été partagé.'
+        : 'Le dossier de partenariat, un devis, un contrat…');
+}
+function poids(o){
+  o = Number(o)||0;
+  if(o > 1048576) return (o/1048576).toFixed(1).replace('.',',')+' Mo';
+  if(o > 1024) return Math.round(o/1024)+' Ko';
+  return o+' o';
+}
+
+/* ═══════ Cases à cocher ═══════ */
+function casesPour(sel, cles, coches, avecAjout){
+  var el = $(sel); if(!el) return;
+  el.innerHTML = cles.map(function(k){
+    return '<button type="button" class="case" data-case="'+esc(k)+'" aria-pressed="'+
+      (coches.indexOf(k)>=0)+'"><span class="pt"></span>'+esc(nomDe(k))+'</button>'; }).join('') +
+    (avecAjout ? '<button type="button" class="case" data-ajout="1" style="color:#C9A063">+ quelqu\'un</button>' : '');
+}
+function casesTexte(sel, valeurs, coches){
+  var el = $(sel); if(!el) return;
+  el.innerHTML = valeurs.map(function(v){
+    return '<button type="button" class="case" data-case="'+esc(v)+'" aria-pressed="'+
+      (coches.indexOf(v)>=0)+'"><span class="pt"></span>'+esc(v)+'</button>'; }).join('');
+}
+function lireCases(sel){
+  var el = $(sel); if(!el) return [];
+  return $$('[data-case]', el).filter(function(b){ return b.getAttribute('aria-pressed')==='true'; })
+    .map(function(b){ return b.dataset.case; });
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest('[data-ajout]'); if(!a) return;
+  var zone = a.parentNode;
+  var ch = document.createElement('input');
+  ch.className = 'champ';
+  ch.style.cssText = 'max-width:190px;padding:8px 13px;font-size:14px';
+  ch.placeholder = 'Prénom, puis Entrée';
+  zone.insertBefore(ch, a); ch.focus();
+  var fait = false;
+  var valider = function(){
+    if(fait) return; fait = true;
+    var v = ch.value.trim(); ch.remove();
+    if(!v) return;
+    var deja = etat.invites.filter(function(i){
+      return String(i.nom).toLowerCase() === v.toLowerCase(); })[0];
+    var id = deja ? deja.id : 'inv-'+v.toLowerCase().replace(/[^a-z0-9]/gi,'').slice(0,12)+'-'+neuf().slice(0,4);
+    if(!deja) sauver('invites', {id:id, nom:v});
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'case'; b.dataset.case = id;
+    b.setAttribute('aria-pressed','true');
+    b.innerHTML = '<span class="pt"></span>'+esc(v);
+    zone.insertBefore(b, a);
+  };
+  ch.addEventListener('keydown', function(ev){
+    if(ev.key==='Enter'){ ev.preventDefault(); valider(); }
+    if(ev.key==='Escape'){ fait = true; ch.remove(); }
+  });
+  ch.addEventListener('blur', valider);
+});
+
+/* ═══════ Formulaires ═══════ */
+function surMobile(){ return window.innerWidth <= 860; }
+function ouvrirBloc(id, focus){
+  var p = $('#'+id); if(!p) return;
+  p.classList.remove('masque');
+  if(surMobile()){
+    p.classList.add('feuille');
+    document.body.classList.add('fige');
+    var corps = p.querySelector('.corps'); if(corps) corps.scrollTop = 0;
+  } else {
+    var haut = p.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({top:Math.max(0,haut), behavior:'smooth'});
+  }
+  if(focus){
+    var c = p.querySelector('input:not([type="hidden"]),select,textarea');
+    if(c && !surMobile()) c.focus();
+  }
+}
+function fermerBloc(id){
+  var p = $('#'+id); if(!p) return;
+  p.classList.add('masque');
+  p.classList.remove('feuille');
+  document.body.classList.remove('fige');
+}
+function preparerFormulaire(id){
+  var gens = tousLesGens();
+  if(id==='f-dep'){
+    $('#sel-payeur').innerHTML = Object.keys(COMPTES_UI).map(function(k){
+        return '<option value="'+k+'"'+(k===moi?' selected':'')+'>'+esc(COMPTES_UI[k])+'</option>'; }).join('')
+      + ['yann','arthur'].map(function(k){
+        return '<option value="'+k+'">'+esc(EQUIPE[k].court)+'</option>'; }).join('');
+    casesPour('#cases-partage', gens, [], true);
+  }
+  if(id==='f-tourn'){
+    casesPour('#cases-presents', gens, [moi==='xavier'?'lucas':moi], true);
+    casesPour('#cases-forfaits', gens, [], false);
+    casesTexte('#cases-moyens', MOYENS, ['Caméra épaule']);
+  }
+  if(id==='f-forfait'){
+    casesPour('#cases-forf-pour', gens, [], true);
+    var n = $('#form-forfait [name="nombre"]'); if(n) n.value = 1;
+  }
+  if(id==='f-part'){
+    $('#sel-referent').innerHTML = ['lucas','oscar','arthur'].map(function(k){
+      return '<option value="'+k+'"'+(k===moi?' selected':'')+'>'+esc(EQUIPE[k].court)+'</option>'; }).join('');
+  }
+  if(id==='f-objectif'){ var o = $('#form-objectif [name="objectif"]'); if(o) o.value = objectif()||''; }
+}
+function apresEnvoi(form, bloc){
+  finEdition();
+  form.reset();
+  var d = form.querySelector('[name="date"]'); if(d) d.value = aujourdhui();
+  fermerBloc(bloc);
+}
+$$('.sel-station').forEach(function(sel){
+  sel.addEventListener('change', function(){
+    var form = this.closest('form'); if(!form) return;
+    var z = form.querySelector('.zone-libre');
+    if(z) z.classList.toggle('masque', this.value !== '_autre');
+  });
+});
+$('#bsc-remb').addEventListener('click', function(){
+  var nouveau = this.getAttribute('aria-pressed') !== 'true';
+  this.setAttribute('aria-pressed', String(nouveau));
+  $('#zone-partage').classList.toggle('masque', nouveau);
+});
+$('#zone-partage').classList.remove('masque');
+var zoneForf = $('#cases-forf-pour');
+if(zoneForf) zoneForf.addEventListener('click', function(){
+  setTimeout(function(){
+    var n = lireCases('#cases-forf-pour').length;
+    var ch = $('#form-forfait [name="nombre"]');
+    if(ch && n > 0) ch.value = n;
+  }, 0);
+});
+$('#form-forfait').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('tournage')) return;
+  var f = new FormData(this), pour = lireCases('#cases-forf-pour');
+  sauver('forfaits', {date:f.get('date'), nombre:Math.max(1, Number(f.get('nombre'))||pour.length||1),
+    pour:pour, ou:String(f.get('ou')||'').trim(), note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-forfait');
+});
+$('#form-dotation').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('tournage')) return;
+  var f = new FormData(this);
+  sauver('dotations', {date:f.get('date'), nombre:Math.max(1, Number(f.get('nombre'))||0),
+    source:String(f.get('source')||'').trim(), note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-dotation');
+});
+$('#form-remb').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('argent')) return;
+  var f = new FormData(this);
+  var qui = f.get('qui'), montant = Number(f.get('montant'))||0;
+  var compte = f.get('compte'), date = f.get('date'), nature = f.get('nature')||'film';
+  if(!qui || montant <= 0) return;
+  var aSolder = etat.depenses.map(normDep)
+    .filter(function(d){ return (nature === 'courant' ? (!d.budget && !d.partage.length) : d.budget)
+      && !d.regle && d.payeur === qui; })
+    .sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
+  var reste = montant + 0.001;
+  aSolder.forEach(function(d){
+    var m = Number(d.montant)||0;
+    if(m <= reste){ reste -= m; var c = Object.assign({}, d); c.regle = date; sauver('depenses', c); }
+  });
+  sauver('remboursements', {qui:qui, montant:montant, compte:compte, date:date, nature:nature});
+  apresEnvoi(this,'f-remb');
+});
+$('#form-prevision').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('argent')) return;
+  var f = new FormData(this);
+  sauver('prevision', {intitule:String(f.get('intitule')||'').trim(), montant:Number(f.get('montant'))||0,
+    rubrique:f.get('rubrique'), statut:f.get('statut'), quand:String(f.get('quand')||'').trim(),
+    note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-prevision');
+});
+$('#bsc-invites').addEventListener('click', function(){
+  this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'));
+});
+$('#form-doc').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('tournage')) return;
+  var form = this, f = new FormData(form);
+  var ch = $('#doc-fichier'), fichier = ch && ch.files && ch.files[0];
+  var lien = String(f.get('lien')||'').trim();
+  var base = {nom:String(f.get('nom')||'').trim(), rubrique:f.get('rubrique'),
+    public: $('#bsc-invites').getAttribute('aria-pressed') === 'true'};
+  if(fichier){
+    if(!stockAssets){ $('#doc-etat').textContent = "L'envoi de fichiers n'est pas disponible ici : mets un lien."; return; }
+    $('#doc-etat').textContent = 'Envoi en cours…';
+    stockAssets.upload(fichier).then(function(a){
+      base.url = a.url || ('/_blob/'+a.id); base.assetId = a.id;
+      base.taille = a.sizeBytes || fichier.size;
+      if(!base.nom) base.nom = fichier.name;
+      sauver('documents', base);
+      $('#doc-etat').textContent = 'PDF, image, audio… 32 Mo maximum.';
+      apresEnvoi(form,'f-doc');
+    }).catch(function(err){
+      console.warn(err);
+      $('#doc-etat').textContent = "L'envoi a échoué. Réessaie ou mets un lien.";
+    });
+    return;
+  }
+  if(!/^https:\/\//.test(lien)){ $('#doc-etat').textContent = 'Choisis un fichier ou colle un lien en https.'; return; }
+  base.url = lien;
+  sauver('documents', base);
+  apresEnvoi(form,'f-doc');
+});
+$('#form-objectif').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!peut('argent')) return;
+  sauver('reglages', {id:'general', objectif:Number(new FormData(this).get('objectif'))||0});
+  $('#f-objectif').classList.add('masque');
+});
+$('#form-entree').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('argent')) return;
+  var f = new FormData(this);
+  sauver('rentrees', {montant:Number(f.get('montant')), source:String(f.get('source')||'').trim(),
+    compte:f.get('compte'), statut:f.get('statut'), date:f.get('date'), note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-entree');
+});
+$('#form-dep').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('argent')) return;
+  var f = new FormData(this);
+  var remb = $('#bsc-remb').getAttribute('aria-pressed')==='true';
+  var part = remb ? [] : lireCases('#cases-partage');
+  sauver('depenses', {montant:Number(f.get('montant')), intitule:String(f.get('intitule')||'').trim(),
+    categorie:f.get('categorie'), payeur:f.get('payeur'), date:f.get('date'),
+    rembourse:remb, partage:part});
+  apresEnvoi(this,'f-dep');
+});
+$('#form-tourn').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('tournage')) return;
+  var f = new FormData(this);
+  var pres = lireCases('#cases-presents');
+  var ff = lireCases('#cases-forfaits').filter(function(k){return pres.indexOf(k)>=0});
+  sauver('tournages', {date:f.get('date'), lieu:lieuDuFormulaire(this, f), duree:f.get('duree')||'',
+    presents:pres, forfaits:ff, moyens:lireCases('#cases-moyens'),
+    conditions:f.get('conditions')||'', note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-tourn');
+});
+$('#form-prevu').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('tournage')) return;
+  var f = new FormData(this);
+  sauver('prevus', {date:f.get('date'), lieu:lieuDuFormulaire(this, f),
+    titre:String(f.get('titre')||'').trim()});
+  apresEnvoi(this,'f-prevu');
+});
+$('#form-idee').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('idee')) return;
+  var f = new FormData(this);
+  sauver('idees', {titre:String(f.get('titre')||'').trim(), type:f.get('type'), statut:f.get('statut'),
+    lien:String(f.get('lien')||'').trim(), note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-idee');
+});
+$('#form-part').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('argent')) return;
+  var f = new FormData(this);
+  sauver('partenaires', {nom:String(f.get('nom')||'').trim(), contact:String(f.get('contact')||'').trim(),
+    statut:f.get('statut'), montant:Number(f.get('montant'))||0, referent:f.get('referent'),
+    note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-part');
+});
+$('#form-cast').addEventListener('submit', function(e){
+  e.preventDefault(); if(!peut('idee')) return;
+  var f = new FormData(this);
+  sauver('casting', {nom:String(f.get('nom')||'').trim(), statut:f.get('statut'),
+    periode:String(f.get('periode')||'').trim(), note:String(f.get('note')||'').trim()});
+  apresEnvoi(this,'f-cast');
+});
+function alertDoux(el, texte){
+  var p = el.querySelector('.alerte-douce');
+  if(!p){ p = document.createElement('p'); p.className = 'alerte-douce sous';
+    p.style.color = 'var(--rouge)'; el.appendChild(p); }
+  p.textContent = texte;
+  setTimeout(function(){ if(p) p.textContent = ''; }, 3500);
+}
+</script>
+</body>
+</html>
