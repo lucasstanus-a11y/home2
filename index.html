@@ -227,10 +227,11 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .cal.dispo .jc.hors{background:transparent;border-color:transparent;cursor:default}
 .cal.dispo .jc:not(.hors):hover{border-color:var(--or-sombre)}
 .cal.dispo .jc .num{font-size:13px;font-weight:600;line-height:1}
-.cal.dispo .jc .gens{display:flex;gap:3px;align-items:center}
-.cal.dispo .jc .g{width:15px;height:15px;border-radius:50%;background:transparent;
-  border:1px solid var(--ligne2);color:var(--faible);font-style:normal;font-weight:800;
-  font-size:9.5px;line-height:13px;text-align:center;letter-spacing:0}
+.cal.dispo .jc .gens{display:flex;gap:min(2px,0.5vw);align-items:center}
+.cal.dispo .jc .g{width:min(14px,3vw);height:min(14px,3vw);border-radius:50%;
+  background:transparent;border:1px solid var(--ligne2);color:var(--faible);
+  font-style:normal;font-weight:800;font-size:min(9px,2vw);line-height:min(12px,2.6vw);
+  text-align:center;letter-spacing:0;flex:0 0 auto}
 .cal.dispo .jc .g.oui{background:var(--vert);border-color:var(--vert);color:#06271A}
 .cal.dispo .jc .g.non{background:var(--rouge);border-color:var(--rouge);color:#2B0B06}
 .cal.dispo .jc.tous{background:rgba(95,181,138,.17);border-color:rgba(95,181,138,.5)}
@@ -259,6 +260,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .barre{display:none}
 
 @media(max-width:860px){
+  .cal.dispo .jc{gap:2px}
   .pan-dispo{left:10px;right:10px;transform:none;max-width:none;padding:12px 13px;
     bottom:calc(74px + env(safe-area-inset-bottom));gap:10px}
   .pan-dispo .quoi{flex:1 0 100%}
@@ -546,7 +548,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
     <section class="vue masque" id="v-dispos">
       <div class="banniere"><img src="ph-bord.jpg" alt=""><div class="ombre"></div><div class="bas"></div>
         <div class="dedans"><p class="sur">Calendrier</p><h1>Qui peut quand.</h1>
-        <p class="d">Chacun coche ses jours. On voit tout de suite les dates où on est libres tous les deux.</p></div></div>
+        <p class="d">Chacun coche ses jours. On voit tout de suite les dates où tout le monde est libre.</p></div></div>
       <div class="cartes c4" id="dispo-chiffres"></div>
       <div class="bloc"><div class="chapeau"><h3 id="dispo-titre">Le mois</h3>
         <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -575,7 +577,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
           </div>
         </div></div>
       <div class="cartes c2">
-        <div class="bloc"><div class="chapeau"><h3>Libres tous les deux</h3>
+        <div class="bloc"><div class="chapeau"><h3>Libres tous ensemble</h3>
           <span class="puce v" id="dispo-score"></span></div>
           <div class="corps serre" id="dispo-communs"></div></div>
         <div class="bloc"><div class="chapeau"><h3>Où ça en est</h3>
@@ -746,6 +748,7 @@ var VITRINE = true;
 var GENS = {
   lucas:  {code:'home2',      acces:'tout'},
   oscar:  {code:'home2',      acces:'tout'},
+  yann:   {code:'yann2026',   acces:'dispos'},
   arthur: {code:'arthur2026', acces:'creation'},
   xavier: {code:'pds2026',    acces:'lecture'},
   invite: {code:'welcome2026', acces:'invite'}
@@ -838,6 +841,11 @@ var jourLong = function(d){if(!d)return'';var x=new Date(d+'T12:00:00');
 var aujourdhui = function(){var d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 var neuf = function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+/* « Lucas, Oscar et Yann » plutôt que « Lucas puis Oscar puis Yann ». */
+var listeFr = function(l){
+  if(l.length < 2) return l[0] || '';
+  return l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+};
 var nomDe = function(k){
   if(k==='film') return 'Le film';
   if(EQUIPE[k]) return EQUIPE[k].court;
@@ -885,6 +893,7 @@ function peut(quoi){
 function voit(v){
   if(!moi) return false;
   var a = GENS[moi].acces;
+  if(a === 'dispos') return v === 'dispos';   // Yann vient pour le calendrier
   if(VITRINE && a === 'invite') return PAGES_LIMITEES.indexOf(v) >= 0;
   return a === 'tout' || a === 'invite' || PAGES_LIMITEES.indexOf(v) >= 0;
 }
@@ -1335,7 +1344,7 @@ function lieuDuFormulaire(form, f){
   if(st && st !== '_autre') return st;
   return String(f.get('lieu')||'').trim();
 }
-var QUI_DISPO = ['lucas','oscar'];
+var QUI_DISPO = ['lucas','oscar','yann'];
 var moisDispo = null;
 function joursDe(qui){
   var d = etat.dispos.filter(function(x){ return x.id === qui; })[0];
@@ -2103,7 +2112,7 @@ function rendreEquipe(){
 /* Tant que reglages.js ne porte pas d'adresse, la page sert l'aperçu figé.
    Dès que les deux clés y sont collées, le même lien devient l'application vivante. */
 var sb = null;
-var COMPTES_BASE = ['lucas','oscar','arthur','xavier'];
+var COMPTES_BASE = ['lucas','oscar','yann','arthur','xavier'];
 var TABLE = 'regie';
 
 function reglagesBase(){
@@ -2282,8 +2291,9 @@ function rendreDispos(){
   $('#dispo-titre').textContent = jeSaisis ? 'Mes disponibilités' : 'Les disponibilités';
   $('#dispo-aide').textContent = jeSaisis
     ? 'Touche un jour, ou glisse pour en prendre plusieurs d\'affilée, puis dis ce que tu en fais. Dans chaque case, l\'initiale de chacun : '
-      + QUI_DISPO.map(nomDe).join(' puis ') + '.'
-    : 'Les pastilles montrent ' + QUI_DISPO.map(nomDe).join(' et ') + ' : vert pour dispo, rouge pour pas dispo.';
+      + listeFr(QUI_DISPO.map(nomDe)) + '.'
+    : 'Les initiales montrent ' + listeFr(QUI_DISPO.map(nomDe))
+      + ' : vert pour dispo, rouge pour pas dispo.';
 
   var tDates = {}, pDates = {};
   etat.tournages.forEach(function(t){ if(t.date) tDates[t.date] = 1; });
@@ -2316,7 +2326,7 @@ function rendreDispos(){
   var libres = joursLibres(auj, 120);
   $('#dispo-score').textContent = libres.length ? libres.length+' jours' : 'aucun';
   $('#dispo-chiffres').innerHTML =
-    carte({lib:'Libres tous les deux', val:String(libres.length), ico:ICO.dispos, cl:'v',
+    carte({lib:'Libres tous ensemble', val:String(libres.length), ico:ICO.dispos, cl:'v',
       sous:libres.length?'dans les 4 mois qui viennent':'personne ne s\'est encore prononcé'}) +
     carte({lib:'Ce mois-ci', val:String(libresMois), ico:ICO.dispos, or:true, sous:'jours libres à deux'}) +
     carte({lib:jeSaisis?'Mes jours bloqués':'Jours bloqués', val:String(mesNon), ico:ICO.bord,

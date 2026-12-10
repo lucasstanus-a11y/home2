@@ -40,7 +40,7 @@ drop policy if exists "ajout" on regie;
 drop policy if exists "modification" on regie;
 drop policy if exists "suppression" on regie;
 
--- Lire : Lucas et Oscar voient tout. Arthur et Xavier, tout sauf l'argent.
+-- Lire : Lucas et Oscar voient tout. Les autres, tout sauf l'argent.
 create policy "lecture" on regie
   for select
   to authenticated
@@ -50,8 +50,9 @@ create policy "lecture" on regie
     ('rentrees','depenses','prevision','remboursements','reglages','partenaires')
   );
 
--- Écrire : Lucas, Oscar et Arthur, et Arthur jamais sur l'argent.
--- Xavier n'apparaît nulle part ici : il lit, il ne touche à rien.
+-- Écrire : Lucas et Oscar sans limite ; Arthur partout sauf l'argent ;
+-- Yann seulement sa propre ligne du calendrier — il ne peut pas toucher
+-- aux dates des autres. Xavier n'apparaît pas : il lit, et c'est tout.
 create policy "ajout" on regie
   for insert
   to authenticated
@@ -60,6 +61,8 @@ create policy "ajout" on regie
     or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
         and collection not in
     ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+    or ((auth.jwt() ->> 'email') = 'yann@home2.film'
+        and collection = 'dispos' and id = 'yann')
   );
 
 create policy "modification" on regie
@@ -70,12 +73,16 @@ create policy "modification" on regie
     or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
         and collection not in
     ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+    or ((auth.jwt() ->> 'email') = 'yann@home2.film'
+        and collection = 'dispos' and id = 'yann')
   )
   with check (
     (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film')
     or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
         and collection not in
     ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+    or ((auth.jwt() ->> 'email') = 'yann@home2.film'
+        and collection = 'dispos' and id = 'yann')
   );
 
 create policy "suppression" on regie
@@ -86,6 +93,8 @@ create policy "suppression" on regie
     or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
         and collection not in
     ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+    or ((auth.jwt() ->> 'email') = 'yann@home2.film'
+        and collection = 'dispos' and id = 'yann')
   );
 
 -- 4. La date de dernière modification, tenue à jour toute seule.
