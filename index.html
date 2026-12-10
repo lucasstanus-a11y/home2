@@ -2,7 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>HOME 2 — Le film</title>
 <meta name="robots" content="noindex, nofollow">
 <script src="reglages.js"></script>
@@ -21,6 +23,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{background:var(--nuit);color:var(--txt);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
   font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
 h1,h2,h3,h4{color:var(--blanc);font-weight:800;letter-spacing:-.03em;line-height:1.06}
@@ -74,7 +77,7 @@ a{color:var(--or);text-decoration:none}
 .moi .q span{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faible)}
 .moi button{color:var(--faible);font-size:11px;padding:4px}
 .moi button:hover{color:var(--or)}
-main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
+main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1760px}
 
 /* ═══ BANDEAU PHOTO ═══ */
 .banniere{position:relative;margin:0 calc(var(--pad)*-1) 20px;height:clamp(168px,21vw,232px);overflow:hidden;display:flex;align-items:flex-end}
@@ -143,6 +146,9 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .btn.p:hover{background:var(--or-clair);color:#131E28}
 .btn.mini{font-size:12px;padding:6px 11px}
 .form{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+.form > *{min-width:0}
+.champ{max-width:100%}
+input[type=date].champ,input[type=time].champ{min-width:0;-webkit-appearance:none;appearance:none}
 .f{display:flex;flex-direction:column;gap:6px;min-width:0}
 .f.large{grid-column:1/-1}
 .f label{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--faible)}
@@ -258,6 +264,8 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .bandeau b{font-weight:700}
 .lecture{background:rgba(107,155,196,.09);border-color:#35536E;color:#9DBDD9}
 .barre{display:none}
+.barre-etui{display:none}
+@supports(-webkit-touch-callout:none){body{-webkit-tap-highlight-color:transparent}}
 
 @media(max-width:860px){
   .cal.dispo .jc{gap:2px}
@@ -269,14 +277,32 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
   .pan-dispo .actes{flex:1 0 100%;gap:7px;flex-wrap:nowrap}
   .pan-dispo .actes button{flex:1;padding:11px 6px;font-size:13px;white-space:nowrap}
   .pan-dispo .actes button.fermer{flex:0 0 42px}
-  .rail{left:0;right:0;top:0;bottom:auto;width:auto;height:56px;flex-direction:row;align-items:center;padding:0 15px;border-right:0;border-bottom:1px solid var(--ligne)}
+  .rail{left:0;right:0;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;
+    height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 15px 0;
+    border-right:0;border-bottom:1px solid var(--ligne);
+    background:rgba(14,22,30,.82);backdrop-filter:blur(22px) saturate(170%);
+    -webkit-backdrop-filter:blur(22px) saturate(170%)}
   .rail .marque{border:0;margin:0;padding:0;flex:1}
   .nav{display:none}
   .moi{border:0;padding:0;gap:8px}
   .moi .q{display:none}
-  main{margin-left:0;padding-top:56px;padding-bottom:102px}
+  main{margin-left:0;padding-top:calc(56px + env(safe-area-inset-top));
+    padding-bottom:calc(104px + var(--sous-barre,0px) + env(safe-area-inset-bottom))}
   .banniere{height:150px}
-  .barre{display:flex;overflow-x:auto;scrollbar-width:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,22,30,.97);backdrop-filter:blur(14px);border-top:1px solid var(--ligne);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+  .barre-etui{display:block;position:fixed;left:9px;right:9px;z-index:30;
+    bottom:calc(var(--sous-barre,0px) + env(safe-area-inset-bottom) + 9px);
+    border-radius:25px;overflow:hidden;
+    background:rgba(20,31,42,.62);
+    backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+    border:1px solid rgba(255,255,255,.085);
+    box-shadow:0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.075);
+    transition:bottom .22s ease}
+  .barre-etui::after{content:'';position:absolute;right:0;top:0;bottom:0;width:34px;
+    pointer-events:none;background:linear-gradient(90deg,rgba(20,31,42,0),rgba(20,31,42,.92));
+    opacity:1;transition:opacity .25s}
+  .barre-etui.au-bout::after{opacity:0}
+  .barre{display:flex;overflow-x:auto;scrollbar-width:none;background:none;border:0;
+    padding:7px 8px;scroll-behavior:smooth;overscroll-behavior-x:contain}
   .barre::-webkit-scrollbar{display:none}
   .barre button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 9px;color:var(--faible);font-size:9.5px;font-weight:600;flex:0 0 auto;min-width:60px}
   .barre button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7}
@@ -306,7 +332,12 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
   .cal .jc{font-size:12px}
   .banniere p.d{font-size:13px}
   .val{font-size:21px}
-  .form{grid-template-columns:1fr}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .ligne.doc{flex-wrap:wrap;row-gap:9px}
+  .ligne.doc .coeur{flex:1 1 calc(100% - 48px)}
+  .ligne.doc .coeur .t{white-space:normal}
+  .ligne.doc .sous-t{flex:1 1 100%;justify-content:flex-start}
+  .ligne.doc .sous-t .btn.mini{flex:1;text-align:center;justify-content:center}
   .profils{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -518,7 +549,9 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
       <div class="bloc masque" id="f-prevu"><div class="chapeau"><h3>Programmer un tournage</h3>
         <button class="btn mini" data-ferme="f-prevu">Annuler</button></div>
         <div class="corps"><form class="form" id="form-prevu">
-          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Du</label><input type="date" name="date" required></div>
+          <div class="f"><label>Au <span class="sous">— si ça dure plusieurs jours</span></label>
+            <input type="date" name="fin"></div>
           <div class="f"><label>Station</label><select name="station" class="sel-station"></select></div>
           <div class="f masque zone-libre"><label>Nom du spot</label><input name="lieu" placeholder="Où exactement"></div>
           <div class="f"><label>Quoi</label><input name="titre" required placeholder="Face nord avec Victor"></div>
@@ -527,7 +560,9 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
       <div class="bloc masque" id="f-tourn"><div class="chapeau"><h3>Noter une journée de tournage</h3>
         <button class="btn mini" data-ferme="f-tourn">Annuler</button></div>
         <div class="corps"><form class="form" id="form-tourn">
-          <div class="f"><label>Date</label><input type="date" name="date" required></div>
+          <div class="f"><label>Du</label><input type="date" name="date" required></div>
+          <div class="f"><label>Au <span class="sous">— si ça dure plusieurs jours</span></label>
+            <input type="date" name="fin"></div>
           <div class="f"><label>Station</label><select name="station" class="sel-station" required></select></div>
           <div class="f masque zone-libre"><label>Nom du spot</label><input name="lieu" placeholder="Où exactement"></div>
           <div class="f"><label>Durée</label><select name="duree"><option value="">—</option><option>Demi-journée</option><option selected>Journée</option><option>2 jours</option></select></div>
@@ -729,7 +764,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
     </section>
 
   </main>
-  <nav class="barre" id="barre"></nav>
+  <div class="barre-etui" id="barre-etui"><nav class="barre" id="barre"></nav></div>
 </div>
 
 <script>
@@ -801,20 +836,16 @@ var STATIONS = [
   {n:'Morzine',                 d:'Portes du Soleil'},
   {n:'Les Gets',                d:'Portes du Soleil'},
   {n:'Châtel',                  d:'Portes du Soleil'},
-  {n:'Montriond',               d:'Portes du Soleil'},
-  {n:'Abondance',               d:'Portes du Soleil'},
   {n:"La Chapelle-d'Abondance", d:'Portes du Soleil'},
-  {n:"Saint-Jean-d'Aulps",      d:'Portes du Soleil'},
   {n:'Champéry',                d:'Portes du Soleil'},
   {n:'Morgins',                 d:'Portes du Soleil'},
   {n:'Les Crosets',             d:'Portes du Soleil'},
   {n:'Champoussin',             d:'Portes du Soleil'},
   {n:"Val-d'Illiez",            d:'Portes du Soleil'},
   {n:'Torgon',                  d:'Portes du Soleil'},
-  {n:"Roc d'Enfer",             d:'Autour'},
-  {n:'Studio',                  d:'Autour'}
+  {n:"Roc d'Enfer",             d:'Autour'}
 ];
-var MOYENS = ['Drone','FPV','Photo','Caméra épaule','Studio','Ski de rando'];
+var MOYENS = ['Drone','FPV','Photo','Caméra'];
 var FRISE = [
   {q:'Déc. 2026 → Avr. 2027', n:'Tournage, 1re partie', d:'2026-12-01', f:'2027-04-30'},
   {q:'Été 2027', n:"Images d'introduction & studio", d:'2027-06-01', f:'2027-09-30'},
@@ -1017,6 +1048,39 @@ $('#sortir').addEventListener('click', function(){
   if(sb){ try{ sb.auth.signOut(); }catch(e){} }
 });
 
+/* ═══════ Le cadre : se tenir comme une app ═══════ */
+(function cadreApp(){
+  var vv = window.visualViewport;
+  // Ce que la barre de Safari mange en bas, pour que les onglets restent
+  // entiers au-dessus d'elle au lieu d'etre coupes en deux.
+  function caler(){
+    if(!vv) return;
+    var sous = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    document.documentElement.style.setProperty('--sous-barre', sous + 'px');
+  }
+  if(vv){
+    vv.addEventListener('resize', caler);
+    vv.addEventListener('scroll', caler);
+  }
+  window.addEventListener('orientationchange', function(){ setTimeout(caler, 240); });
+  caler();
+
+  ['gesturestart','gesturechange','gestureend'].forEach(function(g){
+    document.addEventListener(g, function(e){ e.preventDefault(); }, {passive:false});
+  });
+
+  // Tant qu'il reste des onglets a droite, un fondu le dit.
+  var etui = document.getElementById('barre-etui'), barre = document.getElementById('barre');
+  function bout(){
+    if(!etui || !barre) return;
+    etui.classList.toggle('au-bout',
+      barre.scrollWidth - barre.clientWidth - barre.scrollLeft < 6);
+  }
+  if(barre) barre.addEventListener('scroll', bout, {passive:true});
+  window.addEventListener('resize', bout);
+  window.calerBarre = bout;
+})();
+
 /* ═══════ Démarrage et navigation ═══════ */
 function demarrer(){
   var g = GENS[moi];
@@ -1028,6 +1092,7 @@ function demarrer(){
   $('#barre').innerHTML = mes.map(function(v){
     return '<button data-vue="'+v.id+'"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">'+
       ICO[v.id]+'</svg>'+esc(v.m)+'</button>'; }).join('');
+  if(window.calerBarre) window.calerBarre();
   $$('[data-droit]').forEach(function(b){ b.classList.toggle('masque', !peut(b.dataset.droit)); });
   ['#form-entree','#form-dep','#form-tourn','#form-prevu','#form-forfait','#form-dotation',
    '#form-remb'].forEach(function(s){
@@ -1357,6 +1422,14 @@ var choix = {}, ancreChoix = null, avantGeste = null, glisseDispo = false, aGlis
 
 function peutDispo(){ return !!moi && QUI_DISPO.indexOf(moi) >= 0; }
 function joursChoisis(){ return Object.keys(choix).sort(); }
+function plageDuFormulaire(f){
+  var d = String(f.get('date')||''), fin = String(f.get('fin')||'');
+  if(!d) return [];
+  if(!fin || fin === d) return [d];
+  var a = fin < d ? fin : d, b = fin < d ? d : fin;
+  var l = joursEntre(a, b);
+  return l.length && l.length <= 60 ? l : [d];
+}
 function joursEntre(a, b){
   var out = [], d = new Date(a+'T12:00:00'), fin = new Date(b+'T12:00:00');
   while(d <= fin){
@@ -2421,7 +2494,7 @@ function rendreDocuments(){
   $('#liste-docs').innerHTML = l.length ? l.map(function(d){
       var ouvrable = d.url && (/^https:\/\//.test(d.url) || d.url.indexOf('/_blob/') === 0
         || /^[A-Za-z0-9][A-Za-z0-9._-]*\.(pdf|jpe?g|png|gif|webp|mp3|wav|mp4|webm|csv|txt)$/.test(d.url));
-      return '<div class="ligne"><div class="pastille">'+(DOC_ICO[d.rubrique]||'📄')+'</div><div class="coeur">'+
+      return '<div class="ligne doc"><div class="pastille">'+(DOC_ICO[d.rubrique]||'📄')+'</div><div class="coeur">'+
         '<div class="t">'+esc(d.nom||'—')+'</div><div class="d">'+esc(DOC_RUB[d.rubrique]||'')+
         (d.taille?' · '+esc(poids(d.taille)):'')+' · ajouté par '+esc(nomDe(d.par||''))+
         (d.public?'':' · interne')+'</div></div>'+
@@ -2526,7 +2599,7 @@ function preparerFormulaire(id){
   if(id==='f-tourn'){
     casesPour('#cases-presents', gens, [moi==='xavier'?'lucas':moi], true);
     casesPour('#cases-forfaits', gens, [], false);
-    casesTexte('#cases-moyens', MOYENS, ['Caméra épaule']);
+    casesTexte('#cases-moyens', MOYENS, ['Caméra']);
   }
   if(id==='f-forfait'){
     casesPour('#cases-forf-pour', gens, [], true);
@@ -2664,16 +2737,22 @@ $('#form-tourn').addEventListener('submit', function(e){
   var f = new FormData(this);
   var pres = lireCases('#cases-presents');
   var ff = lireCases('#cases-forfaits').filter(function(k){return pres.indexOf(k)>=0});
-  sauver('tournages', {date:f.get('date'), lieu:lieuDuFormulaire(this, f), duree:f.get('duree')||'',
-    presents:pres, forfaits:ff, moyens:lireCases('#cases-moyens'),
-    conditions:f.get('conditions')||'', note:String(f.get('note')||'').trim()});
+  var lieu = lieuDuFormulaire(this, f), duree = f.get('duree')||'',
+      moy = lireCases('#cases-moyens'), cond = f.get('conditions')||'',
+      note = String(f.get('note')||'').trim();
+  plageDuFormulaire(f).forEach(function(j){
+    sauver('tournages', {date:j, lieu:lieu, duree:duree, presents:pres, forfaits:ff,
+      moyens:moy, conditions:cond, note:note});
+  });
   apresEnvoi(this,'f-tourn');
 });
 $('#form-prevu').addEventListener('submit', function(e){
   e.preventDefault(); if(!peut('tournage')) return;
   var f = new FormData(this);
-  sauver('prevus', {date:f.get('date'), lieu:lieuDuFormulaire(this, f),
-    titre:String(f.get('titre')||'').trim()});
+  var lieu = lieuDuFormulaire(this, f), titre = String(f.get('titre')||'').trim();
+  plageDuFormulaire(f).forEach(function(j){
+    sauver('prevus', {date:j, lieu:lieu, titre:titre});
+  });
   apresEnvoi(this,'f-prevu');
 });
 $('#form-idee').addEventListener('submit', function(e){
