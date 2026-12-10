@@ -192,6 +192,30 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .leg i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
 .leg b{margin-left:auto;color:var(--blanc);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+/* Le doigt qui part de travers choisit des jours ; celui qui monte ou descend
+   fait défiler la page, comme partout ailleurs. */
+.cal.dispo .jc{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cal.dispo .jc.sel{background:var(--or);border-color:var(--or-clair)}
+.cal.dispo .jc.sel .num{color:var(--nuit);font-weight:800}
+.cal.dispo .jc.sel .g{border-color:rgba(8,13,19,.45)}
+.cal.dispo .jc.sel .g.oui{background:#1E6B47}
+.cal.dispo .jc.sel .g.non{background:#8E3526}
+.pan-dispo{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;
+  background:var(--nuit3);border:1px solid var(--or-sombre);border-radius:16px;
+  padding:14px 18px;box-shadow:0 20px 56px rgba(0,0,0,.6);max-width:calc(100vw - 28px)}
+.pan-dispo.masque{display:none}
+.pan-dispo .quoi b{display:block;color:var(--blanc);font-size:15px;line-height:1.25}
+.pan-dispo .quoi span{font-size:12px;color:var(--faible)}
+.pan-dispo .actes{display:flex;gap:8px;flex-wrap:wrap}
+.pan-dispo button{border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:700;
+  border:1px solid var(--ligne2);color:var(--txt);background:transparent}
+.pan-dispo button.oui{background:var(--vert);border-color:var(--vert);color:#06271A}
+.pan-dispo button.non{background:var(--rouge);border-color:var(--rouge);color:#2B0B06}
+.pan-dispo button.oui:hover{filter:brightness(1.08)}
+.pan-dispo button.non:hover{filter:brightness(1.08)}
+.pan-dispo button.rien:hover{border-color:var(--or);color:var(--or)}
+.pan-dispo button.fermer{font-size:15px;line-height:1;padding:9px 13px}
 .cal .jn{text-align:center;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faible);padding:5px 0}
 .cal .jc{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:13px;color:var(--txt);position:relative;border:1px solid transparent}
 .cal .jc.hors{color:#38444F}
@@ -233,6 +257,14 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .barre{display:none}
 
 @media(max-width:860px){
+  .pan-dispo{left:10px;right:10px;transform:none;max-width:none;padding:12px 13px;
+    bottom:calc(74px + env(safe-area-inset-bottom));gap:10px}
+  .pan-dispo .quoi{flex:1 0 100%}
+  .pan-dispo .quoi b{font-size:14px}
+  .pan-dispo .quoi span{display:none}
+  .pan-dispo .actes{flex:1 0 100%;gap:7px;flex-wrap:nowrap}
+  .pan-dispo .actes button{flex:1;padding:11px 6px;font-size:13px;white-space:nowrap}
+  .pan-dispo .actes button.fermer{flex:0 0 42px}
   .rail{left:0;right:0;top:0;bottom:auto;width:auto;height:56px;flex-direction:row;align-items:center;padding:0 15px;border-right:0;border-bottom:1px solid var(--ligne)}
   .rail .marque{border:0;margin:0;padding:0;flex:1}
   .nav{display:none}
@@ -523,6 +555,15 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
         <div class="corps">
           <p class="sous" id="dispo-aide" style="margin-bottom:11px"></p>
           <div class="cal dispo" id="dispo-grille"></div>
+      <div class="pan-dispo masque" id="dispo-panneau">
+        <div class="quoi"><b id="dispo-quoi">—</b><span>Ces jours, tu es…</span></div>
+        <div class="actes">
+          <button class="oui" data-pose="oui">Dispo</button>
+          <button class="non" data-pose="non">Pas dispo</button>
+          <button class="rien" data-pose="">Effacer</button>
+          <button class="rien fermer" id="dispo-annule" aria-label="Annuler">✕</button>
+        </div>
+      </div>
           <div class="leg">
             <span><i style="background:var(--vert)"></i>dispo</span>
             <span><i style="background:var(--rouge)"></i>pas dispo</span>
@@ -1042,8 +1083,9 @@ document.addEventListener('click', function(e){
     else fini(false);
     return;
   }
-  var dj = e.target.closest('[data-jour]');
-  if(dj){ basculerDispo(dj.dataset.jour); return; }
+  var dp = e.target.closest('[data-pose]');
+  if(dp){ poserDispo(dp.dataset.pose); return; }
+  if(e.target.id === 'dispo-annule'){ viderChoix(); return; }
   var dc = e.target.closest('[data-caler]');
   if(dc){
     preparerFormulaire('f-prevu');
@@ -1289,14 +1331,71 @@ function joursDe(qui){
   var d = etat.dispos.filter(function(x){ return x.id === qui; })[0];
   return (d && d.jours) || {};
 }
-function basculerDispo(date){
-  if(!moi || QUI_DISPO.indexOf(moi) < 0) return;
-  var j = Object.assign({}, joursDe(moi));
-  if(!j[date]) j[date] = 'oui';
-  else if(j[date] === 'oui') j[date] = 'non';
-  else delete j[date];
-  sauver('dispos', {id:moi, jours:j});
+/* ── Choisir des jours d'un geste ──
+   Un appui choisit un jour. Un second appui va jusqu'à lui. Et le doigt ou le
+   trackpad qui glisse prend tout ce qu'il traverse. Le panneau fait le reste. */
+var choixA = null, choixB = null, glisseDispo = false;
+
+function peutDispo(){ return !!moi && QUI_DISPO.indexOf(moi) >= 0; }
+function bornesChoix(){
+  if(!choixA || !choixB) return null;
+  return choixA <= choixB ? [choixA, choixB] : [choixB, choixA];
 }
+function joursEntre(a, b){
+  var out = [], d = new Date(a+'T12:00:00'), fin = new Date(b+'T12:00:00');
+  while(d <= fin){
+    out.push(isoDe(d.getFullYear(), d.getMonth(), d.getDate()));
+    d.setDate(d.getDate()+1);
+  }
+  return out;
+}
+function peindreChoix(){
+  var b = bornesChoix();
+  $$('#dispo-grille [data-jour]').forEach(function(c){
+    var d = c.dataset.jour;
+    c.classList.toggle('sel', !!(b && d >= b[0] && d <= b[1]));
+  });
+  var p = $('#dispo-panneau'); if(!p) return;
+  if(!b || !peutDispo()){ p.classList.add('masque'); return; }
+  var n = joursEntre(b[0], b[1]).length;
+  $('#dispo-quoi').textContent = n === 1 ? jourLong(b[0])
+    : jour(b[0]) + ' → ' + jour(b[1]) + ' · ' + n + ' jours';
+  p.classList.remove('masque');
+}
+function viderChoix(){ choixA = choixB = null; peindreChoix(); }
+function poserDispo(valeur){
+  var b = bornesChoix();
+  if(!b || !peutDispo()) return;
+  var j = Object.assign({}, joursDe(moi));
+  joursEntre(b[0], b[1]).forEach(function(d){
+    if(valeur) j[d] = valeur; else delete j[d];
+  });
+  choixA = choixB = null;
+  sauver('dispos', {id:moi, jours:j});
+  peindreChoix();
+}
+function caseSous(x, y){
+  var el = document.elementFromPoint(x, y);
+  return (el && el.closest) ? el.closest('#dispo-grille [data-jour]') : null;
+}
+document.addEventListener('pointerdown', function(e){
+  if(!peutDispo() || e.button) return;
+  var c = e.target.closest && e.target.closest('#dispo-grille [data-jour]');
+  if(!c) return;
+  var d = c.dataset.jour;
+  if(choixA && choixA === choixB && d !== choixA) choixB = d;   // on va jusqu'à ce jour
+  else { choixA = choixB = d; }                                  // on repart d'ici
+  glisseDispo = true;
+  peindreChoix();
+});
+document.addEventListener('pointermove', function(e){
+  if(!glisseDispo) return;
+  var c = caseSous(e.clientX, e.clientY);
+  if(c && c.dataset.jour !== choixB){ choixB = c.dataset.jour; peindreChoix(); }
+});
+['pointerup','pointercancel'].forEach(function(ev){
+  document.addEventListener(ev, function(){ glisseDispo = false; });
+});
 function isoDe(an, mo, j){
   return an+'-'+(mo+1<10?'0':'')+(mo+1)+'-'+(j<10?'0':'')+j;
 }
@@ -2160,7 +2259,7 @@ function rendreDispos(){
   var jeSaisis = QUI_DISPO.indexOf(moi) >= 0;
   $('#dispo-titre').textContent = jeSaisis ? 'Mes disponibilités' : 'Les disponibilités';
   $('#dispo-aide').textContent = jeSaisis
-    ? 'Touche un jour pour passer de dispo à pas dispo, puis à rien. Chaque pastille est une personne : '
+    ? 'Glisse sur les jours, ou touche le premier puis le dernier, puis choisis. Chaque pastille est une personne : '
       + QUI_DISPO.map(nomDe).join(' puis ') + '.'
     : 'Les pastilles montrent ' + QUI_DISPO.map(nomDe).join(' et ') + ' : vert pour dispo, rouge pour pas dispo.';
 
@@ -2188,6 +2287,7 @@ function rendreDispos(){
           return '<i class="g'+(e?' '+e:'')+'"></i>'; }).join('') + '</span></div>';
   }
   $('#dispo-grille').innerHTML = h;
+  peindreChoix();
 
   var libres = joursLibres(auj, 120);
   $('#dispo-score').textContent = libres.length ? libres.length+' jours' : 'aucun';
