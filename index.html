@@ -197,9 +197,9 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .cal.dispo .jc{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .cal.dispo .jc.sel{background:var(--or);border-color:var(--or-clair)}
 .cal.dispo .jc.sel .num{color:var(--nuit);font-weight:800}
-.cal.dispo .jc.sel .g{border-color:rgba(8,13,19,.45)}
-.cal.dispo .jc.sel .g.oui{background:#1E6B47}
-.cal.dispo .jc.sel .g.non{background:#8E3526}
+.cal.dispo .jc.sel .g{border-color:rgba(8,13,19,.4);color:rgba(8,13,19,.55)}
+.cal.dispo .jc.sel .g.oui{background:#1E6B47;border-color:#1E6B47;color:#D8F2E4}
+.cal.dispo .jc.sel .g.non{background:#8E3526;border-color:#8E3526;color:#FBE2DC}
 .pan-dispo{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;
   display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;
   background:var(--nuit3);border:1px solid var(--or-sombre);border-radius:16px;
@@ -227,10 +227,12 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .cal.dispo .jc.hors{background:transparent;border-color:transparent;cursor:default}
 .cal.dispo .jc:not(.hors):hover{border-color:var(--or-sombre)}
 .cal.dispo .jc .num{font-size:13px;font-weight:600;line-height:1}
-.cal.dispo .jc .gens{display:flex;gap:2px;height:7px;align-items:center}
-.cal.dispo .jc .g{width:7px;height:7px;border-radius:50%;background:var(--nuit4)}
-.cal.dispo .jc .g.oui{background:var(--vert)}
-.cal.dispo .jc .g.non{background:var(--rouge)}
+.cal.dispo .jc .gens{display:flex;gap:3px;align-items:center}
+.cal.dispo .jc .g{width:15px;height:15px;border-radius:50%;background:transparent;
+  border:1px solid var(--ligne2);color:var(--faible);font-style:normal;font-weight:800;
+  font-size:9.5px;line-height:13px;text-align:center;letter-spacing:0}
+.cal.dispo .jc .g.oui{background:var(--vert);border-color:var(--vert);color:#06271A}
+.cal.dispo .jc .g.non{background:var(--rouge);border-color:var(--rouge);color:#2B0B06}
 .cal.dispo .jc.tous{background:rgba(95,181,138,.17);border-color:rgba(95,181,138,.5)}
 .cal.dispo .jc.bloque{background:rgba(214,106,94,.12)}
 .cal.dispo .jc.tourne{outline:2px solid var(--or);outline-offset:-2px}
@@ -567,7 +569,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
           <div class="leg">
             <span><i style="background:var(--vert)"></i>dispo</span>
             <span><i style="background:var(--rouge)"></i>pas dispo</span>
-            <span><i style="background:var(--nuit4)"></i>pas dit</span>
+            <span><i style="background:transparent;border:1px solid var(--ligne2)"></i>pas dit</span>
             <span><i style="background:rgba(95,181,138,.5)"></i>tous libres</span>
             <span><i style="background:var(--or)"></i>déjà tourné ou calé</span>
           </div>
@@ -1334,13 +1336,10 @@ function joursDe(qui){
 /* ── Choisir des jours d'un geste ──
    Un appui choisit un jour. Un second appui va jusqu'à lui. Et le doigt ou le
    trackpad qui glisse prend tout ce qu'il traverse. Le panneau fait le reste. */
-var choixA = null, choixB = null, glisseDispo = false;
+var choix = {}, ancreChoix = null, avantGeste = null, glisseDispo = false, aGlisse = false;
 
 function peutDispo(){ return !!moi && QUI_DISPO.indexOf(moi) >= 0; }
-function bornesChoix(){
-  if(!choixA || !choixB) return null;
-  return choixA <= choixB ? [choixA, choixB] : [choixB, choixA];
-}
+function joursChoisis(){ return Object.keys(choix).sort(); }
 function joursEntre(a, b){
   var out = [], d = new Date(a+'T12:00:00'), fin = new Date(b+'T12:00:00');
   while(d <= fin){
@@ -1350,27 +1349,23 @@ function joursEntre(a, b){
   return out;
 }
 function peindreChoix(){
-  var b = bornesChoix();
   $$('#dispo-grille [data-jour]').forEach(function(c){
-    var d = c.dataset.jour;
-    c.classList.toggle('sel', !!(b && d >= b[0] && d <= b[1]));
+    c.classList.toggle('sel', !!choix[c.dataset.jour]);
   });
   var p = $('#dispo-panneau'); if(!p) return;
-  if(!b || !peutDispo()){ p.classList.add('masque'); return; }
-  var n = joursEntre(b[0], b[1]).length;
-  $('#dispo-quoi').textContent = n === 1 ? jourLong(b[0])
-    : jour(b[0]) + ' → ' + jour(b[1]) + ' · ' + n + ' jours';
+  var l = joursChoisis();
+  if(!l.length || !peutDispo()){ p.classList.add('masque'); return; }
+  $('#dispo-quoi').textContent = l.length === 1 ? jourLong(l[0])
+    : l.length + ' jours choisis';
   p.classList.remove('masque');
 }
-function viderChoix(){ choixA = choixB = null; peindreChoix(); }
+function viderChoix(){ choix = {}; ancreChoix = null; peindreChoix(); }
 function poserDispo(valeur){
-  var b = bornesChoix();
-  if(!b || !peutDispo()) return;
+  var l = joursChoisis();
+  if(!l.length || !peutDispo()) return;
   var j = Object.assign({}, joursDe(moi));
-  joursEntre(b[0], b[1]).forEach(function(d){
-    if(valeur) j[d] = valeur; else delete j[d];
-  });
-  choixA = choixB = null;
+  l.forEach(function(d){ if(valeur) j[d] = valeur; else delete j[d]; });
+  choix = {}; ancreChoix = null;
   sauver('dispos', {id:moi, jours:j});
   peindreChoix();
 }
@@ -1383,15 +1378,24 @@ document.addEventListener('pointerdown', function(e){
   var c = e.target.closest && e.target.closest('#dispo-grille [data-jour]');
   if(!c) return;
   var d = c.dataset.jour;
-  if(choixA && choixA === choixB && d !== choixA) choixB = d;   // on va jusqu'à ce jour
-  else { choixA = choixB = d; }                                  // on repart d'ici
+  ancreChoix = d;
+  avantGeste = Object.assign({}, choix);
   glisseDispo = true;
+  aGlisse = false;
+  if(choix[d]) delete choix[d]; else choix[d] = 1;   // un appui ne prend que ce jour
   peindreChoix();
 });
 document.addEventListener('pointermove', function(e){
   if(!glisseDispo) return;
   var c = caseSous(e.clientX, e.clientY);
-  if(c && c.dataset.jour !== choixB){ choixB = c.dataset.jour; peindreChoix(); }
+  if(!c) return;
+  var d = c.dataset.jour;
+  if(d !== ancreChoix) aGlisse = true;
+  if(!aGlisse) return;
+  choix = Object.assign({}, avantGeste);              // le glissement ajoute la suite
+  var a = ancreChoix <= d ? ancreChoix : d, b = ancreChoix <= d ? d : ancreChoix;
+  joursEntre(a, b).forEach(function(x){ choix[x] = 1; });
+  peindreChoix();
 });
 ['pointerup','pointercancel'].forEach(function(ev){
   document.addEventListener(ev, function(){ glisseDispo = false; });
@@ -2259,7 +2263,7 @@ function rendreDispos(){
   var jeSaisis = QUI_DISPO.indexOf(moi) >= 0;
   $('#dispo-titre').textContent = jeSaisis ? 'Mes disponibilités' : 'Les disponibilités';
   $('#dispo-aide').textContent = jeSaisis
-    ? 'Glisse sur les jours, ou touche le premier puis le dernier, puis choisis. Chaque pastille est une personne : '
+    ? 'Touche un jour, ou glisse pour en prendre plusieurs d\'affilée, puis dis ce que tu en fais. Dans chaque case, l\'initiale de chacun : '
       + QUI_DISPO.map(nomDe).join(' puis ') + '.'
     : 'Les pastilles montrent ' + QUI_DISPO.map(nomDe).join(' et ') + ' : vert pour dispo, rouge pour pas dispo.';
 
@@ -2283,8 +2287,10 @@ function rendreDispos(){
     var cl = 'jc' + (iso===auj?' auj':'') + (libre?' tous':(bloque?' bloque':''))
       + ((tDates[iso]||pDates[iso])?' tourne':'');
     h += '<div class="'+cl+'" data-jour="'+iso+'"><span class="num">'+j+'</span>'
-      + '<span class="gens">' + etats.map(function(e){
-          return '<i class="g'+(e?' '+e:'')+'"></i>'; }).join('') + '</span></div>';
+      + '<span class="gens">' + QUI_DISPO.map(function(k, n){
+          var e = etats[n];
+          return '<i class="g'+(e?' '+e:'')+'">'+esc(nomDe(k).charAt(0).toUpperCase())+'</i>';
+        }).join('') + '</span></div>';
   }
   $('#dispo-grille').innerHTML = h;
   peindreChoix();
