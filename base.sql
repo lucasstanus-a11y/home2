@@ -22,9 +22,9 @@ grant insert, update, delete on table regie to authenticated;
 -- 3. Qui a le droit de voir quoi.
 alter table regie enable row level security;
 
--- Les collections qui touchent à l'argent. Personne ne les lit sans être connecté :
--- ce n'est pas un masquage à l'écran, les lignes ne sortent pas de la base.
--- Un invité qui interrogerait l'API directement ne recevrait rien de tout ça.
+-- Les collections qui touchent à l'argent. Elles ne sortent de la base que
+-- pour Lucas et Oscar. Ce n'est pas un masquage à l'écran : pour tous les
+-- autres, connectés ou non, les lignes n'existent pas.
 drop policy if exists "lecture du non sensible" on regie;
 create policy "lecture du non sensible" on regie
   for select
@@ -32,20 +32,61 @@ create policy "lecture du non sensible" on regie
   using (collection not in
     ('rentrees','depenses','prevision','remboursements','reglages','partenaires'));
 
--- Lucas, Oscar et Arthur, une fois connectés, voient tout.
+-- Les anciennes règles, remplacées par celles d'en dessous.
 drop policy if exists "lecture complete" on regie;
-create policy "lecture complete" on regie
+drop policy if exists "ecriture des connectes" on regie;
+drop policy if exists "lecture" on regie;
+drop policy if exists "ajout" on regie;
+drop policy if exists "modification" on regie;
+drop policy if exists "suppression" on regie;
+
+-- Lire : Lucas et Oscar voient tout. Arthur et Xavier, tout sauf l'argent.
+create policy "lecture" on regie
   for select
   to authenticated
-  using (true);
+  using (
+    (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film')
+    or collection not in
+    ('rentrees','depenses','prevision','remboursements','reglages','partenaires')
+  );
 
--- Seuls les comptes connectés écrivent. Un visiteur ne peut rien créer ni modifier.
-drop policy if exists "ecriture des connectes" on regie;
-create policy "ecriture des connectes" on regie
-  for all
+-- Écrire : Lucas, Oscar et Arthur, et Arthur jamais sur l'argent.
+-- Xavier n'apparaît nulle part ici : il lit, il ne touche à rien.
+create policy "ajout" on regie
+  for insert
   to authenticated
-  using (true)
-  with check (true);
+  with check (
+    (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film')
+    or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
+        and collection not in
+    ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+  );
+
+create policy "modification" on regie
+  for update
+  to authenticated
+  using (
+    (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film')
+    or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
+        and collection not in
+    ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+  )
+  with check (
+    (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film')
+    or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
+        and collection not in
+    ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+  );
+
+create policy "suppression" on regie
+  for delete
+  to authenticated
+  using (
+    (auth.jwt() ->> 'email') in ('lucas@home2.film','oscar@home2.film')
+    or ((auth.jwt() ->> 'email') = 'arthur@home2.film'
+        and collection not in
+    ('rentrees','depenses','prevision','remboursements','reglages','partenaires'))
+  );
 
 -- 4. La date de dernière modification, tenue à jour toute seule.
 create or replace function regie_touche()

@@ -826,7 +826,7 @@ var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySele
 var esc = function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var eur = function(n){
-  if(moi && GENS[moi] && GENS[moi].acces === 'invite') return '••• €';
+  if(moi && GENS[moi] && GENS[moi].acces !== 'tout') return '••• €';
   n=Number(n)||0;
   return n.toLocaleString('fr-FR',{minimumFractionDigits:(Math.abs(n%1)>0.001?2:0),maximumFractionDigits:2})+' €'};
 var eurCourt = function(n){n=Number(n)||0;
@@ -984,7 +984,15 @@ var choisi = null;
 function tenterEntree(){
   if(!choisi){ $('#err').textContent = 'Choisis qui tu es.'; return; }
   var saisi = $('#mdp').value.replace(/\s/g,'').toLowerCase();
-  if(VITRINE && sb && COMPTES_BASE.indexOf(choisi) >= 0){ entrerParLaBase(choisi, $('#mdp').value); return; }
+  if(VITRINE && pretBase && COMPTES_BASE.indexOf(choisi) >= 0){
+    var quiEntre = choisi, mdpEntre = $('#mdp').value;
+    $('#err').textContent = 'Connexion…';
+    pretBase.then(function(){
+      if(sb) entrerParLaBase(quiEntre, mdpEntre);
+      else $('#err').textContent = 'La base ne répond pas.';
+    });
+    return;
+  }
   if(saisi !== GENS[choisi].code){ $('#err').textContent = "Ce n'est pas le bon mot de passe."; $('#mdp').select(); return; }
   moi = choisi;
   try{ localStorage.setItem('home2-qui', moi); }catch(e){}
@@ -2095,29 +2103,38 @@ function rendreEquipe(){
 /* Tant que reglages.js ne porte pas d'adresse, la page sert l'aperçu figé.
    Dès que les deux clés y sont collées, le même lien devient l'application vivante. */
 var sb = null;
-var COMPTES_BASE = ['lucas','oscar','arthur'];
+var COMPTES_BASE = ['lucas','oscar','arthur','xavier'];
 var TABLE = 'regie';
 
 function reglagesBase(){
   var r = window.REGLAGES_HOME2 || {};
   return (r.url && r.cle && r.url.indexOf('http') === 0) ? r : null;
 }
+/* Le client se crée au chargement de la page, pas après la connexion :
+   c'est lui qui vérifie le mot de passe de Lucas, d'Oscar et des autres. */
+var pretBase = null;
+function preparerBase(){
+  var r = reglagesBase();
+  if(!r) return null;
+  pretBase = import('https://esm.sh/@supabase/supabase-js@2').then(function(m){
+    sb = m.createClient(r.url, r.cle);
+    return sb;
+  }).catch(function(e){ console.warn(e); sb = null; return null; });
+  return pretBase;
+}
+
 function demarrerVitrine(){
   pret = true;
   var zf = $('#zone-fichier'); if(zf) zf.classList.add('masque');
-  var r = reglagesBase();
-  if(!r){ chargerApercu(); return; }
+  if(!sb){ chargerApercu(); return; }
   var fini = false;
-  setTimeout(function(){ if(!fini) etatStock('Connexion à la base…'); }, 0);
+  etatStock('Chargement…');
   var minuteur = setTimeout(function(){
     if(fini) return;
     fini = true; sb = null;
     chargerApercu('La base met trop de temps à répondre. ');
   }, 8000);
-  import('https://esm.sh/@supabase/supabase-js@2').then(function(m){
-    sb = m.createClient(r.url, r.cle);
-    return lireTout();
-  }).then(function(){
+  lireTout().then(function(){
     if(fini) return;
     fini = true; clearTimeout(minuteur);
     ecouterBase();
@@ -2206,7 +2223,9 @@ function effacerBase(id){
 }
 /* L'écran d'accueil s'affiche avant toute connexion : on referme les comptes
    de travail tout de suite, sans attendre que les données soient chargées. */
-if(!reglagesBase()){
+if(reglagesBase()){
+  preparerBase();
+} else {
   if(document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', limiterAuxVisiteurs);
   else limiterAuxVisiteurs();
@@ -2226,7 +2245,6 @@ function entrerParLaBase(qui, mdp){
     $('#connexion').style.display = 'none';
     $('#app').classList.add('ouvert');
     demarrer();
-    lireTout();
   }).catch(function(e){
     console.warn(e);
     $('#err').textContent = 'La base ne répond pas.';
