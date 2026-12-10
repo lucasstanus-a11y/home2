@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HOME 2 — Le film</title>
 <meta name="robots" content="noindex, nofollow">
+<script src="reglages.js"></script>
 <meta name="claude:search" content="Régie de production du film de ski freeride HOME 2, d'Oscar Mandin et Lucas Stanus, dans les Portes du Soleil. On y suit le budget estimé et réel, les entrées d'argent et leur statut, les dépenses à rembourser par le film ou à partager entre nous à la manière d'un Tricount, les journées de tournage avec l'équipe et les forfaits donnés, le calendrier prévisionnel, les idées de séquences et les partenaires. Chaque personne a son accès. Interface sombre bleu nuit et or avec photos de montagne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,7 +227,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
 .gal .ph img{width:100%;height:100%;object-fit:cover;transition:.3s}
 .gal .ph:hover img{transform:scale(1.05)}
 .gal .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 8px;font-size:11.5px;color:#D5DEE5;font-weight:600;background:linear-gradient(transparent,rgba(8,13,19,.9))}
-.bandeau{display:flex;align-items:center;gap:9px;background:rgba(201,160,99,.09);border:1px solid var(--or-sombre);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--or-clair);margin:14px 0 0}
+.bandeau{display:flex;align-items:center;gap:9px;background:rgba(201,160,99,.09);border:1px solid var(--or-sombre);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--or-clair);margin:14px 0 18px}
 .bandeau b{font-weight:700}
 .lecture{background:rgba(107,155,196,.09);border-color:#35536E;color:#9DBDD9}
 .barre{display:none}
@@ -283,7 +284,7 @@ main{margin-left:214px;padding:0 var(--pad) 90px;max-width:1240px}
     <div><img class="lettrage" src="lettrage-home.png" alt="Home"><span class="deux">2</span></div>
     <p class="ss">Un film d'Oscar Mandin &amp; Lucas Stanus</p>
     <div class="profils" id="profils"></div>
-    <input class="champ" type="password" id="mdp" placeholder="Code d'accès" autocomplete="off" inputmode="numeric">
+    <input class="champ" type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password">
     <button class="btn-or" id="entrer">Entrer</button>
     <p class="erreur" id="err"></p>
     <p class="pied-co">Un film d'Oscar Mandin &amp; Lucas Stanus<br>Les Gets · Portes du Soleil</p>
@@ -695,16 +696,22 @@ var EQUIPE = {
   yann:   {nom:'Yann',  court:'Yann',  ini:'Y',  rol:'Cadreur'},
   arthur: {nom:'Arthur', court:'Arthur', ini:'A', rol:'Production'},
   xavier: {nom:'Xavier', court:'Xavier', ini:'X', rol:'Portes du Soleil'},
-  invite: {nom:'Invité', court:'Invité', ini:'2', rol:'Entrer'}
+  invite: {nom:'Invité', court:'Invité', ini:'?', rol:'En visite'}
 };
 var COMPTES_UI = {lucas:'Lucas', oscar:'Oscar', commun:'Compte de production'};
 var VITRINE = true;
-var GENS = { invite: {code:'2026', acces:'invite'} };
+var GENS = {
+  lucas:  {code:'home2',      acces:'tout'},
+  oscar:  {code:'home2',      acces:'tout'},
+  arthur: {code:'arthur2026', acces:'creation'},
+  xavier: {code:'pds2026',    acces:'lecture'},
+  invite: {code:'2026',       acces:'invite'}
+};
 Object.keys(GENS).forEach(function(k){
   GENS[k].nom = EQUIPE[k].nom; GENS[k].court = EQUIPE[k].court;
   GENS[k].ini = EQUIPE[k].ini; GENS[k].rol = EQUIPE[k].rol;
 });
-var PAGES_LIMITEES = ['bord','tournages','dispos','forfaits','idees','partenaires','equipe','documents'];
+var PAGES_LIMITEES = ['bord','tournages','dispos','forfaits','idees','equipe','documents'];
 var COLS = ['rentrees','depenses','tournages','prevus','idees','partenaires','casting','invites','reglages','dotations','forfaits','prevision','documents','remboursements','dispos'];
 
 var ICO = {
@@ -834,8 +841,8 @@ function peut(quoi){
 }
 function voit(v){
   if(!moi) return false;
-  if(VITRINE) return PAGES_LIMITEES.indexOf(v) >= 0;
   var a = GENS[moi].acces;
+  if(VITRINE && a === 'invite') return PAGES_LIMITEES.indexOf(v) >= 0;
   return a === 'tout' || a === 'invite' || PAGES_LIMITEES.indexOf(v) >= 0;
 }
 
@@ -854,7 +861,7 @@ function trier(c,l){
   return l.sort(function(a,b){return String(a.nom||'').localeCompare(String(b.nom||''),'fr')});
 }
 function sauver(col,obj){
-  if(VITRINE) return;
+  if(VITRINE && !sb){ etatStock('<b>Aperçu.</b> Pour modifier, il faut la base partagée.'); return; }
   if(enEdition && enEdition.col === col && !obj.id){
     var vieux = (etat[col]||[]).filter(function(x){ return x.id === enEdition.id; })[0] || {};
     obj = Object.assign({}, vieux, obj);
@@ -867,14 +874,16 @@ function sauver(col,obj){
   etat[col].forEach(function(x,n){ if(x.id===obj.id) i = n; });
   if(i<0) etat[col].push(obj); else etat[col][i] = obj;
   trier(col, etat[col]); rendre();
-  if(base) base.collection(col).doc(obj.id).set(obj).catch(function(e){console.warn(e)});
+  if(sb) ecrireBase(col, obj);
+  else if(base) base.collection(col).doc(obj.id).set(obj).catch(function(e){console.warn(e)});
   else ecrireLocal();
 }
 function effacer(col,id){
-  if(VITRINE) return;
+  if(VITRINE && !sb){ etatStock('<b>Aperçu.</b> Pour modifier, il faut la base partagée.'); return; }
   etat[col] = etat[col].filter(function(x){return x.id!==id});
   rendre();
-  if(base) base.collection(col).doc(id).delete().catch(function(e){console.warn(e)});
+  if(sb) effacerBase(id);
+  else if(base) base.collection(col).doc(id).delete().catch(function(e){console.warn(e)});
   else ecrireLocal();
 }
 function brancher(){
@@ -932,6 +941,7 @@ var choisi = null;
 function tenterEntree(){
   if(!choisi){ $('#err').textContent = 'Choisis qui tu es.'; return; }
   var saisi = $('#mdp').value.replace(/\s/g,'').toLowerCase();
+  if(VITRINE && sb && COMPTES_BASE.indexOf(choisi) >= 0){ entrerParLaBase(choisi, $('#mdp').value); return; }
   if(saisi !== GENS[choisi].code){ $('#err').textContent = "Ce n'est pas le bon mot de passe."; $('#mdp').select(); return; }
   moi = choisi;
   try{ localStorage.setItem('home2-qui', moi); }catch(e){}
@@ -944,6 +954,7 @@ $('#mdp').addEventListener('keydown', function(e){ if(e.key==='Enter') tenterEnt
 $('#sortir').addEventListener('click', function(){
   moi = null; $('#app').classList.remove('ouvert');
   $('#connexion').style.display = 'flex'; $('#mdp').value = '';
+  if(sb){ try{ sb.auth.signOut(); }catch(e){} }
 });
 
 /* ═══════ Démarrage et navigation ═══════ */
@@ -963,17 +974,7 @@ function demarrer(){
     var c = $(s+' [name="date"]'); if(c) c.value = aujourdhui(); });
   aller('bord');
   if(VITRINE){
-    pret = true;
-    fetch('donnees.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(b){
-      COLS.forEach(function(c){ if(Array.isArray(b[c])) etat[c] = b[c]; });
-      etat.depenses = etat.depenses.map(normDep);
-      rendre();
-      etatStock('<b>Aperçu.</b> Les chiffres et les montants ne sont pas partagés ici.');
-    }).catch(function(e){
-      console.warn(e);
-      etatStock('<b>Aperçu.</b> Les données n\'ont pas pu être chargées.');
-    });
-    var zfv = $('#zone-fichier'); if(zfv) zfv.classList.add('masque');
+    demarrerVitrine();
   } else if(typeof claude !== 'undefined' && claude && typeof claude.use === 'function'){
     brancher();
     claude.use('assets').then(function(a){
@@ -1984,6 +1985,112 @@ function rendreEquipe(){
         '<div class="sous-t"><span class="puce '+s[1]+'">'+esc(s[0])+'</span></div>'+
         sup('casting',c.id,'idee')+'</div>'; }).join('')
     : rienEncore('Aucun rider', 'Les invités rêvés du dossier de partenariat.');
+}
+
+
+/* ═══════ Base partagée ═══════ */
+/* Tant que reglages.js ne porte pas d'adresse, la page sert l'aperçu figé.
+   Dès que les deux clés y sont collées, le même lien devient l'application vivante. */
+var sb = null;
+var COMPTES_BASE = ['lucas','oscar','arthur'];
+var TABLE = 'regie';
+
+function reglagesBase(){
+  var r = window.REGLAGES_HOME2 || {};
+  return (r.url && r.cle && r.url.indexOf('http') === 0) ? r : null;
+}
+function demarrerVitrine(){
+  pret = true;
+  var zf = $('#zone-fichier'); if(zf) zf.classList.add('masque');
+  var r = reglagesBase();
+  if(!r){ chargerApercu(); return; }
+  var fini = false;
+  setTimeout(function(){ if(!fini) etatStock('Connexion à la base…'); }, 0);
+  var minuteur = setTimeout(function(){
+    if(fini) return;
+    fini = true; sb = null;
+    chargerApercu('La base met trop de temps à répondre. ');
+  }, 8000);
+  import('https://esm.sh/@supabase/supabase-js@2').then(function(m){
+    sb = m.createClient(r.url, r.cle);
+    return lireTout();
+  }).then(function(){
+    if(fini) return;
+    fini = true; clearTimeout(minuteur);
+    ecouterBase();
+    etatStock('');
+  }).catch(function(e){
+    if(fini) return;
+    fini = true; clearTimeout(minuteur);
+    console.warn(e);
+    sb = null;
+    chargerApercu('La base n\'a pas répondu. ');
+  });
+}
+function chargerApercu(prefixe){
+  fetch('donnees.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(b){
+    COLS.forEach(function(c){ if(Array.isArray(b[c])) etat[c] = b[c]; });
+    etat.depenses = etat.depenses.map(normDep);
+    rendre();
+    etatStock((prefixe||'') + '<b>Aperçu.</b> Les montants ne sont pas partagés ici.');
+  }).catch(function(e){
+    console.warn(e);
+    etatStock((prefixe||'') + '<b>Aperçu.</b> Les données ne se sont pas chargées.');
+  });
+}
+function lireTout(){
+  return sb.from(TABLE).select('id,collection,donnees').then(function(rep){
+    if(rep.error) throw rep.error;
+    var par = {};
+    COLS.forEach(function(c){ par[c] = []; });
+    (rep.data || []).forEach(function(l){
+      if(!par[l.collection]) return;
+      var o = Object.assign({}, l.donnees || {});
+      if(!o.id) o.id = l.id;
+      par[l.collection].push(o);
+    });
+    COLS.forEach(function(c){
+      etat[c] = trier(c, c === 'depenses' ? par[c].map(normDep) : par[c]);
+    });
+    rendre();
+  });
+}
+function ecouterBase(){
+  try{
+    sb.channel('regie-live')
+      .on('postgres_changes', {event:'*', schema:'public', table:TABLE}, function(){ lireTout(); })
+      .subscribe();
+  }catch(e){ console.warn(e); }
+}
+function ecrireBase(col, obj){
+  sb.from(TABLE).upsert({id:obj.id, collection:col, donnees:obj}).then(function(rep){
+    if(rep.error){ console.warn(rep.error); etatStock('<b>Pas enregistré.</b> ' + esc(rep.error.message)); }
+  });
+}
+function effacerBase(id){
+  sb.from(TABLE).delete().eq('id', id).then(function(rep){
+    if(rep.error) console.warn(rep.error);
+  });
+}
+function entrerParLaBase(qui, mdp){
+  $('#err').textContent = 'Connexion…';
+  sb.auth.signInWithPassword({email: qui + '@home2.film', password: mdp}).then(function(rep){
+    if(rep.error){
+      $('#err').textContent = "Ce n'est pas le bon mot de passe.";
+      $('#mdp').select();
+      return;
+    }
+    $('#err').textContent = '';
+    moi = qui;
+    try{ localStorage.setItem('home2-qui', moi); }catch(e){}
+    $('#connexion').style.display = 'none';
+    $('#app').classList.add('ouvert');
+    demarrer();
+    lireTout();
+  }).catch(function(e){
+    console.warn(e);
+    $('#err').textContent = 'La base ne répond pas.';
+  });
 }
 
 /* ═══════ Alerte forfaits ═══════ */
